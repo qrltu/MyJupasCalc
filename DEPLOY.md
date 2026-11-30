@@ -9,9 +9,18 @@
 - [x] `pdf/` 收生分數 PDF 已備妥
 - [x] App 內 PDF 雙下載源框架（`PDF_SOURCES`），GitHub 源預留占位
 
-## 二、提供 Token 後的操作步驟
+## 二、部署結果（已完成 · 2026-11-30）
 
-> 以下步骤在取得 GitHub token 後執行；目前**尚未**推送到任何遠端。
+> 本專案已用 token 完成部署，以下為實際上線資訊。
+
+- **倉庫**：<https://github.com/qrltu/MyJupasCalc>（public）
+- **線上使用方法（GitHub Pages）**：<https://qrltu.github.io/MyJupasCalc/>
+- **首頁分支 / 目錄**：`main` / `/ (root)`
+- **PDF GitHub 下載源前綴**（已填入 `app.js` 的 `PDF_SOURCES.github.base`）：
+  `https://raw.githubusercontent.com/qrltu/MyJupasCalc/main/pdf/`
+- **部署驗證**：Pages 狀態 `built`，站點與全部靜態資源（JS / manifest / 圖示 / PDF）HTTP 200；線上 `app.js` 與本地 MD5 一致。
+
+## 二之一、Token 後的操作步驟（留作日後重建参考）
 
 1. **建立倉庫**（若尚未建立）
    ```bash

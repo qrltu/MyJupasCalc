@@ -8,6 +8,17 @@
 
 ---
 
+## 在线使用 / 下载
+
+- **在线使用（GitHub Pages）**：<https://qrltu.github.io/MyJupasCalc/>
+- **源码仓库**：<https://github.com/qrltu/MyJupasCalc>
+- **2026 收生分数 PDF**（每份均提供服务器与 GitHub 两个下载源，App 内「各校」页签可直接下载）：
+  - GitHub raw 直链前缀：`https://raw.githubusercontent.com/qrltu/MyJupasCalc/main/pdf/`
+  - 文件：`hku.pdf`、`cuhk.pdf`、`cuhk_interview.pdf`、`hkust.pdf`、`polyu.pdf`、`cityu.pdf`
+- **JUPAS 官方日历订阅**：`webcal://www.jupas.edu.hk/tc/calendar/common/subscribe-JUPAS-Calendar.ics`（App「日历」页签内可加入系统日历 / 下载 `.ics`）
+
+---
+
 ## 功能
 
 - **五校精確計分**：HKU / CUHK / HKUST / PolyU / CityU，按各校官網計算器逐專業加權計分，計算過程可查閱（科目、點數、權重、加權分、計入與否）。
