@@ -1,0 +1,214 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JUPAS 算法逐条验证</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;padding:24px;background:#f4f6f8;color:#1f2933}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:#64748b;font-size:13px;margin-bottom:20px}
+.summary{display:flex;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.box{background:#fff;border-radius:12px;padding:14px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.box .n{font-size:28px;font-weight:800;color:#0f766e}
+.box .l{font-size:12px;color:#64748b}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:13px}
+th{background:#1a3a5c;color:#fff;text-align:left;padding:10px;font-size:12px}
+td{padding:9px 10px;border-bottom:1px solid #eef2f6}
+tr:last-child td{border-bottom:0}
+.note{background:#fffbeb;border-left:4px solid #f59e0b;padding:14px 18px;border-radius:8px;margin-top:20px;font-size:13px;line-height:1.7}
+.note b{color:#92400e}
+</style></head><body><div class="wrap">
+<h1>MyJupasCalc · 20 个专业计分算法逐条验证</h1>
+<div class="sub">测试成绩：语文 3 · 数学 5* · 英文 5 · 物理 4 · 化学 4 · M1 5　｜　换算点数：3 / 7 / 5.5 / 4 / 4 / 5.5（Best5 原始 = 26）</div>
+<div class="summary">
+  <div class="box"><div class="n">16 / 20</div><div class="l">与表格 Pre Grade 吻合</div></div>
+  <div class="box"><div class="n" style="color:#b91c1c">4</div><div class="l">存在差异（见红行）</div></div>
+  <div class="box"><div class="n" style="color:#1d4ed8">3</div><div class="l">已修复的真实算法 bug</div></div>
+</div>
+<table>
+<thead><tr><th style="width:30px">#</th><th style="width:78px">代码</th><th style="width:48px">院校</th><th style="width:74px">我的算法</th><th style="width:74px">表 Pre Grade</th><th style="width:60px">差值</th><th style="width:56px">结果</th><th>说明</th></tr></thead>
+<tbody><tr style="background:#fef2f2">
+      <td style="text-align:center;color:#64748b">1</td>
+      <td style="font-weight:700;color:#0f766e">JS6200</td>
+      <td>港大</td>
+      <td style="text-align:center;font-weight:700">26</td>
+      <td style="text-align:center">35</td>
+      <td style="text-align:center"><span style='color:#b91c1c;font-weight:700'>-9</span></td>
+      <td><span style="background:#b91c1c;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">差异</span></td>
+      <td style="font-size:11px;color:#64748b">Eng+Math+Best3(不含Cat C)；表值恰等其中位数</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">2</td>
+      <td style="font-weight:700;color:#0f766e">JS4466</td>
+      <td>中大</td>
+      <td style="text-align:center;font-weight:700">41.13</td>
+      <td style="text-align:center">41.125</td>
+      <td style="text-align:center"><span style='color:#15803d;font-weight:700'>+0.005</span></td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="background:#fef2f2">
+      <td style="text-align:center;color:#64748b">3</td>
+      <td style="font-weight:700;color:#0f766e">JS4434</td>
+      <td>中大</td>
+      <td style="text-align:center;font-weight:700">34.25</td>
+      <td style="text-align:center">35.75</td>
+      <td style="text-align:center"><span style='color:#b91c1c;font-weight:700'>-1.5</span></td>
+      <td><span style="background:#b91c1c;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">差异</span></td>
+      <td style="font-size:11px;color:#64748b">表分位Med=36.25≠App=31.25，数据版本不同</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">4</td>
+      <td style="font-weight:700;color:#0f766e">JS3180</td>
+      <td>理大</td>
+      <td style="text-align:center;font-weight:700">260</td>
+      <td style="text-align:center">260</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">5</td>
+      <td style="font-weight:700;color:#0f766e">JS3140</td>
+      <td>理大</td>
+      <td style="text-align:center;font-weight:700">260</td>
+      <td style="text-align:center">260</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">6</td>
+      <td style="font-weight:700;color:#0f766e">JS3739</td>
+      <td>理大</td>
+      <td style="text-align:center;font-weight:700">260</td>
+      <td style="text-align:center">260</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">7</td>
+      <td style="font-weight:700;color:#0f766e">JS4408</td>
+      <td>中大</td>
+      <td style="text-align:center;font-weight:700">35.25</td>
+      <td style="text-align:center">35.25</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">8</td>
+      <td style="font-weight:700;color:#0f766e">JS3510</td>
+      <td>理大</td>
+      <td style="text-align:center;font-weight:700">243.5</td>
+      <td style="text-align:center">243.5</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">9</td>
+      <td style="font-weight:700;color:#0f766e">JS3170</td>
+      <td>理大</td>
+      <td style="text-align:center;font-weight:700">260</td>
+      <td style="text-align:center">260</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">10</td>
+      <td style="font-weight:700;color:#0f766e">JS4462</td>
+      <td>中大</td>
+      <td style="text-align:center;font-weight:700">36.25</td>
+      <td style="text-align:center">36.25</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">11</td>
+      <td style="font-weight:700;color:#0f766e">JS4470</td>
+      <td>中大</td>
+      <td style="text-align:center;font-weight:700">31.13</td>
+      <td style="text-align:center">31.125</td>
+      <td style="text-align:center"><span style='color:#15803d;font-weight:700'>+0.005</span></td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="background:#fef2f2">
+      <td style="text-align:center;color:#64748b">12</td>
+      <td style="font-weight:700;color:#0f766e">JS5102</td>
+      <td>科大</td>
+      <td style="text-align:center;font-weight:700">37.5</td>
+      <td style="text-align:center">38.5</td>
+      <td style="text-align:center"><span style='color:#b91c1c;font-weight:700'>-1</span></td>
+      <td><span style="background:#b91c1c;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">差异</span></td>
+      <td style="font-size:11px;color:#64748b">表分位Med=37.9≠App=37.5；ftype未赋值走兜底</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">13</td>
+      <td style="font-weight:700;color:#0f766e">JS4801</td>
+      <td>中大</td>
+      <td style="text-align:center;font-weight:700">27.65</td>
+      <td style="text-align:center">27.65</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">14</td>
+      <td style="font-weight:700;color:#0f766e">JS4848</td>
+      <td>中大</td>
+      <td style="text-align:center;font-weight:700">28.75</td>
+      <td style="text-align:center">28.75</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">15</td>
+      <td style="font-weight:700;color:#0f766e">JS6004</td>
+      <td>港大</td>
+      <td style="text-align:center;font-weight:700">26</td>
+      <td style="text-align:center">26</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">16</td>
+      <td style="font-weight:700;color:#0f766e">JS6717</td>
+      <td>港大</td>
+      <td style="text-align:center;font-weight:700">26</td>
+      <td style="text-align:center">26</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">17</td>
+      <td style="font-weight:700;color:#0f766e">JS3741</td>
+      <td>理大</td>
+      <td style="text-align:center;font-weight:700">260</td>
+      <td style="text-align:center">260</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">18</td>
+      <td style="font-weight:700;color:#0f766e">JS3211</td>
+      <td>理大</td>
+      <td style="text-align:center;font-weight:700">231.5</td>
+      <td style="text-align:center">231.5</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">&nbsp;</td>
+    </tr><tr style="">
+      <td style="text-align:center;color:#64748b">19</td>
+      <td style="font-weight:700;color:#0f766e">JS3791</td>
+      <td>理大</td>
+      <td style="text-align:center;font-weight:700">250.1</td>
+      <td style="text-align:center">250.1</td>
+      <td style="text-align:center">0</td>
+      <td><span style="background:#166534;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">吻合</span></td>
+      <td style="font-size:11px;color:#64748b">bonus6第6科加成——已修复，现吻合</td>
+    </tr><tr style="background:#fef2f2">
+      <td style="text-align:center;color:#64748b">20</td>
+      <td style="font-weight:700;color:#0f766e">JS1210</td>
+      <td>城大</td>
+      <td style="text-align:center;font-weight:700">26</td>
+      <td style="text-align:center">35.25</td>
+      <td style="text-align:center"><span style='color:#b91c1c;font-weight:700'>-9.25</span></td>
+      <td><span style="background:#b91c1c;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">差异</span></td>
+      <td style="font-size:11px;color:#64748b">名称含"1.5: Mathematics/Physics"权重但未进weightings；纯Best5=26</td>
+    </tr></tbody>
+</table>
+<div class="note">
+<b>已修复的 3 个真实 bug：</b>① 港大引擎科目名映射（原传中文名导致英文/数学加权失效）；② <code>hkuCategory</code> 漏判「英國語文」为核心科；③ 理大 bonus6 第 6 科被重复计入（271.1→250.1，现吻合）。<br><br>
+<b>4 条差异的成因：</b>这些专业的「表格分位」与 App 内数据版本不同（如 JS4434 表中位数 36.25、App 为 31.25），且部分专业的官网特殊权重未进入数据结构（如 JS1210 名称含「1.5: Mathematics/Physics」但权重表为空）。差异源于<b>数据基准</b>而非纯计算逻辑。若以你的表格为权威，我需要把这 20 条的分位与权重按表/官网更新进 App，算法即可对齐。
+</div>
+</div></body></html>

@@ -1,0 +1,761 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:test
+X-WR-CALNAME:JUPAS 重要日程
+X-WR-CALDESC:JUPAS 重要日程
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:6b01c00f64379
+DTSTART:20260429T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20260429T090000Z
+SUMMARY:遞交證明文件用以核實其他學術成績（語文科目）
+ 、音樂考試成績及ACL的最後限期\n
+CLASS:PUBLIC
+DESCRIPTION:遞交證明文件用以核實其他學術成績（語文科目
+ ）、音樂考試成績及其他中國語文成績（ACL）的證明文
+ 件的最後限期\n\n詳情請瀏覽\n\n其他學術成績（語文科目
+ ）：https://www.jupas.edu.hk/tc/application-procedures-information/appli
+ cation-information/other-academic-results-language-subjects\n\n音樂考
+ 試成績：https://www.jupas.edu.hk/tc/application-procedures-information
+ /application-information/music-qualifications\n\nACL：https://www.jupas.e
+ du.hk/tc/application-procedures-information/application-information/altern
+ ative-qualifications-in-chinese-language-acl\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:遞交證明文件用以核實其他學術成績（語文科目
+ ）、音樂考試成績及其他中國語文成績（ACL）的證明文
+ 件的最後限期\n\n詳情請瀏覽\n\n其他學術成績（語文科目
+ ）：https://www.jupas.edu.hk/tc/application-procedures-information/appli
+ cation-information/other-academic-results-language-subjects\n\n音樂考
+ 試成績：https://www.jupas.edu.hk/tc/application-procedures-information
+ /application-information/music-qualifications\n\nACL：https://www.jupas.e
+ du.hk/tc/application-procedures-information/application-information/altern
+ ative-qualifications-in-chinese-language-acl\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64399
+DTSTART;VALUE=DATE:20260716
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND;VALUE=DATE:20260719
+SUMMARY:於個人時段內修改課程選擇\n
+CLASS:PUBLIC
+DESCRIPTION:申請人可於個人時段內透過「大學聯招辦法」帳
+ 戶修改其課程選擇\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/a
+ pplication-procedures-information/selection-amendment-of-programme-choices
+ /modification-of-programme-choices-after-release-of-hkdse-examination-resu
+ lts\n
+X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:申請人可於個人時段內透過「大學聯招辦法」帳
+ 戶修改其課程選擇\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/a
+ pplication-procedures-information/selection-amendment-of-programme-choices
+ /modification-of-programme-choices-after-release-of-hkdse-examination-resu
+ lts\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f647d0
+DTSTART;VALUE=DATE:20261007
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND;VALUE=DATE:20261008
+SUMMARY:遞交2027年度「大學聯招辦法」申請\n
+CLASS:PUBLIC
+DESCRIPTION:本地申請人由即日起可透過「大學聯招辦法」網
+ 上申請系統遞交申請\n\n申請截止日期：2026年12月2日（下
+ 午5時）\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-pro
+ cedures/application-other-submission-deadline/application-period-and-fee/#
+ app\n
+X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:本地申請人由即日起可透過「大學聯招辦法」網
+ 上申請系統遞交申請\n\n申請截止日期：2026年12月2日（下
+ 午5時）\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-pro
+ cedures/application-other-submission-deadline/application-period-and-fee/#
+ app\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f647df
+DTSTART:20261202T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20261202T090000Z
+SUMMARY:遞交「大學聯招辦法」申請的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures-information/application-procedures/application-period-and-method#app\
+ n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures-information/application-procedures/application-period-and-method#app\
+ n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f647e8
+DTSTART:20261202T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20261202T090000Z
+SUMMARY:遞交殘疾狀況資料的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:殘疾申請人透過「大學聯招辦法」帳戶遞交有關
+ 資料及上載證明文件的截止日期\n\n詳情請瀏覽\nttps://www.
+ jupas.edu.hk/tc/application-procedures/other-information/applicants-with-d
+ isabilities\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:殘疾申請人透過「大學聯招辦法」帳戶遞交有關
+ 資料及上載證明文件的截止日期\n\n詳情請瀏覽\nttps://www.
+ jupas.edu.hk/tc/application-procedures/other-information/applicants-with-d
+ isabilities\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64a02
+DTSTART:20261204T010000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20261204T010000Z
+SUMMARY:遞交「大學聯招辦法」逾期申請\n
+CLASS:PUBLIC
+DESCRIPTION:本地申請人由即日起可透過「大學聯招辦法」網
+ 上申請系統遞交逾期申請\n\n逾期申請截止日期：2027年1
+ 月13日（下午5時）\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/a
+ pplication-procedures/application-other-submission-deadline/application-pe
+ riod-and-fee#late\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:本地申請人由即日起可透過「大學聯招辦法」網
+ 上申請系統遞交逾期申請\n\n逾期申請截止日期：2027年1
+ 月13日（下午5時）\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/a
+ pplication-procedures/application-other-submission-deadline/application-pe
+ riod-and-fee#late\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64bc1
+DTSTART:20261204T010000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20261204T010000Z
+SUMMARY:更新課程選擇\n
+CLASS:PUBLIC
+DESCRIPTION:申請人由即日起可繳交改選費以透過「大學聯招
+ 辦法」帳戶更新其課程選擇\n\n更新課程選擇的截止日期
+ ：2027年5月26日（下午5時）\n\n詳情請瀏覽\nhttps://www.jupas.
+ edu.hk/tc/application-procedures/application-other-submission-deadline/sel
+ ection-updating-and-modification-of-programme-choices/#updating\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:申請人由即日起可繳交改選費以透過「大學聯招
+ 辦法」帳戶更新其課程選擇\n\n更新課程選擇的截止日期
+ ：2027年5月26日（下午5時）\n\n詳情請瀏覽\nhttps://www.jupas.
+ edu.hk/tc/application-procedures/application-other-submission-deadline/sel
+ ection-updating-and-modification-of-programme-choices/#updating\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64bcd
+DTSTART:20270113T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270113T090000Z
+SUMMARY:遞交逾期申請的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/application-other-submission-deadline/application-period-and-fee#late
+ \n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/application-other-submission-deadline/application-period-and-fee#late
+ \n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64bd5
+DTSTART:20270120T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270120T090000Z
+SUMMARY:遞交OEA的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:透過「大學聯招辦法」帳戶遞交比賽／活動的經
+ 驗及成就（OEA）資料及上載所需證明文件的截止日期\n\n
+ 詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/suppor
+ ting-documents-submission/other-experiences-and-achievements-in-competitio
+ ns-activities-oea\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:透過「大學聯招辦法」帳戶遞交比賽／活動的經
+ 驗及成就（OEA）資料及上載所需證明文件的截止日期\n\n
+ 詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/suppor
+ ting-documents-submission/other-experiences-and-achievements-in-competitio
+ ns-activities-oea\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64bdd
+DTSTART:20270317T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270317T090000Z
+SUMMARY:遞交評核報告的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:評核者為非在校申請人遞交評核報告的截止日期
+ \n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/su
+ pporting-documents-submission/school-reference-report-reference-report\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:評核者為非在校申請人遞交評核報告的截止日期
+ \n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/su
+ pporting-documents-submission/school-reference-report-reference-report\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64be8
+DTSTART:20270317T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270317T090000Z
+SUMMARY:遞交學校評核報告的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:學校為在校申請人遞交學校評核報告的最後限期
+ \n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/su
+ pporting-documents-submission/school-reference-report-reference-report\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:學校為在校申請人遞交學校評核報告的最後限期
+ \n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/su
+ pporting-documents-submission/school-reference-report-reference-report\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64bf4
+DTSTART:20270421T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270421T090000Z
+SUMMARY:遞交其他學術成績（語文科目）、音樂考試成績、A
+ CL及前教育資料的最後限期\n
+CLASS:PUBLIC
+DESCRIPTION:透過「大學聯招辦法」帳戶遞交其他學術成績（
+ 語文科目）、音樂考試成績、其他中國語文成績（ACL）
+ 及前教育資料的最後限期\n\n詳情請瀏覽\n\n其他學術成績
+ （語文科目）：https://www.jupas.edu.hk/tc/application-procedures/su
+ pporting-documents-submission/other-academic-results-language-subjects\n\n
+ 音樂考試成績：https://www.jupas.edu.hk/tc/application-procedures/su
+ pporting-documents-submission/music-qualifications\n\nACL：https://www.ju
+ pas.edu.hk/tc/application-procedures/supporting-documents-submission/alter
+ native-qualifications-in-chinese-language-acl\n\n前教育資料： https:
+ //www.jupas.edu.hk/tc/application-procedures/supporting-documents-submissi
+ on/prior-education\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:透過「大學聯招辦法」帳戶遞交其他學術成績（
+ 語文科目）、音樂考試成績、其他中國語文成績（ACL）
+ 及前教育資料的最後限期\n\n詳情請瀏覽\n\n其他學術成績
+ （語文科目）：https://www.jupas.edu.hk/tc/application-procedures/su
+ pporting-documents-submission/other-academic-results-language-subjects\n\n
+ 音樂考試成績：https://www.jupas.edu.hk/tc/application-procedures/su
+ pporting-documents-submission/music-qualifications\n\nACL：https://www.ju
+ pas.edu.hk/tc/application-procedures/supporting-documents-submission/alter
+ native-qualifications-in-chinese-language-acl\n\n前教育資料： https:
+ //www.jupas.edu.hk/tc/application-procedures/supporting-documents-submissi
+ on/prior-education\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64bfd
+DTSTART:20270510T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270510T090000Z
+SUMMARY:遞交SPN的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:學校校長遞交校長推薦計劃（SPN）的截止日期\n\
+ n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/befor
+ e-hkdse-results-announcement/school-principal-s-nominations-spn\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:學校校長遞交校長推薦計劃（SPN）的截止日期\n\
+ n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/befor
+ e-hkdse-results-announcement/school-principal-s-nominations-spn\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c06
+DTSTART:20270526T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270526T090000Z
+SUMMARY:更新課程選擇的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:繳交改選費及透過「大學聯招辦法」帳戶更新課
+ 程選擇的截止日期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/a
+ pplication-procedures/application-other-submission-deadline/selection-upda
+ ting-and-modification-of-programme-choices/#updating\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:繳交改選費及透過「大學聯招辦法」帳戶更新課
+ 程選擇的截止日期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/a
+ pplication-procedures/application-other-submission-deadline/selection-upda
+ ting-and-modification-of-programme-choices/#updating\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c0e
+DTSTART:20270526T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270526T090000Z
+SUMMARY:遞交SLP的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:透過「大學聯招辦法」帳戶遞交學生學習概覽（
+ SLP）的截止日期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/appl
+ ication-procedures/before-hkdse-results-announcement/student-learning-prof
+ ile-slp\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:透過「大學聯招辦法」帳戶遞交學生學習概覽（
+ SLP）的截止日期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/appl
+ ication-procedures/before-hkdse-results-announcement/student-learning-prof
+ ile-slp\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c19
+DTSTART:20270616T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270616T090000Z
+SUMMARY:確認香港中學文憑考試年份的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:透過「大學聯招辦法」帳戶確認香港中學文憑考
+ 試年份的截止日期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/e
+ ligibility/hkdse-examination-results/#confirm\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:透過「大學聯招辦法」帳戶確認香港中學文憑考
+ 試年份的截止日期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/e
+ ligibility/hkdse-examination-results/#confirm\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c22
+DTSTART;VALUE=DATE:20270702
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND;VALUE=DATE:20270703
+SUMMARY:屬CATI-5類別的申請人遞交出入境紀錄證明的截止日
+ 期\n
+CLASS:PUBLIC
+DESCRIPTION:屬CATI-5類別而符合居港規定（b）項的申請人遞
+ 交出入境紀錄證明的最後限期\n\n詳情請瀏覽\nhttps://www.ju
+ pas.edu.hk/tc/eligibility/eligibility-requirements/#category\n
+X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:屬CATI-5類別而符合居港規定（b）項的申請人遞
+ 交出入境紀錄證明的最後限期\n\n詳情請瀏覽\nhttps://www.ju
+ pas.edu.hk/tc/eligibility/eligibility-requirements/#category\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c2a
+DTSTART:20270709T010000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270709T010000Z
+SUMMARY:公布OEA及SPN特別考慮的結果\n
+CLASS:PUBLIC
+DESCRIPTION:透過「大學聯招辦法」帳戶公佈比賽／活動的經
+ 驗及成就（OEA）及校長推薦計劃（SPN）特別考慮的結果\n
+ \n詳情請瀏覽\n\nOEA：https://www.jupas.edu.hk/tc/application-procedu
+ res/post-hkdse-exam-results-announcement/feedback-on-special-consideration
+ /#OEA\n\nSPN：https://www.jupas.edu.hk/tc/application-procedures/post-hkd
+ se-exam-results-announcement/feedback-on-special-consideration/#SPN\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:透過「大學聯招辦法」帳戶公佈比賽／活動的經
+ 驗及成就（OEA）及校長推薦計劃（SPN）特別考慮的結果\n
+ \n詳情請瀏覽\n\nOEA：https://www.jupas.edu.hk/tc/application-procedu
+ res/post-hkdse-exam-results-announcement/feedback-on-special-consideration
+ /#OEA\n\nSPN：https://www.jupas.edu.hk/tc/application-procedures/post-hkd
+ se-exam-results-announcement/feedback-on-special-consideration/#SPN\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c31
+DTSTART;VALUE=DATE:20270714
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND;VALUE=DATE:20270715
+SUMMARY:香港考評局公布2027年度香港中學文憑考試成績\n
+CLASS:PUBLIC
+DESCRIPTION:香港考評局公布2027年度香港中學文憑考試成績\n
+X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:香港考評局公布2027年度香港中學文憑考試成績\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c39
+DTSTART:20270714T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270714T090000Z
+SUMMARY:遞交要求取消「大學聯招辦法」申請的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/other-information/cancellation-of-jupas-application\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/other-information/cancellation-of-jupas-application\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c42
+DTSTART;VALUE=DATE:20270714
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND;VALUE=DATE:20270717
+SUMMARY:院校暫停提供課程選擇建議或輔導之協議\n
+CLASS:PUBLIC
+DESCRIPTION:就修改課程選擇的協議：9所「大學聯招辦法」
+ 參與院校及SSSDP「資助計劃」院校暫停與申請人任何通訊
+ \n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/ap
+ plication-other-submission-deadline/selection-updating-and-modification-of
+ -programme-choices/#agreement\n
+X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:就修改課程選擇的協議：9所「大學聯招辦法」
+ 參與院校及SSSDP「資助計劃」院校暫停與申請人任何通訊
+ \n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-procedures/ap
+ plication-other-submission-deadline/selection-updating-and-modification-of
+ -programme-choices/#agreement\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c4a
+DTSTART:20270714T070000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270716T070000Z
+SUMMARY:修改課程選擇期間\n
+CLASS:PUBLIC
+DESCRIPTION:申請人可於此期間修改課程選擇\n\n詳情請瀏覽\n
+ https://www.jupas.edu.hk/tc/application-procedures/application-other-submi
+ ssion-deadline/selection-updating-and-modification-of-programme-choices/#m
+ odification\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:申請人可於此期間修改課程選擇\n\n詳情請瀏覽\n
+ https://www.jupas.edu.hk/tc/application-procedures/application-other-submi
+ ssion-deadline/selection-updating-and-modification-of-programme-choices/#m
+ odification\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c51
+DTSTART:20270716T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270716T090000Z
+SUMMARY:屬CATI-5類別的申請人遞交有效證件的截止日期\n
+CLASS:PUBLIC
+DESCRIPTION:屬CATI-5類別的申請人遞交有效證件的截止日期\n\
+ n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/eligibility/eligibility-requ
+ irements/#category\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:屬CATI-5類別的申請人遞交有效證件的截止日期\n\
+ n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/eligibility/eligibility-requ
+ irements/#category\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c58
+DTSTART:20270728T010000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270728T010000Z
+SUMMARY:公布殘疾申請人特別考慮的結果\n
+CLASS:PUBLIC
+DESCRIPTION:透過「大學聯招辦法」帳戶公布殘疾申請人特別
+ 考慮的結果\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/applicatio
+ n-procedures/post-hkdse-exam-results-announcement/feedback-on-special-cons
+ ideration/#disabilities\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:透過「大學聯招辦法」帳戶公布殘疾申請人特別
+ 考慮的結果\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/applicatio
+ n-procedures/post-hkdse-exam-results-announcement/feedback-on-special-cons
+ ideration/#disabilities\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c62
+DTSTART:20270804T010000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270804T010000Z
+SUMMARY:公布正式遴選結果\n
+CLASS:PUBLIC
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/post-hkdse-exam-results-announcement/main-round-offer\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/post-hkdse-exam-results-announcement/main-round-offer\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c6b
+DTSTART:20270805T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270805T090000Z
+SUMMARY:繳交正式遴選取錄資格留位費的最後限期\n
+CLASS:PUBLIC
+DESCRIPTION:申請人繳交留位費以接納正式遴選取錄資格的最
+ 後限期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proc
+ edures/post-hkdse-exam-results-announcement/main-round-offer/#accept_mr\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:申請人繳交留位費以接納正式遴選取錄資格的最
+ 後限期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proc
+ edures/post-hkdse-exam-results-announcement/main-round-offer/#accept_mr\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c71
+DTSTART;VALUE=DATE:20270811
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND;VALUE=DATE:20270812
+SUMMARY:香港考評局公布香港中學文憑考試成績覆核的結果\
+ n
+CLASS:PUBLIC
+DESCRIPTION:香港考評局公布香港中學文憑考試成績覆核的結
+ 果\n
+X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:香港考評局公布香港中學文憑考試成績覆核的結
+ 果\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c78
+DTSTART:20270812T010000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270812T090000Z
+SUMMARY:遞交重新審核申請要求\n
+CLASS:PUBLIC
+DESCRIPTION:取得覆核成績的申請人可透過「大學聯招辦法」
+ 帳戶遞交重新審核申請要求\n\n詳情請瀏覽\nhttps://www.jupas
+ .edu.hk/tc/application-procedures/post-hkdse-exam-results-announcement/mai
+ n-round-offer/request-for-reconsideration-of-application\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:取得覆核成績的申請人可透過「大學聯招辦法」
+ 帳戶遞交重新審核申請要求\n\n詳情請瀏覽\nhttps://www.jupas
+ .edu.hk/tc/application-procedures/post-hkdse-exam-results-announcement/mai
+ n-round-offer/request-for-reconsideration-of-application\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c7e
+DTSTART:20270819T010000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270819T010000Z
+SUMMARY:公布重新審核後遴選結果\n
+CLASS:PUBLIC
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/post-hkdse-exam-results-announcement/main-round-offer/#offerafterreco
+ n\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/post-hkdse-exam-results-announcement/main-round-offer/#offerafterreco
+ n\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c87
+DTSTART:20270819T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270819T090000Z
+SUMMARY:表示接納重新審核後取錄資格／繳交留位費的最後
+ 限期\n
+CLASS:PUBLIC
+DESCRIPTION:申請人表示接納重新審核後取錄資格／繳交留位
+ 費的最後限期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/applica
+ tion-procedures/post-hkdse-exam-results-announcement/main-round-offer/#acc
+ ept_recon\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:申請人表示接納重新審核後取錄資格／繳交留位
+ 費的最後限期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/applica
+ tion-procedures/post-hkdse-exam-results-announcement/main-round-offer/#acc
+ ept_recon\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c8e
+DTSTART:20270824T010000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270824T010000Z
+SUMMARY:公布補選結果（如適用）\n
+CLASS:PUBLIC
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/post-hkdse-exam-results-announcement/clearing-round-offer\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/application-proced
+ ures/post-hkdse-exam-results-announcement/clearing-round-offer\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c95
+DTSTART:20270824T090000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270824T090000Z
+SUMMARY:繳交補選取錄資格留位費的最後限期（如適用）\n
+CLASS:PUBLIC
+DESCRIPTION:獲得補選（如適用）取錄資格的申請人繳交留位
+ 費的最後限期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/applica
+ tion-procedures/post-hkdse-exam-results-announcement/clearing-round-offer/
+ #accept_cr\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:獲得補選（如適用）取錄資格的申請人繳交留位
+ 費的最後限期\n\n詳情請瀏覽\nhttps://www.jupas.edu.hk/tc/applica
+ tion-procedures/post-hkdse-exam-results-announcement/clearing-round-offer/
+ #accept_cr\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64c9b
+DTSTART:20270826T060000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270826T060000Z
+SUMMARY:於「大學聯招辦法」帳戶內保留「Offer Results and Feed
+ back」頁面作紀錄用的最後限期\n
+CLASS:PUBLIC
+DESCRIPTION:於「大學聯招辦法」帳戶內保留「Offer Results and 
+ Feedback」頁面作紀錄用的最後限期\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:於「大學聯招辦法」帳戶內保留「Offer Results and 
+ Feedback」頁面作紀錄用的最後限期\n
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b01c00f64ca2
+DTSTART:20270826T060000Z
+SEQUENCE:0
+TRANSP:OPAQUE
+DTEND:20270826T060000Z
+SUMMARY:表示不允許就讀學校存取申請結果的最後限期\n
+CLASS:PUBLIC
+DESCRIPTION:在校申請人於「大學聯招辦法」帳戶內表示不允
+ 許其就讀學校存取其申請結果的最後限期\n\n詳情請瀏覽h
+ ttps://www.jupas.edu.hk/tc/about-jupas/personal-data-personal-information-
+ protection\n
+DTSTAMP:20261121T160015Z
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:在校申請人於「大學聯招辦法」帳戶內表示不允
+ 許其就讀學校存取其申請結果的最後限期\n\n詳情請瀏覽h
+ ttps://www.jupas.edu.hk/tc/about-jupas/personal-data-personal-information-
+ protection\n
+END:VALARM
+END:VEVENT
+END:VCALENDAR

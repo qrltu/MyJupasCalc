@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a3a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MyJupasCalc">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="MyJupasCalc — 香港五所大學 JUPAS 分數計算與 2026 收生分位比較">
+  <title>MyJupasCalc</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-64.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 顶栏 -->
+  <header class="app-header">
+    <div class="header-title">
+      <img class="logo" src="icon-64.png" alt="MyJupasCalc logo">
+      <div>
+        <h1>MyJupasCalc</h1>
+        <p data-i18n="app.subtitle">五校 2026 收生分位比較 · v1.5.3</p>
+      </div>
+    </div>
+    <button id="settingsBtn" class="icon-btn" aria-label="設定" title="設定">⚙</button>
+  </header>
+
+  <!-- 页签栏：两行（第一行功能页签，第二行五所大学） -->
+  <nav class="tabs" id="tabs" role="tablist">
+    <div class="tab-row">
+      <button class="tab active" data-tab="me" role="tab" data-i18n="tab.me">我的成績</button>
+      <button class="tab" data-tab="choices" role="tab" data-i18n="tab.choices">我的志願</button>
+      <button class="tab" data-tab="favorites" role="tab" data-i18n="tab.favorites">收藏</button>
+      <button class="tab" data-tab="calendar" role="tab" data-i18n="tab.calendar">日曆</button>
+    </div>
+    <div class="tab-row schools">
+      <button class="tab" data-tab="hku" role="tab">HKU</button>
+      <button class="tab" data-tab="cuhk" role="tab">CUHK</button>
+      <button class="tab" data-tab="hkust" role="tab">HKUST</button>
+      <button class="tab" data-tab="polyu" role="tab">PolyU</button>
+      <button class="tab" data-tab="cityu" role="tab">CityU</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ============ 页签1：我的成绩 ============ -->
+    <section class="panel active" id="panel-me">
+      <div class="card">
+        <div class="card-head">
+          <h2 data-i18n="input.title">輸入你的 HKDSE 成績</h2>
+          <div class="mode-switch" id="modeSwitch">
+            <button class="mode-btn active" data-mode="grade" data-i18n="mode.grade">等級制</button>
+            <button class="mode-btn" data-mode="score" data-i18n="mode.score">分數制</button>
+          </div>
+        </div>
+        <p class="hint" id="modeHint">等級制：直接選擇 5** / 5* / 5 / 4 等；系統按各校換算表計分。</p>
+
+        <h3 class="section-title" data-i18n="core.title">核心科目（4 科）</h3>
+        <div class="subject-grid" id="coreSubjects">
+          <div class="subject-row" data-key="chi">
+            <label><span data-i18n="subject.chi">中國語文 </span><span class="en">Chinese</span></label>
+            <select class="grade-select"><option value="">—</option><option>5**</option><option>5*</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+            <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="分數" hidden>
+          </div>
+          <div class="subject-row" data-key="eng">
+            <label><span data-i18n="subject.eng">英國語文 </span><span class="en">English</span></label>
+            <select class="grade-select"><option value="">—</option><option>5**</option><option>5*</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+            <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="分數" hidden>
+          </div>
+          <div class="subject-row" data-key="math">
+            <label><span data-i18n="subject.math">數學 </span><span class="en">Mathematics</span></label>
+            <select class="grade-select"><option value="">—</option><option>5**</option><option>5*</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+            <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="分數" hidden>
+          </div>
+          <div class="subject-row" data-key="csd">
+            <label><span data-i18n="subject.csd">公民與社會發展 </span><span class="en">CSD</span></label>
+            <select class="grade-select"><option value="">—</option><option value="attained">達標 Attained</option><option value="unattained">未達標</option></select>
+            <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="不計分" hidden disabled>
+          </div>
+        </div>
+
+        <h3 class="section-title" data-i18n="elective.title">選修科目（最多 3 科）</h3>
+        <div class="subject-grid" id="electiveSubjects"></div>
+
+        <div class="actions">
+          <button id="clearBtn" class="btn btn-outline" data-i18n="btn.clear">清除</button>
+          <button id="saveBtn" class="btn btn-primary" data-i18n="btn.save">儲存成績</button>
+        </div>
+        <p class="save-status" id="saveStatus"></p>
+      </div>
+
+      <div class="card info-card">
+        <h3 data-i18n="usage.title">使用說明</h3>
+        <ul>
+          <li data-i18n="usage.1">在「我的成績」輸入各科成績，可切換等級制或分數制。</li>
+          <li data-i18n="usage.2">切換至 HKU / CUHK / HKUST / PolyU / CityU 頁簽，查看各專業按官網公式計算的加權分。</li>
+          <li><span data-i18n="usage.3a">你的分數會與該專業 2026 中位數比較：</span><span class="chip up-demo" data-i18n="chip.up">超過</span> <span class="chip down-demo" data-i18n="chip.down">低於</span> <span class="chip equal-demo" data-i18n="chip.equal">相等</span><span data-i18n="usage.3b">（底色可自訂）。</span></li>
+          <li data-i18n="usage.4">點選任一專業可查看簡介、科目權重、入學要求及面試安排。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 页签2：我的志愿 ============ -->
+    <section class="panel" id="panel-choices">
+      <div class="card choices-intro">
+        <div class="card-head">
+          <h2 data-i18n="choices.title">My Confirmed Programme Choices</h2>
+          <span class="badge" id="choiceCount">0 / 20</span>
+        </div>
+        <p class="hint" data-i18n="choices.hint">按 JUPAS 真實填報頁面排列：Priority 1–20，Band A(1–3) / B(4–6) / C(7–10) / D(11–15) / E(16–20) 以底色區分。可上移／下移調整順序或移除。</p>
+        <div class="actions">
+          <button id="addChoiceBtn" class="btn btn-outline" data-i18n="btn.addChoice">+ 從專業加入</button>
+        </div>
+      </div>
+      <div class="choices-table-wrap">
+        <table class="choices-table" id="choicesTable">
+          <thead><tr>
+            <th class="c-pri" title="Priority">#</th>
+            <th class="c-ins" title="Institution / Scheme">Inst.</th>
+            <th class="c-code" title="JUPAS Catalogue No.">Code</th>
+            <th class="c-title" title="Programme Full Title">Programme</th>
+            <th class="c-ops" title="操作" data-i18n="th.ops">操作</th>
+          </tr></thead>
+          <tbody id="choicesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 页签：收藏 ============ -->
+    <section class="panel" id="panel-favorites">
+      <div class="card fav-intro">
+        <div class="card-head">
+          <h2 data-i18n="fav.title">我的收藏</h2>
+          <span class="badge" id="favCount">0</span>
+        </div>
+        <p class="hint" data-i18n="fav.hint">按課程編號排序。加入志願的專業會自動收藏；點選專業可查看详情或直接加入志願。</p>
+      </div>
+      <div id="favList"></div>
+    </section>
+
+    <!-- ============ 页签：日历 ============ -->
+    <section class="panel" id="panel-calendar">
+      <div class="card cal-intro">
+        <div class="card-head">
+          <h2 data-i18n="cal.title">JUPAS 重要日程</h2>
+        </div>
+        <p class="hint" data-i18n="cal.hint">資料來源：JUPAS 官方訂閱日曆（涵蓋 2026–2027 年度申請週期）。</p>
+        <p class="save-status" id="calUpdated"></p>
+      </div>
+      <div id="calList"></div>
+      <details class="cal-past-group" id="calPastGroup">
+        <summary class="cal-past-toggle"><span data-i18n="cal.past">已過期日程</span> <span class="cal-past-count" id="calPastCount"></span></summary>
+        <div id="calPastList"></div>
+      </details>
+      <details class="cal-past-group" id="calIgnoredGroup" hidden>
+        <summary class="cal-past-toggle"><span data-i18n="cal.ignored">已忽略日程</span> <span class="cal-past-count" id="calIgnoredCount"></span></summary>
+        <div id="calIgnoredList"></div>
+      </details>
+      <div class="card cal-download-bottom">
+        <div class="cal-actions">
+          <a class="btn btn-primary" id="calSubscribe" href="webcal://www.jupas.edu.hk/tc/calendar/common/subscribe-JUPAS-Calendar.ics">📅 <span data-i18n="cal.subscribe">加入系統日曆</span></a>
+          <a class="btn btn-outline" id="calDownload" href="jupas-calendar.ics" download>⬇ <span data-i18n="cal.download">下載 .ics</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页签3-7：学校面板（JS 动态生成） ============ -->
+    <section class="panel" id="panel-hku"></section>
+    <section class="panel" id="panel-cuhk"></section>
+    <section class="panel" id="panel-hkust"></section>
+    <section class="panel" id="panel-polyu"></section>
+    <section class="panel" id="panel-cityu"></section>
+  </main>
+
+  <!-- 设置面板 -->
+  <div class="overlay" id="settingsOverlay" hidden>
+    <div class="sheet" role="dialog" aria-label="設定">
+      <div class="sheet-handle" role="button" aria-label="向下拖動或點擊關閉"><span></span></div>
+      <div class="sheet-head">
+        <h2 data-i18n="set.title">設定</h2>
+        <button class="icon-btn close-btn" data-close="settingsOverlay" aria-label="關閉">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="setting-group">
+          <h3 data-i18n="set.compare">分數比較底色</h3>
+          <p class="hint">自訂你的分數與中位數比較時的底色與文字色。</p>
+          <div class="color-setting" data-key="up">
+            <label>超過中位數</label>
+            <input type="color" id="colorUpBg" value="#c8e6c9">
+            <input type="color" id="colorUpFg" value="#1b5e20">
+          </div>
+          <div class="color-setting" data-key="down">
+            <label>低於中位數</label>
+            <input type="color" id="colorDownBg" value="#ffcdd2">
+            <input type="color" id="colorDownFg" value="#b71c1c">
+          </div>
+          <div class="color-setting" data-key="equal">
+            <label>等於中位數</label>
+            <input type="color" id="colorEqualBg" value="#e0e0e0">
+            <input type="color" id="colorEqualFg" value="#424242">
+          </div>
+        </div>
+        <div class="setting-group">
+          <h3 data-i18n="set.band">志願 Band 底色</h3>
+          <p class="hint">自訂「我的志願」各 Band 的底色與文字色。</p>
+          <div class="color-setting" data-band="A"><label data-i18n="band.A">Band A（1–3）</label><input type="color" id="bandABg" value="#f4cccc"><input type="color" id="bandAFg" value="#780000"></div>
+          <div class="color-setting" data-band="B"><label data-i18n="band.B">Band B（4–6）</label><input type="color" id="bandBBg" value="#f9d78a"><input type="color" id="bandBFg" value="#7f5300"></div>
+          <div class="color-setting" data-band="C"><label data-i18n="band.C">Band C（7–10）</label><input type="color" id="bandCBg" value="#fff2a8"><input type="color" id="bandCFg" value="#7a6600"></div>
+          <div class="color-setting" data-band="D"><label data-i18n="band.D">Band D（11–15）</label><input type="color" id="bandDBg" value="#b8e0c2"><input type="color" id="bandDFg" value="#0b5b2e"></div>
+          <div class="color-setting" data-band="E"><label data-i18n="band.E">Band E（16–20）</label><input type="color" id="bandEBg" value="#a9d5d8"><input type="color" id="bandEFg" value="#0a4a52"></div>
+        </div>
+        <div class="setting-group">
+          <h3 data-i18n="set.lang">語言 / Language</h3>
+          <div class="seg-control" id="langControl">
+            <button type="button" data-lang="zh-Hant" class="seg active">繁體中文</button>
+            <button type="button" data-lang="en" class="seg">English</button>
+            <button type="button" data-lang="zh-Hans" class="seg">简体中文</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <h3 data-i18n="set.theme">外觀 / Appearance</h3>
+          <div class="seg-control" id="themeControl">
+            <button type="button" data-theme="auto" class="seg active" data-i18n="set.theme.auto">跟隨系統</button>
+            <button type="button" data-theme="light" class="seg" data-i18n="set.theme.light">淺色</button>
+            <button type="button" data-theme="dark" class="seg" data-i18n="set.theme.dark">深色</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <h3 data-i18n="set.arrows">箭頭顯示</h3>
+          <label class="toggle-row">
+            <span data-i18n="set.arrows.label">顯示比較箭頭（↑ ↓ =）</span>
+            <input type="checkbox" id="showArrows" checked>
+          </label>
+        </div>
+        <div class="setting-group">
+          <h3 data-i18n="set.data">資料</h3>
+          <p class="hint">已收錄五校共 276 個 JUPAS 專業；計分規則與科目權重依各校官方計算器，分位以官網為主、PDF 補足。</p>
+        </div>
+        <div class="setting-group">
+          <h3 data-i18n="set.io">備份 / 轉移資料</h3>
+          <p class="hint" data-i18n="set.io.hint">匯出一個 JSON 檔，包含顏色設定、成績、志願、收藏／忽略的專業與日程、語言及外觀。可於其他裝置匯入還原。</p>
+          <div class="io-actions">
+            <button id="exportData" class="btn btn-outline" data-i18n="set.io.export">⬇ 匯出 JSON</button>
+            <button id="importData" class="btn btn-outline" data-i18n="set.io.import">⬆ 匯入 JSON</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+          </div>
+          <p class="save-status" id="ioStatus"></p>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button id="resetSettings" class="btn btn-outline" data-i18n="btn.reset">恢復預設</button>
+        <button id="saveSettings" class="btn btn-primary" data-i18n="btn.saveSettings">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 从专业加入志愿 -->
+  <div class="overlay" id="addOverlay" hidden>
+    <div class="sheet" role="dialog" aria-label="從專業加入志願">
+      <div class="sheet-handle" role="button" aria-label="向下拖動或點擊關閉"><span></span></div>
+      <div class="sheet-head">
+        <h2 data-i18n="add.title">從專業加入志願</h2>
+        <button class="icon-btn close-btn" data-close="addOverlay" aria-label="關閉">✕</button>
+      </div>
+      <div class="sheet-body">
+        <input class="search-box" id="addSearch" placeholder="搜尋專業代碼或名稱…" data-i18n-placeholder="add.search">
+        <div class="add-choice-list" id="addList"></div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-primary" data-close="addOverlay" data-i18n="add.done">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 专业详情弹窗 -->
+  <div class="overlay" id="detailOverlay" hidden>
+    <div class="sheet detail-sheet" role="dialog" aria-label="專業詳情">
+      <div class="sheet-handle" role="button" aria-label="向下拖動或點擊關閉"><span></span></div>
+      <div class="sheet-head">
+        <h2 id="detailTitle" data-i18n="detail.title">專業詳情</h2>
+        <button class="icon-btn close-btn" data-close="detailOverlay" aria-label="關閉">✕</button>
+      </div>
+      <div class="sheet-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="data_i18n.js"></script>
+  <script src="data_programs.js"></script>
+  <script src="calendar.js"></script>
+  <script src="hku_engine.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+
+  <footer class="app-footer">
+    <span data-i18n="footer">© 2026 RTKG · MyJupasCalc v1.5.3</span>
+  </footer>
+</body>
+</html>
