@@ -46,15 +46,15 @@
       'detail.intro':'專業簡介','detail.formula':'計分方法','detail.weight':'科目權重',
       'detail.req':'入學要求','detail.interview':'面試安排','detail.source':'資料來源',
       'detail.source.txt':'{s} 官方 2026 JUPAS 收生分數文件；計分公式依官網，僅供參考。',
-      'detail.year':'2026 收生分位','detail.calc':'計算過程','detail.yourscore':'你的分數','detail.uq':'上四分位 UQ','detail.median':'中位數 M','detail.lq':'下四分位 LQ',
+      'detail.year':'2026 收生分位','detail.calc':'計算過程','detail.yourscore':'你的分數','detail.uq':'上四分位 UQ','detail.avg':'平均分 Avg','detail.median':'中位數 M','detail.lq':'下四分位 LQ',
       'detail.noweight':'無特別權重',
-      'cmp.null':'未輸入','cmp.over':'超過中位數','cmp.below':'低於中位數','cmp.equal':'相等',
+      'cmp.null':'未輸入','cmp.over':'超過中位數','cmp.below':'低於中位數','cmp.overavg':'超過平均分','cmp.belowavg':'低於平均分','cmp.equal':'相等',
       'school.legend':'CE 2026 分位：UQ 上四分位 · M 中位數 · LQ 下四分位',
       'school.search':'搜尋專業代碼或名稱…','school.nohits':'沒有符合的專業。',
       'school.summary.input':'已輸入 {n} 科 · 共 {m} 個專業','school.summary.none':'尚未輸入成績 · {m} 個專業',
       'tag.interview':'需面試','tag.nointerview':'無面試','tag.score':'計分',
-      'tag.uq':'前四分位','tag.median':'中位數','tag.lq':'後四分位',
-      'tag.uqfull':'前四分位 (Upper Quartile)','tag.medfull':'中位數 (Median)','tag.lqfull':'後四分位 (Lower Quartile)',
+      'tag.uq':'前四分位','tag.avg':'平均分','tag.median':'中位數','tag.lq':'後四分位',
+      'tag.uqfull':'前四分位 (Upper Quartile)','tag.avgfull':'平均分 (Average)','tag.medfull':'中位數 (Median)','tag.lqfull':'後四分位 (Lower Quartile)',
       'set.title':'設定','set.compare':'分數比較底色','set.compare.hint':'自訂你的分數與中位數比較時的底色與文字色。',
       'set.up':'超過中位數','set.down':'低於中位數','set.equal':'等於中位數',
       'set.band':'志願 Band 底色','set.band.hint':'自訂「我的志願」各 Band 的底色與文字色。',
@@ -65,7 +65,7 @@
       'set.data':'資料','set.io':'備份 / 轉移資料','set.io.hint':'匯出一個 JSON 檔，包含顏色設定、成績、志願、收藏／忽略的專業與日程、語言及外觀。可於其他裝置匯入還原。','set.io.export':'⬇ 匯出 JSON','set.io.import':'⬆ 匯入 JSON','set.io.ok':'完成，已套用。','set.io.fail':'匯入失敗，請確認檔案格式。','set.data.hint':'已收錄五校共 276 個 JUPAS 專業；計分規則與科目權重依各校官方計算器，分位以官網為主、PDF 補足。',
       'btn.reset':'恢復預設','btn.saveSettings':'儲存設定',
       'added.title':'已加入志願','notadded.title':'加入志願',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.3'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.4'
     },
     'en':{
       'app.title':'MyJupasCalc','app.subtitle':'5 Universities 2026 Admission Percentiles',
@@ -105,15 +105,15 @@
       'detail.intro':'Introduction','detail.formula':'Scoring Method','detail.weight':'Subject Weighting',
       'detail.req':'Entry Requirements','detail.interview':'Interview','detail.source':'Source',
       'detail.source.txt':'{s} official 2026 JUPAS admission scores; scoring follows the official website, for reference only.',
-      'detail.year':'2026 Admission Percentiles','detail.calc':'Calculation','detail.yourscore':'Your score','detail.uq':'Upper Quartile UQ','detail.median':'Median M','detail.lq':'Lower Quartile LQ',
+      'detail.year':'2026 Admission Percentiles','detail.calc':'Calculation','detail.yourscore':'Your score','detail.uq':'Upper Quartile UQ','detail.avg':'Average Avg','detail.median':'Median M','detail.lq':'Lower Quartile LQ',
       'detail.noweight':'No special weighting',
-      'cmp.null':'Not entered','cmp.over':'Above median','cmp.below':'Below median','cmp.equal':'Equal',
+      'cmp.null':'Not entered','cmp.over':'Above median','cmp.below':'Below median','cmp.overavg':'Above average','cmp.belowavg':'Below average','cmp.equal':'Equal',
       'school.legend':'CE 2026 quartiles: UQ Upper · M Median · LQ Lower',
       'school.search':'Search code or name…','school.nohits':'No matching programme.',
       'school.summary.input':'{n} subjects entered · {m} programmes','school.summary.none':'No results entered · {m} programmes',
       'tag.interview':'Interview','tag.nointerview':'No interview','tag.score':'Scoring',
-      'tag.uq':'UQ','tag.median':'Median','tag.lq':'LQ',
-      'tag.uqfull':'Upper Quartile','tag.medfull':'Median','tag.lqfull':'Lower Quartile',
+      'tag.uq':'UQ','tag.avg':'Avg','tag.median':'Median','tag.lq':'LQ',
+      'tag.uqfull':'Upper Quartile','tag.avgfull':'Average','tag.medfull':'Median','tag.lqfull':'Lower Quartile',
       'set.title':'Settings','set.compare':'Comparison Colours','set.compare.hint':'Customise background and text colours for score comparison.',
       'set.up':'Above median','set.down':'Below median','set.equal':'Equal to median',
       'set.band':'Choice Band Colours','set.band.hint':'Customise colours for each Band in My Choices.',
@@ -124,7 +124,7 @@
       'set.data':'Data','set.io':'Backup / Transfer','set.io.hint':'Export a JSON file containing colours, grades, choices, favourites/ignored programmes and events, language and appearance. Import on another device to restore.','set.io.export':'⬇ Export JSON','set.io.import':'⬆ Import JSON','set.io.ok':'Done, applied.','set.io.fail':'Import failed. Please check the file format.','set.data.hint':'276 JUPAS programmes across 5 universities; scoring and weights follow each official calculator, quartiles from official site with PDF supplement.',
       'btn.reset':'Reset','btn.saveSettings':'Save Settings',
       'added.title':'Added to choices','notadded.title':'Add to choices',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.3'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.4'
     },
     'zh-Hans':{
       'app.title':'MyJupasCalc','app.subtitle':'五校 2026 收生分位比较',
@@ -164,15 +164,15 @@
       'detail.intro':'专业简介','detail.formula':'计分方法','detail.weight':'科目权重',
       'detail.req':'入学要求','detail.interview':'面试安排','detail.source':'资料来源',
       'detail.source.txt':'{s} 官方 2026 JUPAS 收生分数文件；计分公式依官网，仅供参考。',
-      'detail.year':'2026 收生分位','detail.calc':'计算过程','detail.yourscore':'你的分数','detail.uq':'上四分位 UQ','detail.median':'中位数 M','detail.lq':'下四分位 LQ',
+      'detail.year':'2026 收生分位','detail.calc':'计算过程','detail.yourscore':'你的分数','detail.uq':'上四分位 UQ','detail.avg':'平均分 Avg','detail.median':'中位数 M','detail.lq':'下四分位 LQ',
       'detail.noweight':'无特别权重',
-      'cmp.null':'未输入','cmp.over':'超过中位数','cmp.below':'低于中位数','cmp.equal':'相等',
+      'cmp.null':'未输入','cmp.over':'超过中位数','cmp.below':'低于中位数','cmp.overavg':'超过平均分','cmp.belowavg':'低于平均分','cmp.equal':'相等',
       'school.legend':'CE 2026 分位：UQ 上四分位 · M 中位数 · LQ 下四分位',
       'school.search':'搜索专业代码或名称…','school.nohits':'没有符合的专业。',
       'school.summary.input':'已输入 {n} 科 · 共 {m} 个专业','school.summary.none':'尚未输入成绩 · {m} 个专业',
       'tag.interview':'需面试','tag.nointerview':'无面试','tag.score':'计分',
-      'tag.uq':'前四分位','tag.median':'中位数','tag.lq':'后四分位',
-      'tag.uqfull':'前四分位 (Upper Quartile)','tag.medfull':'中位数 (Median)','tag.lqfull':'后四分位 (Lower Quartile)',
+      'tag.uq':'前四分位','tag.avg':'平均分','tag.median':'中位数','tag.lq':'后四分位',
+      'tag.uqfull':'前四分位 (Upper Quartile)','tag.avgfull':'平均分 (Average)','tag.medfull':'中位数 (Median)','tag.lqfull':'后四分位 (Lower Quartile)',
       'set.title':'设置','set.compare':'分数比较底色','set.compare.hint':'自定义你的分数与中位数比较时的底色与文字色。',
       'set.up':'超过中位数','set.down':'低于中位数','set.equal':'等于中位数',
       'set.band':'志愿 Band 底色','set.band.hint':'自定义「我的志愿」各 Band 的底色与文字色。',
@@ -183,7 +183,7 @@
       'set.data':'资料','set.io':'备份 / 转移资料','set.io.hint':'导出一个 JSON 文件，包含颜色设置、成绩、志愿、收藏／忽略的专业与日程、语言及外观。可在其他设备导入还原。','set.io.export':'⬇ 导出 JSON','set.io.import':'⬆ 导入 JSON','set.io.ok':'完成，已套用。','set.io.fail':'导入失败，请确认文件格式。','set.data.hint':'已收录五校共 276 个 JUPAS 专业；计分规则与科目权重依各校官方计算器，分位以官网为主、PDF 补足。',
       'btn.reset':'恢复预设','btn.saveSettings':'保存设置',
       'added.title':'已加入志愿','notadded.title':'加入志愿',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.3'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.4'
     }
   };
 

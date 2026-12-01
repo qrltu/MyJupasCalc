@@ -1,5 +1,5 @@
 /* Service Worker — 离线缓存 */
-const CACHE = 'myjupascalc-v1.5.3-20261130';
+const CACHE = 'myjupascalc-v1.5.4-20261201';
 const ASSETS = [
   './', './index.html', './styles.css', './i18n.js', './data.js', './data_i18n.js', './data_programs.js', './calendar.js', './hku_engine.js', './engine.js', './app.js', './manifest.json',
   './icon-64.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png',

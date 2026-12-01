@@ -416,7 +416,7 @@ function loadState(){
 /* ---------- 资料导出 / 导入（JSON 备份转移） ---------- */
 function exportData(){
   const payload={
-    app:'MyJupasCalc', version:'1.5.3', exportedAt:new Date().toISOString(),
+    app:'MyJupasCalc', version:'1.5.4', exportedAt:new Date().toISOString(),
     state:JSON.parse(JSON.stringify(state)),
     prefs:{
       lang:(typeof I18N!=='undefined')?I18N.getLang():null,
@@ -556,12 +556,19 @@ function calcProgramScore(prog){
 function round(n){ return Math.round((n+Number.EPSILON)*100)/100; }
 
 /* ---------- 比较底色 ---------- */
-function compareClass(my,median){
+function compareClass(my,median,avgMode){
   if(my===null||median===null||median===undefined) return {cls:'score-none',arrow:'',label:t('cmp.null')};
   const diff=round(my-median);
   if(Math.abs(diff)<0.001) return {cls:'score-equal',arrow:state.settings.showArrows?'=':'',label:t('cmp.equal')};
-  if(diff>0) return {cls:'score-up',arrow:state.settings.showArrows?'↑':'',label:t('cmp.over')};
-  return {cls:'score-down',arrow:state.settings.showArrows?'↓':'',label:t('cmp.below')};
+  if(diff>0) return {cls:'score-up',arrow:state.settings.showArrows?'↑':'',label:t(avgMode?'cmp.overavg':'cmp.over')};
+  return {cls:'score-down',arrow:state.settings.showArrows?'↓':'',label:t(avgMode?'cmp.belowavg':'cmp.below')};
+}
+// PolyU 等以平均分(Avg)为比较基准与首项标签；其余学校用 UQ/Median
+function scoreBasis(p){
+  if(p && p.avg!=null && p.avg!==undefined){
+    return {value:p.avg, avgMode:true, uq:t('tag.avg'), uqFull:t('tag.avgfull'), detailUq:t('detail.avg'), uqValue:p.avg};
+  }
+  return {value:p?p.median:null, avgMode:false, uq:t('tag.uq'), uqFull:t('tag.uqfull'), detailUq:t('detail.uq'), uqValue:p?p.uq:null};
 }
 
 /* ---------- 构建学校面板 ---------- */
@@ -629,7 +636,8 @@ function renderSchool(id){
   filtered=filtered.slice().sort((a,b)=>rank(a.code)-rank(b.code));
   list.innerHTML=filtered.map(p=>{
     const my=calcProgramScore(p);
-    const cmp=compareClass(my,p.median);
+    const basis=scoreBasis(p);
+    const cmp=compareClass(my,basis.value,basis.avgMode);
     const pcode=normCode(p.code);
     const added=!!state.choices.find(c=>normCode(c.code)===pcode);
     const fav=isFav(p.code), ign=isIgnored(p.code);
@@ -653,7 +661,7 @@ function renderSchool(id){
         </div>
         <div class="prog-meta">
           <div class="meta-row">
-            <span class="tag" title="${t('tag.uqfull')}">${t('tag.uq')}：${p.uq??'—'}</span>
+            <span class="tag" title="${basis.uqFull}">${basis.uq}：${basis.uqValue??'—'}</span>
             <span class="tag" title="${t('tag.medfull')}">${t('tag.median')}：${p.median??'—'}</span>
             <span class="tag" title="${t('tag.lqfull')}">${t('tag.lq')}：${p.lq??'—'}</span>
           </div>
@@ -682,7 +690,8 @@ function openDetail(schoolId,code){
   const p=s.programs.find(x=>x.code===code);
   if(!p) return;
   const my=calcProgramScore(p);
-  const cmp=compareClass(my,p.median);
+  const basis=scoreBasis(p);
+  const cmp=compareClass(my,basis.value,basis.avgMode);
   const lang=(typeof I18N!=='undefined')?I18N.getLang():'zh-Hant';
   const dName=profText(p,'name');
   const pcode=normCode(p.code);
@@ -734,7 +743,7 @@ function openDetail(schoolId,code){
       <h3>${lang==='en'?(dName||p.nameEn):(dName||p.nameZh)}</h3>
       <div class="en">${lang==='en'?(p.nameZh||''):(dName&&dName!==p.nameZh?dName:(p.nameEn||''))}</div>
     </div>
-    ${my!==null?`<div class="score-box clickable detail-score-jump ${cmp.cls}" id="detailScoreBox" role="button" tabindex="0" title="${t('cal.jumptocalc')||'查看計算過程'}" style="text-align:center;padding:10px;margin-bottom:14px"><div class="val">${t('detail.yourscore')}：${my} <span class="arrow">${cmp.arrow}</span></div><div class="lbl">${cmp.label}（${t('tag.median')} ${p.median??'—'}） · ${t('cal.jumptocalc')||'查看計算過程'} ↓</div></div>`:''}
+    ${my!==null?`<div class="score-box clickable detail-score-jump ${cmp.cls}" id="detailScoreBox" role="button" tabindex="0" title="${t('cal.jumptocalc')||'查看計算過程'}" style="text-align:center;padding:10px;margin-bottom:14px"><div class="val">${t('detail.yourscore')}：${my} <span class="arrow">${cmp.arrow}</span></div><div class="lbl">${cmp.label}（${basis.avg?basis.uq:t('tag.median')} ${basis.avg?basis.uqValue:(p.median??'—')}） · ${t('cal.jumptocalc')||'查看計算過程'} ↓</div></div>`:''}
     <div class="detail-section"><h4>${t('detail.intro')}</h4><p>${dIntro||p.intro||'—'}</p></div>
     <div class="detail-section"><h4>${t('detail.formula')}</h4><p>${p.formula}</p></div>
     <div class="detail-section"><h4>${t('detail.weight')}</h4><div>${weights||`<span class="wtag">${t('detail.noweight')||'無特別權重'}</span>`}</div></div>
@@ -747,7 +756,7 @@ function openDetail(schoolId,code){
       <h4>${t('detail.calc')||'計算過程'}</h4>
       <span class="detail-year-tag">${t('detail.year')||'2026 收生分位'}</span>
       <div class="detail-grid">
-        <div class="detail-stat"><div class="v">${p.uq??'—'}</div><div class="k">${t('detail.uq')}</div></div>
+        <div class="detail-stat"><div class="v">${basis.uqValue??'—'}</div><div class="k">${basis.detailUq}</div></div>
         <div class="detail-stat"><div class="v">${p.median??'—'}</div><div class="k">${t('detail.median')}</div></div>
         <div class="detail-stat"><div class="v">${p.lq??'—'}</div><div class="k">${t('detail.lq')}</div></div>
       </div>
