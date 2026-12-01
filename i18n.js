@@ -62,10 +62,11 @@
       'set.arrows':'箭頭顯示','set.arrows.label':'顯示比較箭頭（↑ ↓ =）',
       'set.lang':'語言 / Language','set.lang.hant':'繁體中文','set.lang.en':'English','set.lang.hans':'简体中文',
       'set.theme':'外觀 / Appearance','set.theme.auto':'跟隨系統','set.theme.light':'淺色','set.theme.dark':'深色',
-      'set.data':'資料','set.io':'備份 / 轉移資料','set.io.hint':'匯出一個 JSON 檔，包含顏色設定、成績、志願、收藏／忽略的專業與日程、語言及外觀。可於其他裝置匯入還原。','set.io.export':'⬇ 匯出 JSON','set.io.import':'⬆ 匯入 JSON','set.io.ok':'完成，已套用。','set.io.fail':'匯入失敗，請確認檔案格式。','set.data.hint':'已收錄五校共 276 個 JUPAS 專業；計分規則與科目權重依各校官方計算器，分位以官網為主、PDF 補足。',
+      'set.data':'資料','set.io':'備份 / 轉移資料','set.io.hint':'匯出一個 JSON 檔，包含顏色設定、成績、志願、收藏／忽略的專業與日程、語言及外觀。可於其他裝置匯入還原。','set.io.export':'⬇ 匯出 JSON','set.io.import':'⬆ 匯入 JSON','set.io.ok':'完成，已套用。','set.io.fail':'匯入失敗，請確認檔案格式。','set.data.hint':'已收錄五校共 261 個 JUPAS 專業；計分規則與科目權重依各校官方計算器，分位以官網為主、PDF 補足。',
       'btn.reset':'恢復預設','btn.saveSettings':'儲存設定',
+      'set.refresh':'刷新應用程式 / Refresh','set.refresh.hint':'清除離線快取以更新至最新版本，或恢復初始設定（清除成績、志願、收藏與配色）。','set.refresh.btn':'⟳ 刷新 / 更新應用','set.refresh.desc':'選擇要執行的動作，完成後應用程式會自動重新載入。','set.refresh.cache':'更新至最新版本','set.refresh.cache.hint':'清除離線快取並重新註冊，加載最新程式碼。','set.refresh.reset':'恢復初始設定','set.refresh.reset.hint':'清除成績、志願、收藏、忽略與配色，回到預設配置。此動作無法復原。','set.refresh.cancel':'取消','set.refresh.go':'開始刷新','set.refresh.doing':'正在刷新…','set.refresh.none':'請至少選擇一項動作。','set.refresh.done':'完成，正在重新載入…',
       'added.title':'已加入志願','notadded.title':'加入志願',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.4'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.17'
     },
     'en':{
       'app.title':'MyJupasCalc','app.subtitle':'5 Universities 2026 Admission Percentiles',
@@ -121,10 +122,11 @@
       'set.arrows':'Arrows','set.arrows.label':'Show comparison arrows (↑ ↓ =)',
       'set.lang':'Language / 語言','set.lang.hant':'繁體中文','set.lang.en':'English','set.lang.hans':'简体中文',
       'set.theme':'Appearance / 外觀','set.theme.auto':'Follow system','set.theme.light':'Light','set.theme.dark':'Dark',
-      'set.data':'Data','set.io':'Backup / Transfer','set.io.hint':'Export a JSON file containing colours, grades, choices, favourites/ignored programmes and events, language and appearance. Import on another device to restore.','set.io.export':'⬇ Export JSON','set.io.import':'⬆ Import JSON','set.io.ok':'Done, applied.','set.io.fail':'Import failed. Please check the file format.','set.data.hint':'276 JUPAS programmes across 5 universities; scoring and weights follow each official calculator, quartiles from official site with PDF supplement.',
+      'set.data':'Data','set.io':'Backup / Transfer','set.io.hint':'Export a JSON file containing colours, grades, choices, favourites/ignored programmes and events, language and appearance. Import on another device to restore.','set.io.export':'⬇ Export JSON','set.io.import':'⬆ Import JSON','set.io.ok':'Done, applied.','set.io.fail':'Import failed. Please check the file format.','set.data.hint':'261 JUPAS programmes across 5 universities; scoring and weights follow each official calculator, quartiles from official site with PDF supplement.',
       'btn.reset':'Reset','btn.saveSettings':'Save Settings',
+      'set.refresh':'Refresh App','set.refresh.hint':'Clear offline cache to update to the latest version, or restore initial settings (clears grades, choices, favourites and colours).','set.refresh.btn':'⟳ Refresh / Update App','set.refresh.desc':'Choose the actions to run. The app will reload automatically when done.','set.refresh.cache':'Update to latest version','set.refresh.cache.hint':'Clear offline cache and re-register to load the latest code.','set.refresh.reset':'Restore initial settings','set.refresh.reset.hint':'Clear grades, choices, favourites, ignored items and colours, back to defaults. This cannot be undone.','set.refresh.cancel':'Cancel','set.refresh.go':'Start refresh','set.refresh.doing':'Refreshing…','set.refresh.none':'Please select at least one action.','set.refresh.done':'Done, reloading…',
       'added.title':'Added to choices','notadded.title':'Add to choices',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.4'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.17'
     },
     'zh-Hans':{
       'app.title':'MyJupasCalc','app.subtitle':'五校 2026 收生分位比较',
@@ -180,10 +182,11 @@
       'set.arrows':'箭头显示','set.arrows.label':'显示比较箭头（↑ ↓ =）',
       'set.lang':'语言 / Language','set.lang.hant':'繁体中文','set.lang.en':'English','set.lang.hans':'简体中文',
       'set.theme':'外观 / Appearance','set.theme.auto':'跟随系统','set.theme.light':'浅色','set.theme.dark':'深色',
-      'set.data':'资料','set.io':'备份 / 转移资料','set.io.hint':'导出一个 JSON 文件，包含颜色设置、成绩、志愿、收藏／忽略的专业与日程、语言及外观。可在其他设备导入还原。','set.io.export':'⬇ 导出 JSON','set.io.import':'⬆ 导入 JSON','set.io.ok':'完成，已套用。','set.io.fail':'导入失败，请确认文件格式。','set.data.hint':'已收录五校共 276 个 JUPAS 专业；计分规则与科目权重依各校官方计算器，分位以官网为主、PDF 补足。',
+      'set.data':'资料','set.io':'备份 / 转移资料','set.io.hint':'导出一个 JSON 文件，包含颜色设置、成绩、志愿、收藏／忽略的专业与日程、语言及外观。可在其他设备导入还原。','set.io.export':'⬇ 导出 JSON','set.io.import':'⬆ 导入 JSON','set.io.ok':'完成，已套用。','set.io.fail':'导入失败，请确认文件格式。','set.data.hint':'已收录五校共 261 个 JUPAS 专业；计分规则与科目权重依各校官方计算器，分位以官网为主、PDF 补足。',
       'btn.reset':'恢复预设','btn.saveSettings':'保存设置',
+      'set.refresh':'刷新应用 / Refresh','set.refresh.hint':'清除离线缓存以更新到最新版本，或恢复初始设置（清除成绩、志愿、收藏与配色）。','set.refresh.btn':'⟳ 刷新 / 更新应用','set.refresh.desc':'选择要执行的操作，完成后应用会自动重新载入。','set.refresh.cache':'更新到最新版本','set.refresh.cache.hint':'清除离线缓存并重新注册，加载最新代码。','set.refresh.reset':'恢复初始设置','set.refresh.reset.hint':'清除成绩、志愿、收藏、忽略与配色，回到默认配置。此操作无法撤销。','set.refresh.cancel':'取消','set.refresh.go':'开始刷新','set.refresh.doing':'正在刷新…','set.refresh.none':'请至少选择一项操作。','set.refresh.done':'完成，正在重新载入…',
       'added.title':'已加入志愿','notadded.title':'加入志愿',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.4'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.17'
     }
   };
 
@@ -206,7 +209,7 @@
     '數學延伸部分 M2':{'en':'Mathematics Extended Part (Module 2)','zh-Hans':'数学延伸部分 M2'}
   };
 
-  var lang='zh-Hant';
+  var lang='en'; // 首次默认英文；已有偏好保留用户选择
   try{ var saved=localStorage.getItem(LANG_KEY); if(saved&&DICT[saved]) lang=saved; }
   catch(e){}
 
@@ -232,7 +235,7 @@
   }
 
   /* 主题：跟随系统 + 手动三选一 */
-  function getThemePref(){ try{ return localStorage.getItem(THEME_KEY)||'auto'; }catch(e){ return 'auto'; } }
+  function getThemePref(){ try{ return localStorage.getItem(THEME_KEY)||'light'; }catch(e){ return 'light'; } }
   function applyTheme(){
     var pref=getThemePref();
     var root=document.documentElement;

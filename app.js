@@ -29,7 +29,8 @@ const SCHOOL_PDFS={
   hku:[{file:'hku.pdf',label:'2026 港大 JUPAS 收生分數',labelEn:'HKU 2026 Admissions Scores'}],
   cuhk:[{file:'cuhk.pdf',label:'2026 中大 JUPAS 收生分數',labelEn:'CUHK 2026 Admissions Scores'},
         {file:'cuhk_interview.pdf',label:'中大面試安排',labelEn:'CUHK Interview Arrangement'}],
-  hkust:[{file:'hkust.pdf',label:'2026 科大 JUPAS 收生分數',labelEn:'HKUST 2026 Admissions Scores'}],
+  hkust:[{file:'hkust.pdf',label:'2026 科大 JUPAS 收生分數',labelEn:'HKUST 2026 Admissions Scores'},
+         {file:'hkust_brochure_2027.pdf',label:'2027 科大招生手冊（計分規則）',labelEn:'HKUST 2027 UG Brochure (Admissions)'}],
   polyu:[{file:'polyu.pdf',label:'2026 理大 JUPAS 收生分數',labelEn:'PolyU 2026 Admissions Scores'}],
   cityu:[{file:'cityu.pdf',label:'2026 城大 JUPAS 收生分數',labelEn:'CityU 2026 Admissions Scores'}],
 };
@@ -45,9 +46,10 @@ function pdfSources(file){
 
 /* ---------- 收藏 / 忽略 辅助（代码统一带 JS 前缀） ---------- */
 function normCode(c){ return 'JS'+String(c||'').replace(/^JS/,'').toUpperCase(); }
-// 通过学校 abbr 或 id 找到学校 id + 专业对象（供志愿/收藏页跳详情用）
+// 通过学校 abbr / id / 别名找到学校 id + 专业对象（供志愿/收藏页跳详情用）
 function findProgram(schoolKey,code){
-  const sid=Object.keys(SCHOOLS).find(k=>k===schoolKey||SCHOOLS[k].abbr===schoolKey);
+  const ALIAS={CityUHK:'cityu',CityU:'cityu'};
+  const sid=Object.keys(SCHOOLS).find(k=>k===schoolKey||SCHOOLS[k].abbr===schoolKey||ALIAS[schoolKey]===k);
   if(!sid) return null;
   const p=SCHOOLS[sid].programs.find(x=>normCode(x.code)===normCode(code));
   return p?{id:sid,p:p}:null;
@@ -128,8 +130,57 @@ let state = {
   },
 };
 
-// 默认预设志愿（首次使用）
+// 默认预设志愿（兜底）
 const DEFAULT_CHOICES = () => PRESET_CHOICES.map(c => ({...c}));
+
+// 首次使用默认配置（来自 2026-12-01 备份）：成绩 / 志愿 / 收藏 / 忽略 / 配色
+// 仅在 localStorage 完全为空时载入；已有数据一律保留用户自己的选择。
+const DEFAULT_STATE = () => ({
+  mode: 'grade',
+  grades: { chi:'3', eng:'5', math:'5', csd:'attained' },
+  scores: {},
+  electives: [
+    { subject:'化學 Chemistry', grade:'4' },
+    { subject:'物理 Physics', grade:'4' },
+    { subject:'數學延伸部分 M1', grade:'5' }
+  ],
+  choices: [
+    { school:'CUHK',   code:'JS4446', name:'Information Engineering', funding:'UGC-funded' },
+    { school:'CUHK',   code:'JS4434', name:'Electronic Engineering', funding:'UGC-funded' },
+    { school:'HKUST',  code:'JS5181', name:'Science (Group A) with Extended Major in Artificial Intelligence', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3180', name:'BEng (Hons) Scheme in Information and Artificial Intelligence Engineering (Internet-of-Things / Artificial Intelligence / Information Security)', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3140', name:'BEng (Hons) Scheme in Aeronautical Engineering (Aeronautical Engineering / Air Transport Engineering)', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3005', name:'Engineering - Bachelor’s Degree Scheme', funding:'UGC-funded' },
+    { school:'CUHK',   code:'JS4408', name:'Mechanical and Automation Engineering', funding:'UGC-funded' },
+    { school:'CUHK',   code:'JS4458', name:'Systems Engineering and Engineering Management', funding:'UGC-funded' },
+    { school:'CUHK',   code:'JS4462', name:'Energy and Environmental Engineering', funding:'UGC-funded' },
+    { school:'CUHK',   code:'JS4470', name:'Materials Science and Engineering', funding:'UGC-funded' },
+    { school:'HKUST',  code:'JS5102', name:'Science (Group A)', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3310', name:'BSc (Hons) Scheme in Hotel and Tourism Management (Hotel Management / Smart Tourism and Hospitality / Event and Experience Management)', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3739', name:'BEng (Hons) in Civil Engineering', funding:'UGC-funded' },
+    { school:'HKU',    code:'JS6717', name:'Bachelor of Social Sciences', funding:'UGC-funded' },
+    { school:'CUHK',   code:'JS4801', name:'Social Science', funding:'UGC-funded' },
+    { school:'CUHK',   code:'JS4848', name:'Government and Public Administration', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3741', name:'BEng (Hons) Scheme in Mechanical Engineering (Intelligent Robotics Engineering / Mechanical Engineering)', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3211', name:'BEng (Hons) in Building Sciences and Engineering', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3791', name:'BSc (Hons) in Building Engineering and Management', funding:'UGC-funded' },
+    { school:'CityUHK',code:'JS1210', name:'BEng Materials Science and Engineering (Features: HKIE Accredited / Industrial and Research Internships / Overseas Double-degrees / Knowledge Transfer / World-leading Research)', funding:'UGC-funded' }
+  ],
+  favorites: ['JS6200','JS4446','JS4434','JS3180','JS3140','JS3739','JS4408','JS3150','JS3170','JS4462','JS4470','JS5102','JS4801','JS4848','JS3310','JS6717','JS3741','JS3211','JS3791','JS1210','JS3005','JS5711','JS5181','JS4458'],
+  ignored: ['JS6107','JS6406','JS6224','JS6884','JSN/A','JS6896','JS6808','JS6860','JS6781','JS6846'],
+  ignoredEvents: ['hkdse-2027-withdraw','6b01c00f647e8','6b01c00f64a02'],
+  settings: {
+    upBg:'#ff8c82', upFg:'#831100',
+    downBg:'#b1dd8b', downFg:'#4e7a27',
+    equalBg:'#e0e0e0', equalFg:'#1a0a52',
+    showArrows:true,
+    bandA:'#f4cccc', bandAFg:'#780000',
+    bandB:'#f9d78a', bandBFg:'#7f5300',
+    bandC:'#fff2a8', bandCFg:'#7a6600',
+    bandD:'#b8e0c2', bandDFg:'#0b5b2e',
+    bandE:'#a9d5d8', bandEFg:'#0a4a52'
+  }
+});
 
 /* ---------- 顶栏高度同步（跨设备：刘海屏 / 系统字号 / 横竖屏） ---------- */
 function syncHeaderOffset(){
@@ -216,6 +267,7 @@ function bindModeSwitch(){
       $('#modeHint').textContent = state.mode==='grade' ? t('mode.hint.grade') : t('mode.hint.score');
       updateModeUI();
       saveState();
+      renderScoreViews();
     });
   });
 }
@@ -237,28 +289,30 @@ function updateModeUI(){
 }
 
 /* ---------- 核心科输入监听 ---------- */
+// 成绩变更后刷新所有依赖分数的视图（学校页 / 志愿页）
+function renderScoreViews(){ renderSchools(); renderChoices(); }
 function bindCoreInputs(){
   $$('#coreSubjects .subject-row').forEach(row=>{
     const key = row.dataset.key;
     row.querySelector('.grade-select').addEventListener('change',e=>{
-      state.grades[key]=e.target.value; saveState(); renderSchools();
+      state.grades[key]=e.target.value; saveState(); renderScoreViews();
     });
     row.querySelector('.score-input').addEventListener('input',e=>{
-      state.scores[key]=e.target.value===''?null:parseFloat(e.target.value); saveState(); renderSchools();
+      state.scores[key]=e.target.value===''?null:parseFloat(e.target.value); saveState(); renderScoreViews();
     });
   });
   $$('#electiveSubjects .subject-row').forEach((row,i)=>{
     row.querySelector('.course-select').addEventListener('change',e=>{
       state.electives[i] = state.electives[i]||{};
-      state.electives[i].subject=e.target.value; saveState(); renderSchools();
+      state.electives[i].subject=e.target.value; saveState(); renderScoreViews();
     });
     row.querySelector('.grade-select').addEventListener('change',e=>{
       state.electives[i] = state.electives[i]||{};
-      state.electives[i].grade=e.target.value; saveState(); renderSchools();
+      state.electives[i].grade=e.target.value; saveState(); renderScoreViews();
     });
     row.querySelector('.score-input').addEventListener('input',e=>{
       state.electives[i] = state.electives[i]||{};
-      state.electives[i].score=e.target.value===''?null:parseFloat(e.target.value); saveState(); renderSchools();
+      state.electives[i].score=e.target.value===''?null:parseFloat(e.target.value); saveState(); renderScoreViews();
     });
   });
 }
@@ -268,7 +322,7 @@ function bindActions(){
   $('#clearBtn').addEventListener('click',()=>{
     state.grades={}; state.scores={}; state.electives=[];
     localStorage.removeItem('jupas_state');
-    syncInputsFromState(); renderSchools();
+    syncInputsFromState(); renderScoreViews();
     $('#saveStatus').textContent=t('cleared'); setTimeout(()=>$('#saveStatus').textContent='',2000);
   });
   $('#saveBtn').addEventListener('click',()=>{
@@ -332,6 +386,16 @@ function bindOverlays(){
 /* ---------- 设置面板 ---------- */
 function bindSettings(){
   $('#settingsBtn').addEventListener('click',()=>{ loadSettingsIntoUI(); loadBandSettingsIntoUI(); openOverlay('settingsOverlay'); });
+  // 刷新应用：从设置页打开选项弹窗
+  const refreshBtn=$('#refreshAppBtn'); if(refreshBtn) refreshBtn.addEventListener('click',()=>{
+    const st=$('#refreshStatus'); if(st) st.textContent='';
+    closeOverlay('settingsOverlay');
+    openOverlay('refreshOverlay');
+  });
+  const confirmBtn=$('#confirmRefresh'); if(confirmBtn) confirmBtn.addEventListener('click',()=>{
+    const doCache=$('#optCache').checked, doReset=$('#optReset').checked;
+    performRefresh(doCache,doReset);
+  });
   $('#saveSettings').addEventListener('click',()=>{
     state.settings.upBg=$('#colorUpBg').value; state.settings.upFg=$('#colorUpFg').value;
     state.settings.downBg=$('#colorDownBg').value; state.settings.downFg=$('#colorDownFg').value;
@@ -402,7 +466,8 @@ function loadState(){
   try{
     const raw=localStorage.getItem('jupas_state');
     if(raw){ const s=JSON.parse(raw); Object.assign(state,s); state.settings={...state.settings,...(s.settings||{})}; }
-    else { state.choices=DEFAULT_CHOICES(); saveState(); }
+    // 首次使用：载入内置的 2026-12-01 备份作为默认配置（成绩/志愿/收藏/忽略/配色）
+    else { const d=DEFAULT_STATE(); Object.assign(state,d); state.settings={...state.settings,...(d.settings||{})}; saveState(); }
     // 保险：若志愿为空（旧状态残留），自动载入 20 个预设
     if(!Array.isArray(state.choices) || state.choices.length===0){ state.choices=DEFAULT_CHOICES(); saveState(); }
     // 收藏 / 忽略兼容：旧状态缺字段时补齐；预设志愿自动收藏
@@ -416,7 +481,7 @@ function loadState(){
 /* ---------- 资料导出 / 导入（JSON 备份转移） ---------- */
 function exportData(){
   const payload={
-    app:'MyJupasCalc', version:'1.5.4', exportedAt:new Date().toISOString(),
+    app:'MyJupasCalc', version:'1.5.17', exportedAt:new Date().toISOString(),
     state:JSON.parse(JSON.stringify(state)),
     prefs:{
       lang:(typeof I18N!=='undefined')?I18N.getLang():null,
@@ -475,6 +540,37 @@ function setIoStatus(key){
   const el=$('#ioStatus'); if(!el) return;
   el.textContent=t(key)||key;
   clearTimeout(el._t); el._t=setTimeout(()=>{ el.textContent=''; },4000);
+}
+/* ---------- 刷新应用：更新版本 / 恢复初始 ---------- */
+function performRefresh(doCache, doReset){
+  const status=$('#refreshStatus');
+  const say=k=>{ if(status) status.textContent=t(k)||k; };
+  if(!doCache && !doReset){ say('set.refresh.none'); return; }
+  say('set.refresh.doing');
+  // 恢复初始：清掉三个持久化 key，重载后 loadState / I18N 会走首次默认（备份配置 + en/light）
+  if(doReset){
+    try{
+      localStorage.removeItem('jupas_state');
+      localStorage.removeItem('jupas_lang');
+      localStorage.removeItem('jupas_theme');
+    }catch(e){}
+  }
+  // 更新版本：清缓存 + 注销所有 SW；注销完成后再 reload，确保下次导航走网络拿最新代码
+  const jobs=[];
+  if(doCache){
+    if('caches' in window) jobs.push(caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))).catch(()=>{}));
+    if('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).catch(()=>{}));
+  }
+  const reload=()=>{
+    say('set.refresh.done');
+    // 保留 sharecode 等查询参数，追加时间戳确保绕过中间缓存
+    let u;
+    try{ u=new URL(location.href); }catch(e){ u=new URL(location.origin+location.pathname); }
+    u.searchParams.set('_r',String(Date.now()));
+    setTimeout(()=>{ try{ location.replace(u.toString()); }catch(e){ location.reload(); } },250);
+  };
+  if(jobs.length) Promise.all(jobs).then(reload).catch(reload);
+  else reload();
 }
 function syncInputsFromState(){
   $$('#coreSubjects .subject-row').forEach(row=>{
@@ -717,14 +813,18 @@ function openDetail(schoolId,code){
     if(!ex){ calcHtml='<p class="hint">—</p>'; }
     else {
       const rows=ex.rows.map(r=>{
-        const badge=r.included==='best5'?'<span class="inc best5">Best 5</span>':r.included==='bonus6'?'<span class="inc bonus">第6科加分</span>':r.included==='best'?'<span class="inc best5">計入</span>':'<span class="inc none">—</span>';
+        const isBonus=r.included==='bonus6';
+        const badge=r.included==='best5'?'<span class="inc best5">Best 5</span>':isBonus?'<span class="inc bonus">第6科加分</span>':r.included==='best'?'<span class="inc best5">計入</span>':'<span class="inc none">—</span>';
+        const wLabel=isBonus?'官網%':(r.weight!==1?'×'+r.weight:'×1');
+        const wValue=isBonus?r.exprValue:r.weighted;
         return `<tr class="${r.included?'used':''}">
-          <td>${r.label}</td><td class="num">${r.point}</td><td class="num">${r.weight!==1?'×'+r.weight:'×1'}</td><td class="num strong">${r.weighted}</td><td>${badge}</td>
+          <td>${r.label}</td><td class="num">${r.point}</td><td class="num">${wLabel}</td><td class="num strong">${wValue}</td><td>${badge}</td>
         </tr>`;
       }).join('');
       const expr=ex.rows.filter(r=>r.included).map(r=>r.exprValue!=null?r.exprValue:r.weighted).join(' + ');
+      const totalCmp=(ex.total!==null&&ex.total!==undefined)?compareClass(ex.total,basis.value,basis.avgMode):null;
       calcHtml=`
-        <div class="calc-total"><div class="k">${t('detail.yourscore')||'你的分數'}</div><div class="v">${ex.total===null?'—':ex.total}</div></div>
+        <div class="calc-total ${totalCmp?totalCmp.cls:''}"><div class="k">${t('detail.yourscore')||'你的分數'}</div><div class="v">${ex.total===null?'—':ex.total}${totalCmp&&totalCmp.arrow?` <span class="arrow">${totalCmp.arrow}</span>`:''}</div></div>
         <div class="detail-section"><h4>${t('calc.formula')||'計分公式'}</h4><p>${ex.formula||'—'}</p><p class="hint">${ex.note||''}</p></div>
         <div class="detail-section"><h4>${t('calc.breakdown')||'科目計分明細'}</h4>
           <div class="calc-table-wrap"><table class="calc-table">
@@ -909,33 +1009,67 @@ function renderChoices(){
   const cs=state.choices;
   $('#choiceCount').textContent=`${cs.length} / 20`;
   if(cs.length===0){
-    body.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">${t('choices.empty')}</td></tr>`;
+    body.innerHTML=`<p class="hint" style="text-align:center;padding:24px">${t('choices.empty')}</p>`;
     return;
   }
   const lang=(typeof I18N!=='undefined')?I18N.getLang():'zh-Hant';
   body.innerHTML=cs.map((c,i)=>{
     const band=bandOf(i);
+    const ncode=normCode(c.code);
+    // 通过学校 + 代码找到真实专业对象，拿官方名称与中位数/成绩对比
+    const hit=findProgram(c.school,c.code);
+    const p=hit?hit.p:null;
     let cname=c.name;
-    if(typeof PROF_I18N!=='undefined' && PROF_I18N.has(c.code)){
+    if(p){
+      const dispName=profText(p,'name');
+      cname=(lang==='en')?(dispName||p.nameEn||c.name):(p.nameZh||dispName||c.name);
+    } else if(typeof PROF_I18N!=='undefined' && PROF_I18N.has(c.code)){
       const o=PROF_I18N.get(c.code,lang); if(o&&o.name) cname=o.name;
       else if(lang!=='en'){ const oh=PROF_I18N.get(c.code,'zh-Hant'); if(oh&&oh.name) cname=oh.name; }
     }
-    const ncode=normCode(c.code);
-    const titleHtml=`<span class="title-link">${cname}</span>`;
-    return `<tr class="band-${band} c-row" data-school="${c.school}" data-code="${c.code}" title="${t('detail.title')||'專業詳情'}">
-      <td class="c-pri">${i+1}</td>
-      <td class="c-ins"><span class="ins">${c.school}</span></td>
-      <td class="c-code">${ncode}</td>
-      <td class="c-title">${titleHtml}</td>
-      <td class="c-ops"><div class="ops">
-        <button class="op-sort" data-op="up" data-i="${i}" ${i===0?'disabled':''} title="${t('ops.up')}">↑</button>
-        <button class="op-sort" data-op="down" data-i="${i}" ${i===cs.length-1?'disabled':''} title="${t('ops.down')}">↓</button>
+    const secondary=(p && lang==='en')?(p.nameZh||''):(p&&cname!==p.nameEn?(p.nameEn||''):'');
+    // 分数对比：与学校页同源（我的成绩 vs 基准），仅保留中位数标签
+    let scoreHtml=`<div class="score-box score-none"><div class="val">—</div><div class="lbl">${t('cmp.null')}</div></div>`;
+    if(p){
+      const my=calcProgramScore(p);
+      const basis=scoreBasis(p);
+      const cmp=compareClass(my,basis.value,basis.avgMode);
+      scoreHtml=`<div class="score-box ${cmp.cls} clickable" title="${t('calc.clickhint')||'點選查看計算過程'}">
+        <div class="val">${my===null?'—':my}<span class="arrow">${cmp.arrow}</span></div>
+        <div class="lbl">${cmp.label}</div>
+      </div>`;
+    }
+    const medVal=p?(p.median??'—'):'—';
+    const medianLine=`<span class="median-line" title="${t('tag.medfull')||'Median'}">${t('tag.median')||'Median'}：${medVal}</span>`;
+    const interviewTag=p?`<span class="tag ${p.hasInterview?'interview':'nointerview'}">${p.hasInterview?t('tag.interview'):t('tag.nointerview')}</span>`:'';
+    return `<div class="choice-card band-${band} c-row" data-school="${c.school}" data-code="${c.code}" data-idx="${i}" title="${t('detail.title')||'專業詳情'}">
+      <div class="choice-pri">${i+1}</div>
+      <div class="prog-top">
+        <div>
+          <div class="prog-code">${ncode}<span class="choice-school">${hit?SCHOOLS[hit.id].abbr:c.school}</span></div>
+          <div class="prog-name">${cname}</div>
+          ${secondary?`<div class="prog-name-en">${secondary}</div>`:''}
+        </div>
+        <div class="score-col">
+          ${scoreHtml}
+          ${medianLine}
+        </div>
+      </div>
+      <div class="prog-meta">
+        <div class="meta-row">${interviewTag}</div>
+      </div>
+      <div class="op-actions">
+        <span class="op-sorts">
+          <button class="op-sort" data-op="up" data-i="${i}" ${i===0?'disabled':''} title="${t('ops.up')}">↑</button>
+          <button class="op-sort" data-op="down" data-i="${i}" ${i===cs.length-1?'disabled':''} title="${t('ops.down')}">↓</button>
+        </span>
         <button class="op-del" data-op="del" data-i="${i}" title="${t('ops.del')}">✕</button>
-      </div></td>
-    </tr>`;
+      </div>
+    </div>`;
   }).join('');
   body.querySelectorAll('button[data-op]').forEach(b=>{
-    b.addEventListener('click',()=>{
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
       const i=parseInt(b.dataset.i),op=b.dataset.op;
       if(op==='up'&&i>0){ [state.choices[i-1],state.choices[i]]=[state.choices[i],state.choices[i-1]]; }
       else if(op==='down'&&i<state.choices.length-1){ [state.choices[i+1],state.choices[i]]=[state.choices[i],state.choices[i+1]]; }
@@ -950,10 +1084,19 @@ function renderChoices(){
       saveState(); renderChoices();
     });
   });
-  // 整行点击：切换到对应学校页签并打开合并详情（操作按钮除外）
-  body.querySelectorAll('tr.c-row').forEach(row=>{
+  // 点击分数盒：与学校页一致，跳学校页签打开详情（详情内可再看计算过程）
+  body.querySelectorAll('.score-box.clickable').forEach(box=>{
+    box.addEventListener('click',e=>{
+      e.stopPropagation();
+      const row=box.closest('.c-row'); if(!row) return;
+      const hit=findProgram(row.dataset.school,row.dataset.code); if(!hit) return;
+      markDetailReturn(); activateTab(hit.id); openDetail(hit.id,hit.p.code);
+    });
+  });
+  // 整行点击：切换到对应学校页签并打开合并详情（操作按钮/分数盒除外）
+  body.querySelectorAll('.choice-card.c-row').forEach(row=>{
     row.addEventListener('click',e=>{
-      if(e.target.closest('button')) return; // 排序/删除按钮不触发跳转
+      if(e.target.closest('button')||e.target.closest('.score-box')) return;
       const hit=findProgram(row.dataset.school,row.dataset.code);
       if(!hit) return;
       markDetailReturn();          // 记录来源页签与滚动位置，关闭详情后返回

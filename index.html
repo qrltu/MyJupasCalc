@@ -23,7 +23,7 @@
       <img class="logo" src="icon-64.png" alt="MyJupasCalc logo">
       <div>
         <h1>MyJupasCalc</h1>
-        <p data-i18n="app.subtitle">五校 2026 收生分位比較 · v1.5.4</p>
+        <p data-i18n="app.subtitle">五校 2026 收生分位比較 · v1.5.17</p>
       </div>
     </div>
     <button id="settingsBtn" class="icon-btn" aria-label="設定" title="設定">⚙</button>
@@ -116,18 +116,7 @@
           <button id="addChoiceBtn" class="btn btn-outline" data-i18n="btn.addChoice">+ 從專業加入</button>
         </div>
       </div>
-      <div class="choices-table-wrap">
-        <table class="choices-table" id="choicesTable">
-          <thead><tr>
-            <th class="c-pri" title="Priority">#</th>
-            <th class="c-ins" title="Institution / Scheme">Inst.</th>
-            <th class="c-code" title="JUPAS Catalogue No.">Code</th>
-            <th class="c-title" title="Programme Full Title">Programme</th>
-            <th class="c-ops" title="操作" data-i18n="th.ops">操作</th>
-          </tr></thead>
-          <tbody id="choicesBody"></tbody>
-        </table>
-      </div>
+      <div id="choicesBody" class="choices-list"></div>
     </section>
 
     <!-- ============ 页签：收藏 ============ -->
@@ -238,7 +227,7 @@
         </div>
         <div class="setting-group">
           <h3 data-i18n="set.data">資料</h3>
-          <p class="hint">已收錄五校共 276 個 JUPAS 專業；計分規則與科目權重依各校官方計算器，分位以官網為主、PDF 補足。</p>
+          <p class="hint">已收錄五校共 261 個 JUPAS 專業；計分規則與科目權重依各校官方計算器，分位以官網為主、PDF 補足。</p>
         </div>
         <div class="setting-group">
           <h3 data-i18n="set.io">備份 / 轉移資料</h3>
@@ -249,6 +238,13 @@
             <input type="file" id="importFile" accept="application/json,.json" hidden>
           </div>
           <p class="save-status" id="ioStatus"></p>
+        </div>
+        <div class="setting-group">
+          <h3 data-i18n="set.refresh">刷新應用程式 / Refresh</h3>
+          <p class="hint" data-i18n="set.refresh.hint">清除離線快取以更新至最新版本，或恢復初始設定（清除成績、志願、收藏與配色）。</p>
+          <div class="io-actions">
+            <button id="refreshAppBtn" class="btn btn-outline" data-i18n="set.refresh.btn">⟳ 刷新 / 更新應用</button>
+          </div>
         </div>
       </div>
       <div class="sheet-foot">
@@ -288,6 +284,33 @@
     </div>
   </div>
 
+  <!-- 刷新应用：选项弹窗 -->
+  <div class="overlay" id="refreshOverlay" hidden>
+    <div class="sheet refresh-sheet" role="dialog" aria-label="刷新應用程式">
+      <div class="sheet-handle" role="button" aria-label="向下拖動或點擊關閉"><span></span></div>
+      <div class="sheet-head">
+        <h2 data-i18n="set.refresh">刷新應用程式</h2>
+        <button class="icon-btn close-btn" data-close="refreshOverlay" aria-label="關閉">✕</button>
+      </div>
+      <div class="sheet-body">
+        <p class="hint" data-i18n="set.refresh.desc">選擇要執行的動作，完成後應用程式會自動重新載入。</p>
+        <label class="opt-row">
+          <input type="checkbox" id="optCache" checked>
+          <span><strong data-i18n="set.refresh.cache">更新至最新版本</strong><br><small data-i18n="set.refresh.cache.hint">清除離線快取並重新註冊，加載最新程式碼。</small></span>
+        </label>
+        <label class="opt-row">
+          <input type="checkbox" id="optReset">
+          <span><strong data-i18n="set.refresh.reset">恢復初始設定</strong><br><small data-i18n="set.refresh.reset.hint">清除成績、志願、收藏、忽略與配色，回到預設配置。此動作無法復原。</small></span>
+        </label>
+        <p class="save-status" id="refreshStatus"></p>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-outline" data-close="refreshOverlay" data-i18n="set.refresh.cancel">取消</button>
+        <button id="confirmRefresh" class="btn btn-primary" data-i18n="set.refresh.go">開始刷新</button>
+      </div>
+    </div>
+  </div>
+
   <script src="i18n.js"></script>
   <script src="data.js"></script>
   <script src="data_i18n.js"></script>
@@ -297,15 +320,40 @@
   <script src="engine.js"></script>
   <script src="app.js"></script>
   <script>
+    // 强制刷新入口：访问 ?fresh=1 清除全部旧缓存并重载（用于版本卡住时手动修复）
+    if (new URLSearchParams(location.search).has('fresh')) {
+      if ('caches' in window) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))));
+      if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+    }
     if ('serviceWorker' in navigator) {
+      let refreshing = false;
+      // 新 SW 接管后自动刷新一次，避免桌面 App 停留在旧缓存版本
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          // 若发现有等待中的新版本，立即让它激活
+          if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                nw.postMessage({ type: 'SKIP_WAITING' });
+              }
+            });
+          });
+          reg.update();
+        }).catch(() => {});
       });
     }
   </script>
 
   <footer class="app-footer">
-    <span data-i18n="footer">© 2026 RTKG · MyJupasCalc v1.5.4</span>
+    <span data-i18n="footer">© 2026 RTKG · MyJupasCalc v1.5.17</span>
   </footer>
 </body>
 </html>

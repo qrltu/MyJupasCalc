@@ -183,6 +183,64 @@ body.no-scroll{overflow:hidden;touch-action:none}
 
 /* ===== 我的志愿表（参考 JUPAS 真实页面） ===== */
 .choices-intro .badge{background:var(--bg);color:var(--brand2);font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+/* ===== 志愿页卡片（与学校页 prog-card 同构，底色用 Band 配色） ===== */
+.choices-list{padding:0 2px}
+.choice-card{
+  position:relative;border-radius:14px;padding:13px 14px 11px 48px;margin-bottom:10px;
+  box-shadow:var(--shadow);cursor:pointer;border:1px solid transparent;
+  transition:border-color .15s,transform .1s,box-shadow .15s;
+}
+.choice-card:active{transform:scale(.995)}
+.choice-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.choice-card.band-A{background:var(--bandA-bg);color:var(--bandA-fg)}
+.choice-card.band-B{background:var(--bandB-bg);color:var(--bandB-fg)}
+.choice-card.band-C{background:var(--bandC-bg);color:var(--bandC-fg)}
+.choice-card.band-D{background:var(--bandD-bg);color:var(--bandD-fg)}
+.choice-card.band-E{background:var(--bandE-bg);color:var(--bandE-fg)}
+/* 醒目序号：仅数字，置于左上角 */
+.choice-pri{
+  position:absolute;left:16px;top:14px;
+  min-width:24px;text-align:center;color:inherit;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;line-height:1;
+}
+/* 卡片内容：复用学校页同类结构，颜色继承 band 文字色 */
+.choice-card .prog-code{color:inherit;opacity:.7;display:flex;align-items:center;gap:8px}
+.choice-card .choice-school{
+  background:rgba(255,255,255,.42);color:inherit;border:1px solid rgba(255,255,255,.35);
+  border-radius:6px;padding:1px 6px;font-size:10px;font-weight:700;opacity:1;letter-spacing:.3px;
+}
+.choice-card .prog-name-en{color:inherit;opacity:.72}
+/* 分数盒：降低高度，去掉 ⓘ 标志与边线 */
+.choice-card .score-box{border:0;padding:5px 6px;min-width:0}
+.choice-card .score-box .val{font-size:17px}
+.choice-card .score-box .lbl{opacity:.85;font-size:9px;margin-top:0}
+.choice-card .score-box.clickable::after{content:none}
+/* 中位数置于分数下方，与分数框等宽 */
+.choice-card .score-col{display:flex;flex-direction:column;align-items:stretch;gap:5px;flex:0 0 auto;width:96px}
+.choice-card .score-box,.choice-card .median-line{box-sizing:border-box;width:100%;text-align:right}
+.choice-card .median-line{
+  display:inline-block;background:rgba(255,255,255,.42);color:inherit;
+  border:1px solid rgba(255,255,255,.35);border-radius:6px;
+  font-size:11px;padding:3px 6px;white-space:nowrap;
+}
+.choice-card .meta-row{justify-content:flex-start}
+.choice-card .meta-row .tag{background:rgba(255,255,255,.42);color:inherit;border:1px solid rgba(255,255,255,.35)}
+.choice-card .meta-row .tag.interview{background:#fff3e0;color:#e65100;border-color:rgba(230,81,0,.3)}
+.choice-card .meta-row .tag.nointerview{background:#e8f5e9;color:#2e7d32;border-color:rgba(46,125,50,.3)}
+.choice-card .op-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px;position:relative;z-index:2}
+.choice-card .op-sorts{display:flex;gap:8px}
+.choice-card .op-actions button{
+  width:30px;height:30px;border-radius:8px;border:1px solid currentColor;
+  background:rgba(255,255,255,.42);color:inherit;font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform .12s,background .15s;
+}
+.choice-card .op-actions button:hover:not(:disabled){transform:scale(1.08);background:rgba(255,255,255,.75)}
+.choice-card .op-actions button:active:not(:disabled){transform:scale(.94)}
+.choice-card .op-actions button:disabled{opacity:.35;cursor:not-allowed}
+.choice-card .op-actions .op-del{color:#b91c1c;border-color:#b91c1c}
+.choice-card .op-actions button.confirming{background:#b91c1c;color:#fff;font-size:11px;width:auto;padding:0 7px}
+
 .choices-table-wrap{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
 .choices-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
 .choices-table th{background:#eef2f6;color:#334155;font-weight:700;text-align:left;padding:9px 8px;border-bottom:2px solid #cbd5e1;font-size:11.5px;line-height:1.3}
@@ -331,6 +389,15 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .calc-total{display:flex;align-items:baseline;justify-content:center;gap:12px;background:var(--surface);border:2px solid var(--brand2);border-radius:12px;padding:14px;margin-bottom:16px}
 .calc-total .k{font-size:13px;color:var(--muted)}
 .calc-total .v{font-size:32px;font-weight:800;color:var(--brand2)}
+/* 计算区「我的分数」沿用高低配色（与页首分数框一致） */
+.calc-total.score-up{background:var(--up-bg);border-color:var(--up-fg)}
+.calc-total.score-down{background:var(--down-bg);border-color:var(--down-fg)}
+.calc-total.score-equal{background:var(--equal-bg);border-color:var(--equal-fg)}
+.calc-total.score-none{background:var(--bg);border-color:var(--line)}
+.calc-total.score-up .k,.calc-total.score-up .v{color:var(--up-fg)}
+.calc-total.score-down .k,.calc-total.score-down .v{color:var(--down-fg)}
+.calc-total.score-equal .k,.calc-total.score-equal .v{color:var(--equal-fg)}
+.calc-total.score-none .k,.calc-total.score-none .v{color:var(--muted)}
 .calc-table-wrap{overflow-x:auto}
 .calc-table{width:100%;border-collapse:collapse;font-size:12.5px}
 .calc-table th,.calc-table td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}
@@ -362,6 +429,13 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .io-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .io-actions .btn{flex:1 1 130px;justify-content:center}
 #ioStatus{min-height:14px;margin-top:8px}
+/* 刷新应用弹窗 */
+.refresh-sheet{height:auto;max-height:88dvh}
+.opt-row{display:flex;align-items:flex-start;gap:11px;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.opt-row:last-of-type{border-bottom:none}
+.opt-row input[type=checkbox]{width:19px;height:19px;flex:0 0 auto;margin-top:2px;accent-color:var(--brand);cursor:pointer}
+.opt-row strong{font-size:14px;font-weight:600}
+.opt-row small{font-size:12px;color:var(--muted);line-height:1.5}
 .cal-download-bottom{margin-top:16px}
 .cal-download-bottom .cal-actions{margin:0}
 .cal-event{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand2);border-radius:10px;padding:11px 13px;margin-bottom:8px;box-shadow:var(--shadow)}

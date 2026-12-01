@@ -153,44 +153,123 @@ function calcWeightedBest(prog, items){
   return roundE(total);
 }
 
-/* ---------- HKUST 组件引擎 ---------- */
-function calcHKUST(prog, items){
+/* ---------- HKUST 引擎（2027 JUPAS 官网 Score Formulae） ----------
+ * 官网规则（见 publication.join.ust.hk, HKUST Admissions 2027）：
+ *  - 计算最佳 5 科；固定科按倍数（英文 ×1.5/×2/×1、数学 ×1/×2、中文 ×1.5）
+ *  - 其余名额从所有科目按「点数 × 官网科目权重」取最高
+ *  - 加权选修（权重 >1）最多 TWO 个计入 Best 5（官网 remarks 原话）
+ * 数据来源：data.js 每科 weightings + formulaType（旧代码误读为 ftype 导致全部走兜底）。
+ */
+function hkustParts(t){
+  // fixed: [[code, multiplier], ...]；maxWeighted: Best5 中享「加权倍率」的科目上限
+  // 官网：加权科按「点数×权重」排序，仅前 maxWeighted 科享倍率，其余加权科降为 ×1 计入 Best5
+  if(t==='eng1_math1_sci2_other1')    return {fixed:[['ENG',1],['MATH',1]],           maxWeighted:2};
+  if(t==='eng1.5_math1_sci2_other2')  return {fixed:[['ENG',1.5],['MATH',1]],         maxWeighted:2};
+  if(t==='eng2_math2_sci_other2')     return {fixed:[['ENG',2],['MATH',2]],           maxWeighted:2};
+  if(t==='eng2_math2_bestSciOther2')  return {fixed:[['ENG',2],['MATH',2]],           maxWeighted:2};
+  if(t==='eng2_chi1.5_best3')         return {fixed:[['ENG',2],['CHIN',1.5]],         maxWeighted:0};
+  if(t==='eng2_math2_best3')          return {fixed:[['ENG',2],['MATH',2]],           maxWeighted:0};
+  return {fixed:[['ENG',2],['MATH',2]], maxWeighted:2}; // 兜底
+}
+/* HKUST 第6科额外加分（官网 2027 UG Brochure p.8）：
+ *  bonus% = 点数/8.5 × 5%；加分 = bonus% × Highest Attainable Score（Best5 理论最高分）
+ *  官网脚注：百分比表仅显示到 2 位小数，精确计算用原始比率（计算器结果为准）。
+ *  例：3级 → 3/8.5×5% = 1.7647%，×HAS63.75 = 1.125 → 显示 1.13（与官网计算器一致）。
+ *  仅用于 HKUST 引擎；HKU/CUHK/PolyU/CityU 不受影响。 */
+function hkustBonusRate(point){
+  if(point==null||isNaN(point)||point<=0) return 0;
+  return point/8.5*0.05; // 精确比率，不四舍五入
+}
+// 满分虚拟科目集（覆盖所有可能科目），用于算专业理论最高分 HAS
+let _hkustFullItems=null;
+function hkustFullItems(){
+  if(_hkustFullItems) return _hkustFullItems;
+  const seen={},codes=[];
+  Object.keys(SUBJECT_CODE).forEach(k=>{ const c=SUBJECT_CODE[k]; if(c&&!seen[c]){seen[c]=1;codes.push(c);} });
+  Object.keys(CUHK_CODE).forEach(k=>{ const c=CUHK_CODE[k]; if(c&&!seen[c]){seen[c]=1;codes.push(c);} });
+  ['ENG','MATH','CHIN','BIO','CHEM','PHYS','M1','M2','ICT','DAT','ECON','GEOG','HIST'].forEach(c=>{ if(!seen[c]){seen[c]=1;codes.push(c);} });
+  _hkustFullItems=codes.map(c=>({subject:c,name:c,point:8.5,grade:'5**'}));
+  return _hkustFullItems;
+}
+// 专业最高可得分 HAS（Highest Attainable Score，官网手册每专业标注）：
+// 按官网公式结构，Best5 全部按 8.5 满分：固定科 ×倍数 + 加权名额科 ×权重 + 其余名额 ×1。
+// 校验基准：JS5102(eng1.5_math1_sci2_other2, PHYS/M1×2) = 8.5×1.5+8.5+8.5×2+8.5×2+8.5 = 63.75
+function hkustMaxScore(prog){
+  const w=prog.weightings||{};
+  const {fixed,maxWeighted}=hkustParts(prog.formulaType||'');
+  let s=0;
+  // 固定科满分
+  fixed.forEach(([c,mul])=>{ s+=8.5*mul; });
+  // 加权名额科：取权重最大的 maxWeighted 科（至少按 ×1 计），每科 8.5×权重
+  const wvals=Object.keys(w)
+    .filter(c=>!fixed.some(f=>f[0]===c))
+    .map(c=>w[c]>1?w[c]:1).sort((a,b)=>b-a);
+  const weightedMul=wvals.slice(0,maxWeighted);
+  // 不足 maxWeighted 个加权科时，用 ×1 补足名额
+  while(weightedMul.length<maxWeighted) weightedMul.push(1);
+  weightedMul.forEach(mul=>{ s+=8.5*mul; });
+  // 其余名额按 ×1 满分，凑满 5 科
+  const otherN=Math.max(0,5-fixed.length-weightedMul.length);
+  s+=otherN*8.5;
+  return roundE(s);
+}
+
+/* HKUST 计算 + 明细同源：返回 {rows,total,baseTotal,bonus}
+ * 官网算法（UG Brochure 2027 p.5/p.8）：
+ *  1) 固定科按倍数；2) 加权科按「点数×官网权重」降序，前 maxWeighted 科享倍率，
+ *  其余加权科降为 ×1；3) Best5 = 固定科 + 最终加权分最高的其余科；
+ *  4) 第6科 bonus = (第6科点数/8.5×5%) × HAS，最终分保留 1 位小数（官网计算器口径）。*/
+function hkustCalcDetail(prog, items, skipBonus){
   const pm=pointMap(items);
   const w=prog.weightings||{};
-  // 科大官网权重已编码在 weightings（理科加权），统一走加权 best5 最贴近官网结果。
-  // 数据里的 formulaType 仅作说明文字，不参与运算（其 "other" 池定义有歧义）。
-  const t=prog.ftype;
-  const sci=['BIO','CHEM','PHYS','ICT','DAT','M1','M2','ECON'];
-  const wv=c=>pm[c]!=null?pm[c]*(w[c]||1):null;
-  const best=(codes,n)=>codes.map(wv).filter(v=>v!=null).sort((a,b)=>b-a).slice(0,n);
-  const sum=a=>a.reduce((x,y)=>x+y,0);
-  const otherCodes=Object.keys(pm).filter(c=>!['ENG','CHIN','MATH','BIO','CHEM','PHYS','ICT','DAT','M1','M2','ECON'].includes(c));
-  let total=0;
-  if(t==='best5'){
-    const vals=Object.keys(pm).map(c=>wv(c)).filter(v=>v!=null).sort((a,b)=>b-a);
-    total=sum(vals.slice(0,5));
-  } else if(t==='eng1_math1_sci2_other1'){
-    total=(pm.ENG||0)+(pm.MATH||0)+sum(best(sci,2))+sum(best(otherCodes,1));
-  } else if(t==='eng1.5_math1_sci2_other2'){
-    total=(pm.ENG||0)*1.5+(pm.MATH||0)+sum(best(sci,1))+sum(best(otherCodes,2));
-  } else if(t==='eng2_math2_sci_other2'){
-    total=(pm.ENG||0)*2+(pm.MATH||0)*2+sum(best(sci,1))+sum(best(otherCodes,2));
-  } else if(t==='eng2_math2_best3'){
-    total=(pm.ENG||0)*2+(pm.MATH||0)*2+sum(best(otherCodes,3));
-  } else if(t==='eng2_math2_bestSciOther2'){
-    total=(pm.ENG||0)*2+(pm.MATH||0)*2+sum(best(['CHEM','ECON','PHYS','M1','M2','BIO'],1))+sum(best(otherCodes,2));
-  } else if(t==='eng2_chi1.5_best3'){
-    total=(pm.ENG||0)*2+(pm.CHIN||0)*1.5+sum(best(otherCodes,3));
-  } else {
-    // 兜底 best5
-    const vals=Object.keys(pm).map(c=>wv(c)).filter(v=>v!=null).sort((a,b)=>b-a);
-    total=sum(vals.slice(0,5));
+  const {fixed,maxWeighted}=hkustParts(prog.formulaType||'');
+  const fixedCodes=fixed.map(f=>f[0]);
+  const rows=[], byCode={};
+  Object.keys(pm).forEach(c=>{
+    const r={code:c,label:(CODE_CN[c]||c),point:pm[c],weight:w[c]||1,
+             weighted:roundE(pm[c]*(w[c]||1)),included:'',count:0,exprValue:0};
+    rows.push(r); byCode[c]=r;
+  });
+  // 1) 固定科：按官网倍数覆盖权重
+  fixed.forEach(([c,mul])=>{
+    if(byCode[c]){ const r=byCode[c]; r.weight=mul; r.weighted=roundE(r.point*mul); }
+  });
+  // 2) 加权科名额分配：按「点数×数据权重」降序，前 maxWeighted 科保留权重，其余降 ×1
+  const wCand=rows.filter(r=>!fixedCodes.includes(r.code) && (w[r.code]||1)>1)
+                  .sort((a,b)=>b.point*(w[b.code]||1)-a.point*(w[a.code]||1));
+  wCand.forEach((r,i)=>{
+    if(i>=maxWeighted){ r.weight=1; r.weighted=roundE(r.point); } // 超额加权科降 ×1
+    else { r.weight=w[r.code]; r.weighted=roundE(r.point*r.weight); }
+  });
+  // 3) Best5：固定科 + 其余按最终加权分降序补足 5 科
+  const need=Math.max(0,5-fixedCodes.length);
+  fixed.forEach(([c])=>{ if(byCode[c]){ byCode[c].included='best'; byCode[c].exprValue=byCode[c].weighted; } });
+  const cand=rows.filter(r=>!fixedCodes.includes(r.code)).sort((a,b)=>b.weighted-a.weighted);
+  let taken=0;
+  for(const r of cand){ if(taken>=need) break; r.included='best'; r.exprValue=r.weighted; taken++; }
+  const baseTotal=roundE(rows.reduce((a,r)=>a+(r.included==='best'?r.exprValue:0),0));
+  // 4) 第6科 bonus：未计入 Best5 的最高点数科，bonus = 精确比率 × HAS，保留 1 位小数
+  let bonus=0;
+  if(!skipBonus){
+    const sixth=rows.filter(r=>!r.included).sort((a,b)=>b.point-a.point)[0];
+    if(sixth){
+      const rate=hkustBonusRate(sixth.point);
+      if(rate>0){
+        bonus=round1(hkustMaxScore(prog)*rate);
+        sixth.included='bonus6'; sixth.exprValue=bonus;
+      }
+    }
   }
-  return roundE(total);
+  const total=round1(baseTotal+bonus);
+  rows.sort((a,b)=>b.weighted-a.weighted);
+  return {rows,total,baseTotal,bonus};
 }
+function calcHKUST(prog, items){ return hkustCalcDetail(prog,items).total; }
 
 /* 保留最多 4 位小数：消除浮点误差，但不把 5.5×1.75=9.625 这类千分位截成两位 */
 function roundE(n){ return Math.round((n+Number.EPSILON)*10000)/10000; }
+/* HKUST 官网计算器口径：bonus 与总分保留 2 位小数（官网手册百分比表脚注：rounded to 2 decimal place）*/
+function round1(n){ return Math.round((n+Number.EPSILON)*100)/100; }
 
 /* ---------- 统一入口 ---------- */
 function calcProgramScoreEngine(prog, items){
@@ -272,6 +351,14 @@ function explainCalc(prog, items){
     const ex=cuhkCalcDetail(prog,items);
     return {rows:ex.rows, total:ex.total, formula:prog.formula||'',
             note:'按官網 formula 展開，Best 池取最高分科目'};
+  }
+  // HKUST：明细与计分共用同一份官网公式展开
+  if(prog.engine==='hkust'){
+    const ex=hkustCalcDetail(prog,items);
+    const b6=ex.rows.find(r=>r.included==='bonus6');
+    const note='按官網 Score Formulae：固定科照倍數；加權科按加權分取最高的 2 科享倍率，其餘降為 ×1 計入最佳 5 科'
+      + (ex.bonus>0?`；另加第 6 科獎勵 ${ex.bonus}（${b6?.point} 級：${b6?.point}/8.5×5% × 最高可得分 ${hkustMaxScore(prog)}）`:'');
+    return {rows:ex.rows, total:ex.total, formula:prog.formula||'', note};
   }
   let w={};
   if(prog.engine==='polyu'||prog.engine==='cityu'||prog.engine==='hkust'){
