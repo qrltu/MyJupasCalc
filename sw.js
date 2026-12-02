@@ -1,7 +1,7 @@
-/* Service Worker — 离线缓存（v1.5.22：中大计分引擎对齐官方 2026 线上版） */
-const CACHE = 'myjupascalc-v1.5.22-20261202b';
+/* Service Worker — 离线缓存（v1.5.23：城大计分引擎对齐官方 Score Calculator） */
+const CACHE = 'myjupascalc-v1.5.23-20261202c';
 const ASSETS = [
-  './', './index.html', './styles.css', './i18n.js', './data.js', './data_i18n.js', './data_programs.js', './calendar.js', './hku_engine.js', './engine.js', './app.js', './manifest.json',
+  './', './index.html', './styles.css', './i18n.js', './data.js', './data_i18n.js', './data_programs.js', './calendar.js', './hku_engine.js', './cityu_rules.js', './engine.js', './app.js', './manifest.json',
   './icon-64.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './jupas-calendar.ics',
   './pdf/hku.pdf', './pdf/cuhk.pdf', './pdf/cuhk_interview.pdf', './pdf/hkust.pdf', './pdf/hkust_brochure_2027.pdf', './pdf/polyu.pdf', './pdf/cityu.pdf'

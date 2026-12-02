@@ -238,20 +238,118 @@ function cityuWeightsFromName(nameEn){
 function calcWeightedBest(prog, items){
   const pm=pointMap(items);
   let w=prog.weightings||{};
-  // 城大：名称内嵌权重 + weightings 为空时，解析注入（缓存回 prog 避免重复解析）
-  if(prog.engine==='cityu' && Object.keys(w).length===0){
-    const parsed=cityuWeightsFromName(prog.nameEn||'');
-    if(Object.keys(parsed).length){ w=parsed; prog.weightings=parsed; }
-  }
+  // PolyU 第 6 科 bonus（第 6 科达 3 级或以上额外加分，按官网加权分 ×0.1）
   const weighted=Object.keys(pm).map(c=>({c,v:pm[c]*(w[c]||1)}));
   weighted.sort((a,b)=>b.v-a.v);
   let total=0;
-  // 恒取最佳 5 科
   for(let i=0;i<Math.min(5,weighted.length);i++) total+=weighted[i].v;
-  // 第 6 科 bonus（PolyU：第 6 科达 3 级或以上额外加分，按官网加权分 ×0.1）
   if(prog.bonus6 && weighted.length>=6) total+=weighted[5].v*0.1;
   return roundE(total);
 }
+
+/* ---------- CityU 引擎（对齐城大官方 Score Calculator 2026 线上版） ----------
+ * 官方算法（dse_subject_calc.js + dse_group_weighting.js 生产代码逐行核对）：
+ *  1) 普通权重规则：科目 weight = field_score_weight；其余科目 ×1
+ *  2) 组规则（best_of_this_group）：组内成员先置 other 权重，等级最高者得 best
+ *  3) 每科得分 = 等级换算点数 × 权重（8.5 体系：5**=8.5、5*=7、5=5.5）
+ *  4) 排序：calc_firstly 优先 → 加权分高在前 → 同分核心科先于选修
+ *  5) mode=best5 取最佳 5 科；best3plus2 取 3 核心 + 2 选修
+ * 数据来源：cityu_rules.js（官方 weight-info Published 版逐专业抓取）
+ */
+function cityuCalcDetail(prog, items){
+  const RULES=(typeof CITYU_RULES!=='undefined' && CITYU_RULES)||
+              (typeof window!=='undefined' && window.CITYU_RULES)||{};
+  const rules=RULES[prog.code]||{};
+  const weights=rules.weights||{};
+  const groups=rules.groups||[];
+  const firstly=rules.firstly||[];
+  const oneOf=rules.oneOf||[];
+  const mode=rules.mode||'best5';
+
+  // 构建科目行：核心科（ENG/CHIN/MATH）在前，选修按输入顺序定位
+  const rows=[];
+  let oneOfExisted=false, electPos=0;
+  const coreCodes=['ENG','CHIN','MATH'];
+  const pm=pointMap(items);
+  coreCodes.forEach(c=>{
+    if(pm[c]===undefined||pm[c]===null||isNaN(pm[c])) return;
+    rows.push({code:c,tid:c,lvl:pm[c],type:'core',position:'core',point:pm[c],weight:1});
+  });
+  items.forEach(it=>{
+    if(!it||!it.subject) return;
+    const c=SUBJECT_CODE[it.subject]||SUBJECT_CODE[it.name]||it.subject;
+    if(coreCodes.includes(c)) return;
+    if(it.point===undefined||it.point===null||isNaN(it.point)||it.point<=0) return;
+    if(c==='CSD') return;
+    electPos++;
+    rows.push({code:c,tid:c,lvl:it.point,type:'elect',position:'elect_position'+electPos,point:it.point,weight:1});
+  });
+
+  // 权重解析（与官方 resolver 语义一致）
+  rows.forEach(s=>{
+    Object.keys(weights).forEach(c=>{ if(c===s.code) s.weight=weights[c]; });
+  });
+  const MATH_TIDS=['MATH','M1','M2'];
+  if(groups.length){
+    if(rules.maths==='1' && groups.some(g=>g.ids.filter(id=>MATH_TIDS.includes(id)).length>1)){
+      // 官方 math-restriction：跳过该组
+    } else {
+      groups.forEach(g=>{
+        const members=rows.filter(s=>g.ids.includes(s.code));
+        if(!members.length) return;
+        members.forEach(s=>{ s.weight=g.other; });
+        const entered=members.filter(s=>s.lvl>0);
+        if(!entered.length) return;
+        const highest=Math.max(...entered.map(s=>s.lvl));
+        const winner=entered.find(s=>s.lvl===highest);
+        winner.weight=g.best;
+      });
+    }
+  }
+
+  // 排序键：calc_firstly('1'/'0') + 加权分(9位补零) + 类型后缀（官方降序）
+  rows.forEach(s=>{
+    let cf=firstly.includes(s.code)?'1':'0';
+    if(oneOf.includes(s.code)){
+      if(!oneOfExisted) oneOfExisted=true;
+      else cf='0';
+    }
+    s.score=roundE(s.lvl*s.weight);
+    s.sortKey=cf+'-'+String(Math.round(s.score*10000)).padStart(9,'0')+
+      (s.type==='core'?'-a':'-b');
+  });
+  const all=rows.slice().sort((a,b)=> b.sortKey<a.sortKey?-1:b.sortKey>a.sortKey?1:0);
+  const cores=all.filter(s=>s.type==='core');
+  const elects=all.filter(s=>s.type==='elect');
+
+  // M1/M2/MATH 合一（官方 maths_as_one）
+  if(rules.maths==='1'){
+    const cands=all.filter(s=>MATH_TIDS.includes(s.code));
+    if(cands.length>1){
+      let best=cands[0];
+      cands.forEach(s=>{ if(s.sortKey>best.sortKey) best=s; });
+      const drop=new Set(cands.filter(s=>s!==best).map(s=>s.code));
+      for(const arr of [all,cores,elects]){
+        for(let i=arr.length-1;i>=0;i--) if(drop.has(arr[i].code)) arr.splice(i,1);
+      }
+    }
+  }
+
+  let selected;
+  if(mode==='best3plus2') selected=[...cores.slice(0,3),...elects.slice(0,2)];
+  else if(mode==='best4') selected=all.slice(0,4);
+  else if(mode==='best4plus2') selected=[...cores.slice(0,4),...elects.slice(0,2)];
+  else selected=all.slice(0,5);
+  selected.forEach(s=>{ s.included='best'; });
+  const total=roundE(selected.reduce((a,s)=>a+s.score,0));
+  all.forEach(s=>{
+    if(!s.included) s.included='';
+    s.label=(typeof CODE_CN!=='undefined'&&CODE_CN[s.code])?CODE_CN[s.code]:s.code;
+    s.weighted=s.score; s.exprValue=s.score;
+  });
+  return {rows:all,total,mode,weights};
+}
+function calcCityU(prog, items){ return cityuCalcDetail(prog,items).total; }
 
 /* ---------- HKUST 引擎（2027 JUPAS 官网 Score Formulae） ----------
  * 官网规则（见 publication.join.ust.hk, HKUST Admissions 2027）：
@@ -387,8 +485,8 @@ function calcProgramScoreEngine(prog, items){
       return null;
     case 'cuhk': return calcCUHK(prog, items);
     case 'hkust': return calcHKUST(prog, items);
-    case 'polyu':
-    case 'cityu': return calcWeightedBest(prog, items);
+    case 'polyu': return calcWeightedBest(prog, items);
+    case 'cityu': return calcCityU(prog, items);
     default: return null;
   }
 }
@@ -445,6 +543,13 @@ function explainCalc(prog, items){
       return {rows, total:ex.total, formula:prog.formula||'',
               note:'按港大官網計分策略（英文/數學/最佳科目組合）'};
     }
+  }
+  // CityU：明细与计分共用官方算法展开
+  if(prog.engine==='cityu'){
+    const ex=cityuCalcDetail(prog,items);
+    const modeText=ex.mode==='best3plus2'?'3 核心 + 2 選修':'最佳 5 科';
+    const note='按城大官網計分：'+modeText+'（科目權重按官網套用'+(ex.mode==='best3plus2'?'，3 核心 + 2 選修分別取最高':'')+'）';
+    return {rows:ex.rows, total:ex.total, formula:prog.formula||'', note};
   }
   // CUHK：明细与计分共用同一份 formula 展开结果
   if(prog.engine==='cuhk'){
