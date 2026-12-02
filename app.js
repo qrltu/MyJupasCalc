@@ -444,7 +444,7 @@ function loadState(){
 /* ---------- 资料导出 / 导入（JSON 备份转移） ---------- */
 function exportData(){
   const payload={
-    app:'MyJupasCalc', version:'1.5.21', exportedAt:new Date().toISOString(),
+    app:'MyJupasCalc', version:'1.5.22', exportedAt:new Date().toISOString(),
     state:JSON.parse(JSON.stringify(state)),
     prefs:{
       lang:(typeof I18N!=='undefined')?I18N.getLang():null,

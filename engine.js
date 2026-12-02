@@ -23,7 +23,8 @@ const CODE_CN={
   ENG:'英文',CHIN:'中文',MATH:'數學',CSD:'公民科',BIO:'生物',CHEM:'化學',PHYS:'物理',
   CHIST:'中國歷史',CHLIT:'中國文學',ISCI:'綜合科學',DAT:'設計與應用科技',ECON:'經濟',
   ERS:'倫理與宗教',GEOG:'地理',HMSC:'健康管理與社會關懷',HIST:'歷史',ICT:'資訊科技',
-  ENLIT:'英語文學',PE:'體育',TL:'科技與生活',THS:'旅遊與款待',VA:'視覺藝術',BAFS:'商科',
+  ENLIT:'英語文學',PE:'體育',TL:'科技與生活',TLCT:'科技與生活(時裝)',TLFS:'科技與生活(食品)',
+  THS:'旅遊與款待',VA:'視覺藝術',BAFS:'商科',
   M1:'數學延伸M1',M2:'數學延伸M2',
 };
 // CUHK 科目代码 -> 统一代码
@@ -32,7 +33,7 @@ const CUHK_CODE={
   ABIOL:'BIO',ACHEM:'CHEM',APHYS:'PHYS',ACSCI:'ISCI',ADATE:'DAT',AECON:'ECON',
   AGEOG:'GEOG',AINCT:'ICT',ABAFS:'BAFS',ACHIH:'CHIST',ACHLT:'CHLIT',AENLT:'ENLIT',
   AERST:'ERS',AHIST:'HIST',AHMSC:'HMSC',AISCI:'ISCI',AMUSC:'PE',APHED:'PE',
-  ATHST:'THS',ATLCT:'TL',ATLFS:'THS',AVIAR:'VA',
+  ATHST:'THS',ATLCT:'TLCT',ATLFS:'TLFS',AVIAR:'VA',
 };
 
 /* 把用户输入（collectSubjects 的结果）转成 {code, point} 列表 */
@@ -48,8 +49,8 @@ function pointMap(items){
   return m;
 }
 
-/* ---------- CUHK 引擎 ---------- */
-/* formula 展开为"必选科目 + best池"，weight 应用到每科 */
+/* ---------- CUHK 引擎（对齐中大官方 Score Calculator 2026 线上版内联实现） ---------- */
+/* formula 展开为"必选科目 + best池" */
 function cuhkFormulaParts(formula){
   // 返回 {fixed:[codes], groups:[{n,codes|null}]}
   const parts=formula.split('+').map(s=>s.trim());
@@ -57,48 +58,147 @@ function cuhkFormulaParts(formula){
   for(const p of parts){
     const mFull=/^Best\((\d+),\[([^\]]+)\]\)$/.exec(p);
     const mBest=/^Best\((\d+)\)$/.exec(p);
-    if(mFull){ groups.push({n:+mFull[1],codes:mFull[2].split(',')}); }
+    if(mFull){ groups.push({n:+mFull[1],codes:mFull[2].split(',').map(c=>CUHK_CODE[c]||c)}); }
     else if(mBest){ groups.push({n:+mBest[1],codes:null}); }
     else if(CUHK_CODE[p]){ fixed.push(CUHK_CODE[p]); }
   }
   return {fixed,groups};
 }
-function cuhkWeights(expr){
-  const w={};
-  if(!expr) return w;
-  const re=/(Best\(\d+,\[[^\]]+\]\)|[A-Z0-9]+):([\d.]+)/g;
+/* 官方权重表达式解析：plain=单科固定倍率；best=候选科中最佳 N 科享倍率（其余不加权） */
+function cuhkWeightEntries(expr){
+  const entries=[];
+  if(!expr) return entries;
+  const re=/(Best\((\d+),\[([^\]]+)\]\)|[A-Z0-9]+):([\d.]+)/g;
   let m;
   while((m=re.exec(expr))){
-    const key=m[1],val=parseFloat(m[2]);
-    if(key.startsWith('Best')){
-      const mm=/Best\(\d+,\[([^\]]+)\]/.exec(key);
-      mm[1].split(',').forEach(c=>{ w[CUHK_CODE[c]||c]=val; });
-    } else w[CUHK_CODE[key]||key]=val;
+    if(m[1].startsWith('Best')){
+      entries.push({type:'best',n:+m[2],codes:m[3].split(',').map(c=>CUHK_CODE[c]||c),factor:parseFloat(m[4])});
+    } else entries.push({type:'plain',code:CUHK_CODE[m[1]]||m[1],factor:parseFloat(m[4])});
   }
-  return w;
+  return entries;
 }
-/* CUHK 计算 + 明细同源：formula 展开为「固定科 + Best 池」，逐项记录实际入选科目 */
-function cuhkCalcDetail(prog, items){
-  const pm=pointMap(items);
-  const w=cuhkWeights(prog.weightExpr);
-  const parts=cuhkFormulaParts(prog.formula||'Best(5)');
-  const rows=[];
-  const byCode={};
-  Object.keys(pm).forEach(c=>{
-    const r={code:c,label:(CODE_CN[c]||c),point:pm[c],weight:w[c]||1,
-             weighted:roundE(pm[c]*(w[c]||1)),included:'',count:0};
-    rows.push(r); byCode[c]=r;
+/* 官方 scoreScale：医科（JS4501/4502）使用独立换算表 */
+const CUHK_CONV={'5**':8.5,'5*':7,'5':5.5,'4':4,'3':3,'2':2,'1':1};
+const CUHK_CONV_MED={'5**':7,'5*':6,'5':5,'4':4,'3':3,'2':2,'1':1};
+function cuhkIsMed(prog){ return prog.code==='JS4501'||prog.code==='JS4502'; }
+function cuhkPointMap(prog, items){
+  const m={};
+  items.forEach(x=>{
+    const c=SUBJECT_CODE[x.subject]||SUBJECT_CODE[x.name]||x.subject;
+    if(c==='CSD') return;
+    if(cuhkIsMed(prog)){
+      const g=x.grade||'';
+      m[c]=(CUHK_CONV_MED[g]!=null)?CUHK_CONV_MED[g]:x.point;
+    } else m[c]=x.point;
   });
-  const take=r=>{ r.count++; r.included='best'; };
-  parts.fixed.forEach(c=>{ if(byCode[c]) take(byCode[c]); });
+  return m;
+}
+/* CUHK 计算 + 明细同源（对齐官方最新版 weighting→cap→pair 去重→formula 展开） */
+function cuhkCalcDetail(prog, items){
+  const pm=cuhkPointMap(prog,items);
+  // 官方 weighting()：未加权科 weighted=0，仅表达式命中的科享倍率
+  const sm={};
+  Object.keys(pm).forEach(c=>{ sm[c]={original:pm[c],weighted:0,weightedFactor:undefined}; });
+  for(const e of cuhkWeightEntries(prog.weightExpr)){
+    if(e.type==='plain'){
+      if(sm[e.code]){ sm[e.code].weighted=roundE(e.factor*sm[e.code].original); sm[e.code].weightedFactor=e.factor; }
+    } else {
+      // or/best 槽：候选科中按原分取最佳 N 科加权，其余保持原分
+      const cands=e.codes.filter(c=>sm[c]&&sm[c].original>0)
+        .map(c=>({c,score:sm[c].original}))
+        .sort((a,b)=>b.score-a.score).slice(0,e.n);
+      cands.forEach(x=>{ sm[x.c].weighted=roundE(e.factor*sm[x.c].original); sm[x.c].weightedFactor=e.factor; });
+    }
+  }
+  const eff=c=>sm[c]&&(sm[c].weighted>0?sm[c].weighted:sm[c].original);
+  if(cuhkIsMed(prog)){
+    /* 医科 JS4501/4502（官方 formulaDigest 专用分支）：
+       先做 M1/M2 配对去重；M1/M2 不作选修计，若其等级高于 6 科中最差科，则与最差科平均折半替换 */
+    {
+      const a=sm['M1'],b=sm['M2'];
+      if(a&&b){ if(eff('M1')>=eff('M2')) delete sm['M2']; else delete sm['M1']; }
+    }
+    const m12=['M1','M2'].filter(c=>sm[c]);
+    if(m12.length){
+      const highest=m12.reduce((a,b)=>sm[b].original>sm[a].original?b:a);
+      const bioChem=['BIO','CHEM'].filter(c=>sm[c]);
+      const bestBC=bioChem.length?bioChem.reduce((a,b)=>sm[b].original>sm[a].original?b:a):null;
+      const CORE3=['CHIN','ENG','MATH'];
+      const after=Object.keys(sm).filter(c=>c!=='M1'&&c!=='M2'&&c!==bestBC);
+      const afterNotCore=after.filter(c=>!CORE3.includes(c));
+      const worst=after.slice().sort((a,b)=>sm[a].original-sm[b].original)[0];
+      if(afterNotCore.length<=1||!worst){
+        sm[highest].weighted=roundE(eff(highest)/2);   // 仅 M1/M2，折半计入
+      } else if(sm[worst].original>sm[highest].original&&after.length>=2){
+        delete sm[highest];                             // 最差科都比 M1 高 → M1 不计入
+      } else {
+        sm[worst].weighted=roundE((eff(highest)+eff(worst))/2);
+        delete sm[highest];
+      }
+    }
+  } else {
+    // JS4601：最多 3 科加权——按加权分取前 3（平局依次比倍率、原分），其余恢复原分
+    if(prog.code==='JS4601'){
+      const keep=Object.keys(sm).filter(k=>sm[k].weighted>0)
+        .sort((a,b)=>(sm[b].weighted-sm[a].weighted)
+                   ||((sm[b].weightedFactor||0)-(sm[a].weightedFactor||0))
+                   ||(sm[b].original-sm[a].original))
+        .slice(0,3);
+      Object.keys(sm).forEach(k=>{
+        if(sm[k].weighted>0&&!keep.includes(k)){ sm[k].weighted=0; sm[k].weightedFactor=undefined; }
+      });
+    }
+    // 配对科目去重（官方：AMTH1/2、ACSCI/ISCI、ATLCT/ATLFS 各取较高者；后两组在我们科目体系中同键，天然去重）
+    const a=sm['M1'],b=sm['M2'];
+    if(a&&b){ if(eff('M1')>=eff('M2')) delete sm['M2']; else delete sm['M1']; }
+  }
+  // formula 展开：固定科直接入选；Best(n) 从「尚未入选」的池按加权分优先选取
+  const parts=cuhkFormulaParts(prog.formula||'Best(5)');
+  const maxWeight=prog.code==='JS4601'?3:100;
+  let totalWeighted=0;
+  const inScope=[];   // 已入选科目代码（供 Best(n) 池排除，与官方一致）
+  const rows=[];      // 明细
+  Object.keys(pm).forEach(c=>{
+    rows.push({code:c,label:(CODE_CN[c]||c),point:pm[c],
+               weight:(sm[c]&&sm[c].weightedFactor)||1,
+               weighted:roundE((sm[c]&&sm[c].weighted>0)?sm[c].weighted:pm[c]),
+               included:'',count:0,exprValue:0});
+  });
+  const byCode={}; rows.forEach(r=>byCode[r.code]=r);
+  const scoreOf=c=>sm[c]&&(sm[c].weighted>0?sm[c].weighted:sm[c].original);
+  function bestPick(n,poolCodes){
+    // 官方 best()：按加权分→倍率→原分降序；名额用满后改用原分；再按实际得分取前 n
+    const list=poolCodes.filter(c=>sm[c]).map(c=>({
+      c,weighted:sm[c].weighted,weightedFactor:sm[c].weightedFactor,original:sm[c].original,score:0}));
+    list.sort((a,b)=>(b.weighted-a.weighted)
+                  ||((b.weightedFactor||0)-(a.weightedFactor||0))
+                  ||(b.original-a.original));
+    list.forEach(x=>{
+      x.score=(totalWeighted<maxWeight&&x.weighted>0)?x.weighted:x.original;
+      totalWeighted++;
+    });
+    list.sort((a,b)=>b.score-a.score);
+    return list.slice(0,n);
+  }
+  function take(c,score){
+    inScope.push(c);
+    const r=byCode[c]; if(!r) return;
+    r.count++; r.included='best'; r.exprValue=roundE(score);
+  }
+  parts.fixed.forEach(c=>{
+    if(sm[c]) take(c, sm[c].weighted>0?sm[c].weighted:pm[c]);
+  });
   for(const g of parts.groups){
     let pool;
-    if(g.codes){ pool=g.codes.map(c=>CUHK_CODE[c]||c).filter(c=>byCode[c]!=null).map(c=>byCode[c]); }
-    else pool=rows.filter(r=>!parts.fixed.includes(r.code));
-    pool=pool.slice().sort((a,b)=>b.weighted-a.weighted);
-    for(let i=0;i<Math.min(g.n,pool.length);i++) take(pool[i]);
+    if(g.codes){ pool=g.codes.filter(c=>sm[c]); }
+    else {
+      pool=Object.keys(sm).filter(c=>!inScope.includes(c));
+      pool.sort((a,b)=>(sm[b].weighted-sm[a].weighted)
+                    ||((sm[b].weightedFactor||0)-(sm[a].weightedFactor||0))
+                    ||(sm[b].original-sm[a].original));
+    }
+    bestPick(g.n,pool).forEach(x=>take(x.c,x.score));
   }
-  rows.forEach(r=>{ r.exprValue=roundE(r.weighted*r.count); });
   const total=roundE(rows.reduce((a,r)=>a+(r.included?r.exprValue:0),0));
   rows.sort((a,b)=>b.weighted-a.weighted);
   return {rows,total};

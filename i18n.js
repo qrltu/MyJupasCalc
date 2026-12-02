@@ -72,7 +72,7 @@
       'btn.reset':'恢復預設','btn.saveSettings':'儲存設定',
       'set.refresh':'刷新應用程式 / Refresh','set.refresh.hint':'清除離線快取以更新至最新版本，或恢復初始設定（清除成績、志願、收藏與配色）。','set.refresh.btn':'⟳ 刷新 / 更新應用','set.refresh.desc':'選擇要執行的動作，完成後應用程式會自動重新載入。','set.refresh.cache':'更新至最新版本','set.refresh.cache.hint':'清除離線快取並重新註冊，加載最新程式碼。','set.refresh.reset':'恢復初始設定','set.refresh.reset.hint':'清除成績、志願、收藏、忽略與配色，回到預設配置。此動作無法復原。','set.refresh.cancel':'取消','set.refresh.go':'開始刷新','set.refresh.doing':'正在刷新…','set.refresh.none':'請至少選擇一項動作。','set.refresh.done':'完成，正在重新載入…',
       'added.title':'已加入志願','notadded.title':'加入志願',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.21'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.22'
     },
     'en':{
       'app.title':'MyJupasCalc','app.subtitle':'5 Universities 2026 Admission Percentiles',
@@ -138,7 +138,7 @@
       'btn.reset':'Reset','btn.saveSettings':'Save Settings',
       'set.refresh':'Refresh App','set.refresh.hint':'Clear offline cache to update to the latest version, or restore initial settings (clears grades, choices, favourites and colours).','set.refresh.btn':'⟳ Refresh / Update App','set.refresh.desc':'Choose the actions to run. The app will reload automatically when done.','set.refresh.cache':'Update to latest version','set.refresh.cache.hint':'Clear offline cache and re-register to load the latest code.','set.refresh.reset':'Restore initial settings','set.refresh.reset.hint':'Clear grades, choices, favourites, ignored items and colours, back to defaults. This cannot be undone.','set.refresh.cancel':'Cancel','set.refresh.go':'Start refresh','set.refresh.doing':'Refreshing…','set.refresh.none':'Please select at least one action.','set.refresh.done':'Done, reloading…',
       'added.title':'Added to choices','notadded.title':'Add to choices',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.21'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.22'
     },
     'zh-Hans':{
       'app.title':'MyJupasCalc','app.subtitle':'五校 2026 收生分位比较',
@@ -204,7 +204,7 @@
       'btn.reset':'恢复预设','btn.saveSettings':'保存设置',
       'set.refresh':'刷新应用 / Refresh','set.refresh.hint':'清除离线缓存以更新到最新版本，或恢复初始设置（清除成绩、志愿、收藏与配色）。','set.refresh.btn':'⟳ 刷新 / 更新应用','set.refresh.desc':'选择要执行的操作，完成后应用会自动重新载入。','set.refresh.cache':'更新到最新版本','set.refresh.cache.hint':'清除离线缓存并重新注册，加载最新代码。','set.refresh.reset':'恢复初始设置','set.refresh.reset.hint':'清除成绩、志愿、收藏、忽略与配色，回到默认配置。此操作无法撤销。','set.refresh.cancel':'取消','set.refresh.go':'开始刷新','set.refresh.doing':'正在刷新…','set.refresh.none':'请至少选择一项操作。','set.refresh.done':'完成，正在重新载入…',
       'added.title':'已加入志愿','notadded.title':'加入志愿',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.21'
+      'footer':'© 2026 RTKG · MyJupasCalc v1.5.22'
     }
   };
 
