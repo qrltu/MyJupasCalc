@@ -117,6 +117,7 @@ let state = {
   favorites: [],           // 收藏的专业代码（标准化 JS 前缀）
   ignored: [],             // 忽略的专业代码（标准化 JS 前缀）
   ignoredEvents: [],       // 忽略的日历事件 uid
+  schoolSort: {},          // 各校排序方式 {hku:'default'|'code'|'score',...}
   settings: {
     upBg:'#c8e6c9', upFg:'#1b5e20',
     downBg:'#ffcdd2', downFg:'#b71c1c',
@@ -213,7 +214,6 @@ function init(){
   buildElectiveRows();
   bindOverlays();
   bindTabs();
-  bindModeSwitch();
   bindCoreInputs();
   bindActions();
   bindSettings();
@@ -239,7 +239,6 @@ function buildElectiveRows(){
         ELECTIVE_SUBJECTS.map(s=>`<option value="${s}">${sname(s)}</option>`).join('')
       }</select>
       <select class="grade-select"><option value="">—</option><option>5**</option><option>5*</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-      <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="分數" hidden>
     `;
     wrap.appendChild(row);
   }
@@ -258,36 +257,6 @@ function bindTabs(){
   });
 }
 
-/* ---------- 等级/分数模式 ---------- */
-function bindModeSwitch(){
-  $$('.mode-btn').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      state.mode = btn.dataset.mode;
-      $$('.mode-btn').forEach(b=>b.classList.toggle('active',b===btn));
-      $('#modeHint').textContent = state.mode==='grade' ? t('mode.hint.grade') : t('mode.hint.score');
-      updateModeUI();
-      saveState();
-      renderScoreViews();
-    });
-  });
-}
-function updateModeUI(){
-  const grade = state.mode==='grade';
-  $$('#coreSubjects .subject-row').forEach(row=>{
-    if(row.dataset.key==='csd'){
-      row.querySelector('.grade-select').hidden = !grade;
-      // 分数模式下 csd 输入框保持 disabled/hidden
-    }else{
-      row.querySelector('.grade-select').hidden = !grade;
-      row.querySelector('.score-input').hidden = grade;
-    }
-  });
-  $$('#electiveSubjects .subject-row').forEach(row=>{
-    row.querySelector('.grade-select').hidden = !grade;
-    row.querySelector('.score-input').hidden = grade;
-  });
-}
-
 /* ---------- 核心科输入监听 ---------- */
 // 成绩变更后刷新所有依赖分数的视图（学校页 / 志愿页）
 function renderScoreViews(){ renderSchools(); renderChoices(); }
@@ -296,9 +265,6 @@ function bindCoreInputs(){
     const key = row.dataset.key;
     row.querySelector('.grade-select').addEventListener('change',e=>{
       state.grades[key]=e.target.value; saveState(); renderScoreViews();
-    });
-    row.querySelector('.score-input').addEventListener('input',e=>{
-      state.scores[key]=e.target.value===''?null:parseFloat(e.target.value); saveState(); renderScoreViews();
     });
   });
   $$('#electiveSubjects .subject-row').forEach((row,i)=>{
@@ -309,10 +275,6 @@ function bindCoreInputs(){
     row.querySelector('.grade-select').addEventListener('change',e=>{
       state.electives[i] = state.electives[i]||{};
       state.electives[i].grade=e.target.value; saveState(); renderScoreViews();
-    });
-    row.querySelector('.score-input').addEventListener('input',e=>{
-      state.electives[i] = state.electives[i]||{};
-      state.electives[i].score=e.target.value===''?null:parseFloat(e.target.value); saveState(); renderScoreViews();
     });
   });
 }
@@ -474,6 +436,7 @@ function loadState(){
     if(!Array.isArray(state.favorites)) state.favorites=[];
     if(!Array.isArray(state.ignored)) state.ignored=[];
     if(!Array.isArray(state.ignoredEvents)) state.ignoredEvents=[];
+    if(!state.schoolSort||typeof state.schoolSort!=='object') state.schoolSort={};
     state.choices.forEach(c=>{ const k=normCode(c.code); if(!state.favorites.includes(k)) state.favorites.push(k); });
   }catch(e){ state.choices=DEFAULT_CHOICES(); state.favorites=state.choices.map(c=>normCode(c.code)); state.ignored=[]; saveState(); }
   syncInputsFromState();
@@ -481,7 +444,7 @@ function loadState(){
 /* ---------- 资料导出 / 导入（JSON 备份转移） ---------- */
 function exportData(){
   const payload={
-    app:'MyJupasCalc', version:'1.5.17', exportedAt:new Date().toISOString(),
+    app:'MyJupasCalc', version:'1.5.21', exportedAt:new Date().toISOString(),
     state:JSON.parse(JSON.stringify(state)),
     prefs:{
       lang:(typeof I18N!=='undefined')?I18N.getLang():null,
@@ -509,7 +472,6 @@ function importData(file){
       const s=data&&data.state?data.state:data;
       if(!s||typeof s!=='object') throw new Error('bad');
       // 白名单合并，避免异常字段破坏状态
-      if(s.mode) state.mode=s.mode;
       if(s.grades&&typeof s.grades==='object') state.grades=s.grades;
       if(s.scores&&typeof s.scores==='object') state.scores=s.scores;
       if(Array.isArray(s.electives)) state.electives=s.electives;
@@ -517,6 +479,7 @@ function importData(file){
       if(Array.isArray(s.favorites)) state.favorites=s.favorites;
       if(Array.isArray(s.ignored)) state.ignored=s.ignored;
       if(Array.isArray(s.ignoredEvents)) state.ignoredEvents=s.ignoredEvents;
+      if(s.schoolSort&&typeof s.schoolSort==='object') state.schoolSort=s.schoolSort;
       if(s.settings&&typeof s.settings==='object') state.settings={...state.settings,...s.settings};
       saveState();
       // 偏好
@@ -525,9 +488,7 @@ function importData(file){
         if(data.prefs.theme) I18N.setTheme(data.prefs.theme);
       }
       applySettings(); applyBandSettings();
-      $$('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
-      const mh=$('#modeHint'); if(mh) mh.textContent=state.mode==='grade'?t('mode.hint.grade'):t('mode.hint.score');
-      updateModeUI(); syncInputsFromState();
+      syncInputsFromState();
       renderSchools(); renderChoices(); renderFavorites(); renderCalendar();
       loadSettingsIntoUI(); loadBandSettingsIntoUI();
       setIoStatus('set.io.ok');
@@ -576,15 +537,12 @@ function syncInputsFromState(){
   $$('#coreSubjects .subject-row').forEach(row=>{
     const key=row.dataset.key;
     row.querySelector('.grade-select').value=state.grades[key]||'';
-    row.querySelector('.score-input').value=state.scores[key]??'';
   });
   $$('#electiveSubjects .subject-row').forEach((row,i)=>{
     const e=state.electives[i]||{};
     row.querySelector('.course-select').value=e.subject||'';
     row.querySelector('.grade-select').value=e.grade||'';
-    row.querySelector('.score-input').value=e.score??'';
   });
-  updateModeUI();
 }
 
 /* ---------- 计分引擎 ---------- */
@@ -594,16 +552,12 @@ function collectSubjects(){
   const items=[];
   const coreMap={chi:'中國語文',eng:'英國語文',math:'數學'};
   Object.keys(coreMap).forEach(key=>{
-    let pt=null;
-    if(state.mode==='grade') pt=gradeToPoint(state.grades[key]);
-    else pt=state.scores[key]??null;
+    let pt=gradeToPoint(state.grades[key]);
     if(pt!==null && pt!==undefined && !isNaN(pt)) items.push({name:coreMap[key],subject:coreMap[key],point:pt,grade:(state.grades[key]||'')});
   });
   state.electives.forEach(e=>{
     if(!e || !e.subject) return;
-    let pt=null;
-    if(state.mode==='grade') pt=gradeToPoint(e.grade);
-    else pt=e.score??null;
+    let pt=gradeToPoint(e.grade);
     if(pt!==null && pt!==undefined && !isNaN(pt)) items.push({name:e.subject,subject:e.subject,point:pt,grade:(e.grade||'')});
   });
   return items;
@@ -688,10 +642,21 @@ function buildSchoolPanels(){
         }).join('')}</div>
       </div>`:''}
       <input class="search-box" id="search-${id}" placeholder="${t('school.search')}">
+      <div class="sort-bar">
+        <span class="sort-label" data-i18n="school.sort.label">${t('school.sort.label')}</span>
+        <select class="sort-select" id="sort-${id}">
+          <option value="default" data-i18n="school.sort.default">${t('school.sort.default')}</option>
+          <option value="code" data-i18n="school.sort.code">${t('school.sort.code')}</option>
+          <option value="score" data-i18n="school.sort.score">${t('school.sort.score')}</option>
+        </select>
+      </div>
       <div class="legend">${t('school.legend')}</div>
       <div id="list-${id}"></div>
     `;
     $('#search-'+id).addEventListener('input',()=>renderSchool(id));
+    $('#sort-'+id).addEventListener('change',e=>{
+      state.schoolSort[id]=e.target.value; saveState(); renderSchool(id);
+    });
     panel.addEventListener('click',e=>{
       const addBtn=e.target.closest('.add-prog-btn');
       if(addBtn){
@@ -727,9 +692,31 @@ function renderSchool(id){
   const q=($('#search-'+id).value||'').trim().toLowerCase();
   const list=$('#list-'+id);
   let filtered=s.programs.filter(p=>!q||p.code.toLowerCase().includes(q)||normCode(p.code).toLowerCase().includes(q)||p.nameZh.toLowerCase().includes(q)||p.nameEn.toLowerCase().includes(q));
-  // 排序：收藏靠前 → 一般 → 忽略置底
-  const rank=c=>isIgnored(c)?2:(isFav(c)?0:1);
-  filtered=filtered.slice().sort((a,b)=>rank(a.code)-rank(b.code));
+  // 排序：default=收藏靠前→一般→忽略置底；code=纯按专业序号；score=与中位数差值从大到小（同差值按序号）
+  const sortMode=(state.schoolSort&&state.schoolSort[id])||'default';
+  const sortSel=$('#sort-'+id); if(sortSel) sortSel.value=sortMode;
+  const byCode=(a,b)=>normCode(a.code).localeCompare(normCode(b.code),undefined,{numeric:true});
+  if(sortMode==='code'){
+    filtered=filtered.slice().sort(byCode);
+  } else if(sortMode==='score'){
+    // 差值 = 我的分数 − 比较基准中位数（PolyU 为平均分，与卡片显示一致）；未输入成绩排最后
+    const diffOf=p=>{
+      const my=calcProgramScore(p), basis=scoreBasis(p);
+      if(my===null||my===undefined||basis.value===null||basis.value===undefined) return null;
+      return round(my-basis.value);
+    };
+    filtered=filtered.slice().sort((a,b)=>{
+      const da=diffOf(a), db=diffOf(b);
+      if(da===null&&db===null) return byCode(a,b);
+      if(da===null) return 1;
+      if(db===null) return -1;
+      if(db!==da) return db-da;
+      return byCode(a,b);
+    });
+  } else {
+    const rank=c=>isIgnored(c)?2:(isFav(c)?0:1);
+    filtered=filtered.slice().sort((a,b)=>rank(a.code)-rank(b.code));
+  }
   list.innerHTML=filtered.map(p=>{
     const my=calcProgramScore(p);
     const basis=scoreBasis(p);
@@ -837,18 +824,57 @@ function openDetail(schoolId,code){
     }
   }
 
+  // 详情页主标题优先用 JUPAS 官方完整名称；列表卡片仍用简称
+  const fullZh = p.nameZhFull || p.nameZh;
+  const shortZh = p.nameZh || p.nameEn;
+
+  // 招生资料区：学额/实际录取/报名人数/学费（来源 JUPAS 官方课程页）
+  let admissionHtml='';
+  const astat=(v,k,small)=>`<div class="admission-stat"><div class="av${small?' small':''}">${v??'—'}</div><div class="ak">${k}</div></div>`;
+  // 将官网英文合并说明转中文（保留专业代码与配额数字）
+  function fmtQuotaNote(note){
+    if(!note) return '';
+    if(lang==='en') return note;
+    let codes=[...note.matchAll(/JS\d{4}/g)].map(m=>m[0]);
+    const codeTxt=codes.join('、');
+    const quotas=[...note.matchAll(/around\s+(\d+)/gi)].map(m=>m[1]);
+    let base = `${t('detail.combined')||'與其他專業合併收生'}`;
+    if(codeTxt) base += `：${codeTxt}`;
+    if(quotas.length) base += `，各專業學額約 ${quotas.join('、')}`;
+    return base;
+  }
+  const hasAdm = p.admQuota!=null || p.admAdmitted!=null || p.admApps!=null || p.admTuition!=null;
+  if(hasAdm){
+    const tuitionTxt = p.admTuition!=null ? `HK$ ${Number(p.admTuition).toLocaleString('en-US')}` : null;
+    const quotaNote = p.admQuotaNote ? `<div class="admission-note">${fmtQuotaNote(p.admQuotaNote)}</div>` : '';
+    admissionHtml=`
+    <div class="detail-section">
+      <h4>${t('detail.admission')||'招生資料'}</h4>
+      <div class="admission-grid">
+        ${astat(p.admQuota??'—',t('detail.quota')||'學額')}
+        ${astat(p.admAdmitted??'—',`${t('detail.admitted')||'實際錄取'} · ${t('detail.peryear')||'2026 年度'}`)}
+        ${astat(p.admApps??'—',`${t('detail.applications')||'報名人數'} · ${t('detail.peryear')||'2026 年度'}`)}
+        ${astat(tuitionTxt??'—',t('detail.tuition')||'學費',true)}
+      </div>
+      ${quotaNote}
+      <div class="admission-src">${t('detail.admission.src')||'來源：JUPAS 官方課程頁（2026/27 學年）'}</div>
+    </div>`;
+  }
+
   $('#detailBody').innerHTML=`
     <div class="detail-hero">
       <div class="code">${s.abbr} · ${p.code}</div>
-      <h3>${lang==='en'?(dName||p.nameEn):(dName||p.nameZh)}</h3>
-      <div class="en">${lang==='en'?(p.nameZh||''):(dName&&dName!==p.nameZh?dName:(p.nameEn||''))}</div>
+      <h3>${lang==='en'?(p.nameEn||dName||shortZh):(fullZh||dName||shortZh)}</h3>
+      <div class="en">${lang==='en'?(shortZh||''):(fullZh&&fullZh!==shortZh?shortZh:(p.nameEn||''))}</div>
+      ${p.hasInterview?`<div class="detail-interview-flag" title="${t('detail.interview')}">● ${t('tag.interview')}</div>`:''}
     </div>
     ${my!==null?`<div class="score-box clickable detail-score-jump ${cmp.cls}" id="detailScoreBox" role="button" tabindex="0" title="${t('cal.jumptocalc')||'查看計算過程'}" style="text-align:center;padding:10px;margin-bottom:14px"><div class="val">${t('detail.yourscore')}：${my} <span class="arrow">${cmp.arrow}</span></div><div class="lbl">${cmp.label}（${basis.avg?basis.uq:t('tag.median')} ${basis.avg?basis.uqValue:(p.median??'—')}） · ${t('cal.jumptocalc')||'查看計算過程'} ↓</div></div>`:''}
+    ${admissionHtml}
     <div class="detail-section"><h4>${t('detail.intro')}</h4><p>${dIntro||p.intro||'—'}</p></div>
     <div class="detail-section"><h4>${t('detail.formula')}</h4><p>${p.formula}</p></div>
     <div class="detail-section"><h4>${t('detail.weight')}</h4><div>${weights||`<span class="wtag">${t('detail.noweight')||'無特別權重'}</span>`}</div></div>
     <div class="detail-section"><h4>${t('detail.req')}</h4><p>${p.requirements}</p></div>
-    <div class="detail-section"><h4>${t('detail.interview')}</h4><p>${p.interview}</p></div>
+    <div class="detail-section ${p.hasInterview?'has-interview':''}"><h4>${t('detail.interview')}</h4><p>${p.interview}</p></div>
     ${pdDetail&&pdDetail.url?`<div class="detail-section"><h4>${t('prog.official')||'官網課程頁'}</h4><p><a class="official-link" href="${pdDetail.url}" target="_blank" rel="noopener">🔗 ${pdDetail.url}</a></p></div>`:''}
     <div class="detail-section"><h4>${t('detail.source')}</h4><p>${t('detail.source.txt',{s:s.abbr})}</p></div>
 

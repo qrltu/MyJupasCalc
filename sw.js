@@ -1,5 +1,5 @@
-/* Service Worker — 离线缓存（v1.5.17：回滚手势改动） */
-const CACHE = 'myjupascalc-v1.5.17-20261202j';
+/* Service Worker — 离线缓存（v1.5.21：学校页排序、详情面试醒目底纹） */
+const CACHE = 'myjupascalc-v1.5.21-20261202a';
 const ASSETS = [
   './', './index.html', './styles.css', './i18n.js', './data.js', './data_i18n.js', './data_programs.js', './calendar.js', './hku_engine.js', './engine.js', './app.js', './manifest.json',
   './icon-64.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png',

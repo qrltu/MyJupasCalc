@@ -1,0 +1,48 @@
+JUPAS 专业名称核对报告（本地 App vs JUPAS 官方课程页）
+============================================================
+官网抓取: 260/260 成功 | 核对时间: 2026-12-02
+
+【结论】
+· 中文名差异 194 条：绝大多数为「列表简称 vs 官网全名」的设计性差异，非错误。
+  本地列表刻意使用简称（如「建築學」），详情页标题已改用官网全名（如「建築學文學士」）。
+· 英文名实质差异 0 条。检测到的 4 条仅为官网在名称后附带 "New"/"Updated" 新课程标记。
+
+【英文名标记差异（4条，非名称错误）】
+  6133: 本地「Bachelor of Arts Elite Programme」 / 官网「Bachelor of Arts Elite Programme New」
+  6224: 本地「Bachelor of Arts and Sciences in Applied Artificial Intelligence」 / 官网「Bachelor of Arts and Sciences in Applied Artificial Intelligence Updated」
+  6743: 本地「Bachelor of Social Sciences Elite Programme」 / 官网「Bachelor of Social Sciences Elite Programme New」
+  6365: 本地「Bachelor of Engineering in Robotics Engineering」 / 官网「Bachelor of Engineering in Robotics Engineering New」
+  JS1005: 本地「BBA Management (Streams: Strategic Innovation and Entrepreneurship/ Human Capital and Leadership/ General Management)」 / 官网「BBA Management (Streams: Strategic Innovation and Entrepreneurship/ Human Capital and Leadership/ General Management) Updated」
+
+【中文名差异样本（简称 vs 官网全名，前 30 条）】
+  6004: 本地「建築學」 → 官网「建築學文學士」
+  6016: 本地「測量學」 → 官网「理學士(測量學)」
+  6028: 本地「園境學」 → 官网「園境學文學士」
+  6042: 本地「城市研究」 → 官网「文學士(城市研究)」
+  6236: 本地「設計＋」 → 官网「文理學士(設計＋)」
+  6133: 本地「文學精英」 → 官网「文學士精英課程」
+  6054: 本地「文學」 → 官网「文學士」
+  6286: 本地「人文及數碼科技」 → 官网「文學士(人文及數碼科技)」
+  6298: 本地「人工智能及數據科學」 → 官网「文學士及工學學士(人工智能及數據科學)」
+  6066: 本地「英文教育」 → 官网「文學士及教育學士(語文教育) - 英文教育」
+  6080: 本地「中文教育」 → 官网「文學士及教育學士(語文教育) - 中文教育」
+  6092: 本地「幼兒教育及特殊教育」 → 官网「教育學士(幼兒教育及特殊教育)」
+  6119: 本地「教育及理學」 → 官网「教育學士及理學士」
+  6157: 本地「言語及語言病理學」 → 官网「理學士(言語及語言病理學)」
+  6078: 本地「文學及法律」 → 官网「文學士及法學士」
+  6406: 本地「法律」 → 官网「法學士」
+  6107: 本地「牙醫學」 → 官网「牙醫學士」
+  6224: 本地「應用人工智能」 → 官网「文理學士(應用人工智能)」
+  6248: 本地「金融科技」 → 官网「文理學士(金融科技)」
+  6729: 本地「精算學」 → 官网「理學士(精算學)」
+  6200: 本地「計算與數據科學」 → 官网「計算與數據科學(港滬科技菁英)」
+  6250: 本地「環球衞生及發展」 → 官网「文理學士(環球衞生及發展)」
+  6418: 本地「護理學精英培育」 → 官网「護理學學士菁英領袖培育專修組別」
+  6456: 本地「內外全科醫學」 → 官网「內外全科醫學士」
+  6626: 本地「傑出醫科學人」 → 官网「內外全科醫學士 - 傑出醫科學人」
+  6468: 本地「護理學」 → 官网「護理學學士」
+  6482: 本地「中醫學」 → 官网「中醫全科學士」
+  6494: 本地「藥劑學」 → 官网「藥劑學學士」
+  6925: 本地「生物醫學工程」 → 官网「工學學士(生物醫學工程)」
+  6949: 本地「生物醫學」 → 官网「生物醫學學士」
+  ... 共 194 条，均为同类简称/全名差异

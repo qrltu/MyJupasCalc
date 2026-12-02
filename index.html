@@ -23,7 +23,7 @@
       <img class="logo" src="icon-64.png" alt="MyJupasCalc logo">
       <div>
         <h1>MyJupasCalc</h1>
-        <p data-i18n="app.subtitle">五校 2026 收生分位比較 · v1.5.17</p>
+        <p data-i18n="app.subtitle">五校 2026 收生分位比較 · v1.5.21</p>
       </div>
     </div>
     <button id="settingsBtn" class="icon-btn" aria-label="設定" title="設定">⚙</button>
@@ -52,34 +52,26 @@
       <div class="card">
         <div class="card-head">
           <h2 data-i18n="input.title">輸入你的 HKDSE 成績</h2>
-          <div class="mode-switch" id="modeSwitch">
-            <button class="mode-btn active" data-mode="grade" data-i18n="mode.grade">等級制</button>
-            <button class="mode-btn" data-mode="score" data-i18n="mode.score">分數制</button>
-          </div>
         </div>
-        <p class="hint" id="modeHint">等級制：直接選擇 5** / 5* / 5 / 4 等；系統按各校換算表計分。</p>
+        <p class="hint" id="modeHint" data-i18n="mode.hint.only">直接選擇 5** / 5* / 5 / 4 等；系統按各校換算表計分。</p>
 
         <h3 class="section-title" data-i18n="core.title">核心科目（4 科）</h3>
         <div class="subject-grid" id="coreSubjects">
           <div class="subject-row" data-key="chi">
             <label><span data-i18n="subject.chi">中國語文 </span><span class="en">Chinese</span></label>
             <select class="grade-select"><option value="">—</option><option>5**</option><option>5*</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-            <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="分數" hidden>
           </div>
           <div class="subject-row" data-key="eng">
             <label><span data-i18n="subject.eng">英國語文 </span><span class="en">English</span></label>
             <select class="grade-select"><option value="">—</option><option>5**</option><option>5*</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-            <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="分數" hidden>
           </div>
           <div class="subject-row" data-key="math">
             <label><span data-i18n="subject.math">數學 </span><span class="en">Mathematics</span></label>
             <select class="grade-select"><option value="">—</option><option>5**</option><option>5*</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-            <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="分數" hidden>
           </div>
           <div class="subject-row" data-key="csd">
             <label><span data-i18n="subject.csd">公民與社會發展 </span><span class="en">CSD</span></label>
             <select class="grade-select"><option value="">—</option><option value="attained">達標 Attained</option><option value="unattained">未達標</option></select>
-            <input class="score-input" type="number" step="0.5" min="0" max="10" placeholder="不計分" hidden disabled>
           </div>
         </div>
 
@@ -353,7 +345,7 @@
   </script>
 
   <footer class="app-footer">
-    <span data-i18n="footer">© 2026 RTKG · MyJupasCalc v1.5.17</span>
+    <span data-i18n="footer">© 2026 RTKG · MyJupasCalc v1.5.21</span>
   </footer>
 </body>
 </html>

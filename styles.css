@@ -112,6 +112,11 @@ main{padding:14px;max-width:760px;margin:0 auto}
 
 .search-box{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;margin-bottom:12px}
 
+/* 排序控件（每校独立） */
+.sort-bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sort-label{font-size:12px;color:var(--muted);flex:0 0 auto}
+.sort-select{flex:1 1 auto;max-width:280px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;color:var(--ink)}
+
 .prog-card{
   position:relative;
   background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:13px 14px;margin-bottom:10px;
@@ -172,6 +177,18 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .detail-hero h3{font-size:17px;margin:3px 0}
 .detail-hero .en{font-size:12px;opacity:.85}
 .detail-section{margin-bottom:16px}
+/* 详情页面试醒目标签与底纹（仅需要面试时显示） */
+.detail-interview-flag{
+  display:inline-block;margin-top:9px;padding:4px 12px;border-radius:8px;
+  font-size:12px;font-weight:700;color:#7a2e00;letter-spacing:.4px;
+  background:repeating-linear-gradient(45deg,#ffe9c8,#ffe9c8 6px,#ffd9a0 6px,#ffd9a0 12px);
+  border:1px solid rgba(122,46,0,.38);
+  box-shadow:0 1px 4px rgba(0,0,0,.18);
+}
+.detail-section.has-interview p{
+  background:repeating-linear-gradient(45deg,#fff6ea,#fff6ea 7px,#ffefd6 7px,#ffefd6 14px);
+  border-left:3px solid #ef8a3c;border-radius:6px;padding:8px 11px;
+}
 .detail-section h4{font-size:13px;color:var(--accent);margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .detail-section p,.detail-section li{font-size:13.5px;color:var(--ink);margin:4px 0}
 .detail-section ul{margin:0;padding-left:18px}
@@ -179,6 +196,14 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .detail-stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
 .detail-stat .v{font-size:18px;font-weight:800;color:var(--brand2)}
 .detail-stat .k{font-size:11px;color:var(--muted)}
+/* 招生资料区：学额/录取/报名/学费 */
+.admission-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+.admission-stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 10px;text-align:center}
+.admission-stat .av{font-size:20px;font-weight:800;color:var(--brand2);line-height:1.15}
+.admission-stat .av.small{font-size:14px}
+.admission-stat .ak{font-size:11px;color:var(--muted);margin-top:3px}
+.admission-note{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 0;padding:7px 9px;background:var(--bg);border-radius:8px;border-left:3px solid var(--accent)}
+.admission-src{font-size:10.5px;color:var(--muted);margin-top:6px}
 .wtag{display:inline-block;background:#e0f2f1;color:#00695c;border-radius:6px;padding:3px 8px;font-size:12px;margin:3px 4px 0 0}
 
 /* ===== 我的志愿表（参考 JUPAS 真实页面） ===== */
@@ -335,6 +360,8 @@ body.no-scroll{overflow:hidden;touch-action:none}
 :root[data-theme="dark"] .close-btn{background:#2b3646;color:#e6edf3}
 :root[data-theme="dark"] input[type=color]{background:#2b3646!important}
 :root[data-theme="dark"] .score-box.score-none{background:#2b3646;color:#93a4b8}
+:root[data-theme="dark"] .detail-interview-flag{color:#ffcc80;background:repeating-linear-gradient(45deg,#3a2a12,#3a2a12 6px,#4a3418 6px,#4a3418 12px);border-color:rgba(255,204,128,.45)}
+:root[data-theme="dark"] .detail-section.has-interview p{background:repeating-linear-gradient(45deg,#2b2114,#2b2114 7px,#332817 7px,#332817 14px);border-left-color:#c07a35}
 @media(prefers-color-scheme:dark){
   html:not([data-theme]) .tag.interview{background:#4a3210;color:#ffcc80}
   html:not([data-theme]) .tag.nointerview{background:#16361f;color:#a5d6a7}
@@ -344,6 +371,8 @@ body.no-scroll{overflow:hidden;touch-action:none}
   html:not([data-theme]) .choices-table .ops button{background:rgba(255,255,255,.75);color:#1f2937}
   html:not([data-theme]) .tag{background:#2b3646;color:#cbd5e1}
   html:not([data-theme]) .close-btn{background:#2b3646;color:#e6edf3}
+  html:not([data-theme]) .detail-interview-flag{color:#ffcc80;background:repeating-linear-gradient(45deg,#3a2a12,#3a2a12 6px,#4a3418 6px,#4a3418 12px);border-color:rgba(255,204,128,.45)}
+  html:not([data-theme]) .detail-section.has-interview p{background:repeating-linear-gradient(45deg,#2b2114,#2b2114 7px,#332817 7px,#332817 14px);border-left-color:#c07a35}
 }
 
 /* ===== 收藏 / 忽略 / 计算过程 / PDF（v1.4） ===== */
@@ -376,7 +405,7 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .pdf-zone{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
 .pdf-zone-label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
 .pdf-links{display:flex;flex-direction:column;gap:10px}
-.pdf-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.pdf-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
 .pdf-item:last-child{padding-bottom:0;border-bottom:0}
 .pdf-item-name{font-size:12.5px;font-weight:600;color:var(--text)}
 .pdf-src-btns{display:flex;gap:6px;flex-wrap:wrap}
