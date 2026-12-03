@@ -6,7 +6,7 @@
   'use strict';
   var LANG_KEY='jupas_lang';
   var THEME_KEY='jupas_theme';
-  var APP_VERSION='1.5.28';  // 唯一版本号来源：页脚/副标题/导出 JSON 均引用此值
+  var APP_VERSION='1.5.29';  // 唯一版本号来源：页脚/副标题/导出 JSON 均引用此值
 
   var DICT={
     'zh-Hant':{
