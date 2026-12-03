@@ -6,7 +6,7 @@
   'use strict';
   var LANG_KEY='jupas_lang';
   var THEME_KEY='jupas_theme';
-  var APP_VERSION='1.5.29';  // 唯一版本号来源：页脚/副标题/导出 JSON 均引用此值
+  var APP_VERSION='1.5.30';  // 唯一版本号来源：页脚/副标题/导出 JSON 均引用此值
 
   var DICT={
     'zh-Hant':{
@@ -17,7 +17,8 @@
       'fav.add':'加入收藏','fav.remove':'取消收藏','ign.add':'忽略此專業','ign.undo':'撤回忽略',
       'prog.official':'官網','calc.clickhint':'點選查看計算過程','calc.title':'計算過程','calc.noinput':'請先在「我的成績」輸入成績。',
       'calc.formula':'計分公式','calc.breakdown':'科目計分明細','calc.subject':'科目','calc.point':'點數','calc.weight':'權重','calc.weighted':'加權分','calc.included':'計入','calc.expression':'計算式',
-      'pdf.label':'2026 收生分數 PDF（官網，供下載核對）',
+      'pdf.label':'官方資料（收生分數 PDF／面試安排，供下載核對）',
+      'pdf.official.check':'官網核對',
       'cal.title':'JUPAS 重要日程','cal.hint':'資料來源：JUPAS 官方訂閱日曆（涵蓋 2026–2027 年度申請週期）。','cal.subscribe':'加入系統日曆','cal.download':'下載 .ics','cal.updated':'更新：{d}','cal.empty':'暫無日程。','cal.allday':'全天','cal.today':'今天','cal.soon':'7日內','cal.daysleft':'還有{n}天','cal.ignore':'忽略此日程','cal.unignore':'恢復','cal.ignored':'已忽略日程','cal.past':'已過期日程','cal.jumptocalc':'查看計算過程',
       'input.title':'輸入你的 HKDSE 成績',
       'mode.grade':'等級制','mode.score':'分數制',
@@ -85,7 +86,8 @@
       'fav.add':'Add to favourites','fav.remove':'Remove favourite','ign.add':'Ignore programme','ign.undo':'Undo ignore',
       'prog.official':'Official','calc.clickhint':'Tap to view calculation','calc.title':'Score Calculation','calc.noinput':'Please enter your grades in My Grades first.',
       'calc.formula':'Scoring Formula','calc.breakdown':'Subject Breakdown','calc.subject':'Subject','calc.point':'Points','calc.weight':'Weight','calc.weighted':'Weighted','calc.included':'Counted','calc.expression':'Calculation',
-      'pdf.label':'2026 Admissions Scores PDF (official, for download)',
+      'pdf.label':'Official Resources (Admissions Scores PDF / Interview Arrangement, for reference)',
+      'pdf.official.check':'Official site',
       'cal.title':'JUPAS Important Dates','cal.hint':'Source: official JUPAS subscribed calendar (2026–2027 application cycle).','cal.subscribe':'Add to Calendar','cal.download':'Download .ics','cal.updated':'Updated: {d}','cal.empty':'No events.','cal.allday':'All day','cal.today':'Today','cal.soon':'Within 7 days','cal.daysleft':'{n} days left','cal.ignore':'Ignore this event','cal.unignore':'Restore','cal.ignored':'Ignored events','cal.past':'Past events','cal.jumptocalc':'View calculation',
       'input.title':'Enter your HKDSE results',
       'mode.grade':'Grade','mode.score':'Score',
@@ -153,7 +155,8 @@
       'fav.add':'加入收藏','fav.remove':'取消收藏','ign.add':'忽略此专业','ign.undo':'撤回忽略',
       'prog.official':'官网','calc.clickhint':'点击查看计算过程','calc.title':'计算过程','calc.noinput':'请先在「我的成绩」输入成绩。',
       'calc.formula':'计分公式','calc.breakdown':'科目计分明细','calc.subject':'科目','calc.point':'点数','calc.weight':'权重','calc.weighted':'加权分','calc.included':'计入','calc.expression':'计算式',
-      'pdf.label':'2026 收生分数 PDF（官网，供下载核对）',
+      'pdf.label':'官方资料（收生分数 PDF／面试安排，供下载核对）',
+      'pdf.official.check':'官网核对',
       'cal.title':'JUPAS 重要日程','cal.hint':'来源：JUPAS 官方订阅日历（涵盖 2026–2027 年度申请周期）。','cal.subscribe':'加入系统日历','cal.download':'下载 .ics','cal.updated':'更新：{d}','cal.empty':'暂无日程。','cal.allday':'全天','cal.today':'今天','cal.soon':'7日內','cal.daysleft':'還有{n}天','cal.ignore':'忽略此日程','cal.unignore':'恢復','cal.ignored':'已忽略日程','cal.past':'已過期日程','cal.jumptocalc':'查看計算過程',
       'input.title':'输入你的 HKDSE 成绩',
       'mode.grade':'等级制','mode.score':'分数制',

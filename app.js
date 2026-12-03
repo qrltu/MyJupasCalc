@@ -72,6 +72,13 @@ const SCHOOL_PDFS={
   polyu:[{file:'polyu.pdf',label:'2026 理大 JUPAS 收生分數',labelEn:'PolyU 2026 Admissions Scores'}],
   cityu:[{file:'cityu.pdf',label:'2026 城大 JUPAS 收生分數',labelEn:'CityU 2026 Admissions Scores'}],
 };
+/* ---------- 四校面试安排官网链接（供核对；中大面试安排为可下载 PDF，见上） ---------- */
+const SCHOOL_INTERVIEW_LINKS={
+  hku:[{label:'港大面試安排（官網）',labelEn:'HKU Interview Arrangement (Official)',url:'https://admissions.hku.hk/apply/jupas/interview'}],
+  hkust:[{label:'科大面試安排（官網）',labelEn:'HKUST Interview Arrangement (Official)',url:'https://join.hkust.edu.hk/admissions/jupas'}],
+  polyu:[{label:'理大面試安排（官網）',labelEn:'PolyU Interview Arrangement (Official)',url:'https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-interview-arrangement'}],
+  cityu:[{label:'城大面試安排（官網）',labelEn:'CityU Interview Arrangement (Official)',url:'https://www.cityu.edu.hk/admo/interview-arrangements-local-jupas-applicants'}],
+};
 // 生成某 PDF 的两个下载源链接：{label,url}
 function pdfSources(file){
   const out=[];
@@ -676,13 +683,17 @@ function buildSchoolPanels(){
           <span class="school-count">${s.programs.length} ${t('school.programcount')}</span>
         </div>
       </div>
-      ${(SCHOOL_PDFS[id]&&SCHOOL_PDFS[id].length)?`<div class="pdf-zone">
-        <span class="pdf-zone-label">${t('pdf.label')||'2026 收生分數 PDF（官網，供下載核對）'}</span>
-        <div class="pdf-links">${SCHOOL_PDFS[id].map(f=>{
+      ${((SCHOOL_PDFS[id]&&SCHOOL_PDFS[id].length)||(SCHOOL_INTERVIEW_LINKS[id]&&SCHOOL_INTERVIEW_LINKS[id].length))?`<div class="pdf-zone">
+        <span class="pdf-zone-label" data-i18n="pdf.label">${t('pdf.label')}</span>
+        <div class="pdf-links">${(SCHOOL_PDFS[id]||[]).map(f=>{
           const isEn=(typeof I18N!=='undefined'&&I18N.getLang()==='en');
           const name=isEn?f.labelEn:f.label;
           const srcs=pdfSources(f.file);
-          return `<div class="pdf-item"><div class="pdf-item-name">📄 ${name}</div><div class="pdf-src-btns">${srcs.map(s=>`<a class="pdf-src src-${s.key}" href="${s.url}" download target="_blank" rel="noopener">${isEn?s.labelEn:s.label} ⬇</a>`).join('')}</div></div>`;
+          return `<div class="pdf-item"><div class="pdf-item-name" data-zh="${f.label}" data-en="${f.labelEn}">📄 ${name}</div><div class="pdf-src-btns">${srcs.map(s=>`<a class="pdf-src src-${s.key}" href="${s.url}" download target="_blank" rel="noopener" data-zh="${s.label} ⬇" data-en="${s.labelEn} ⬇">${isEn?s.labelEn:s.label} ⬇</a>`).join('')}</div></div>`;
+        }).join('')}${(SCHOOL_INTERVIEW_LINKS[id]||[]).map(l=>{
+          const isEn=(typeof I18N!=='undefined'&&I18N.getLang()==='en');
+          const name=isEn?l.labelEn:l.label;
+          return `<div class="pdf-item"><div class="pdf-item-name" data-zh="${l.label}" data-en="${l.labelEn}">🔗 ${name}</div><div class="pdf-src-btns"><a class="pdf-src src-official" href="${l.url}" target="_blank" rel="noopener" data-i18n="pdf.official.check">${t('pdf.official.check')} ↗</a></div></div>`;
         }).join('')}</div>
       </div>`:''}
       <input class="search-box" id="search-${id}" placeholder="${t('school.search')}">
@@ -730,6 +741,7 @@ function buildSchoolPanels(){
 }
 
 function renderSchools(){
+  const isEn=(typeof I18N!=='undefined'&&I18N.getLang()==='en');
   // 学校头部文案随语言刷新（简介/官网/专业数标签）
   SCHOOL_ORDER.forEach(id=>{
     const s=SCHOOLS[id], head=$('#panel-'+id+' .school-head');
@@ -737,6 +749,20 @@ function renderSchools(){
     const intro=head.querySelector('.school-intro'); if(intro) intro.textContent=t('school.intro.'+id)||'';
     const web=head.querySelector('.school-website span'); if(web) web.textContent=t('school.website');
     const cnt=head.querySelector('.school-count'); if(cnt) cnt.textContent=s.programs.length+' '+t('school.programcount');
+    // PDF/面试链接区随语言刷新（applyI18n 不处理 data-zh/data-en，且会清掉官网按钮的 ↗）
+    const zone=$('#panel-'+id+' .pdf-zone');
+    if(zone){
+      zone.querySelectorAll('.pdf-item-name[data-zh]').forEach(el=>{
+        const icon=(el.textContent||'').trim().startsWith('🔗')?'🔗 ':'📄 ';
+        el.textContent=icon+(isEn?(el.getAttribute('data-en')||''):(el.getAttribute('data-zh')||''));
+      });
+      zone.querySelectorAll('.pdf-src[data-zh]').forEach(el=>{
+        el.textContent=isEn?(el.getAttribute('data-en')||''):(el.getAttribute('data-zh')||'');
+      });
+      zone.querySelectorAll('.pdf-src.src-official').forEach(el=>{
+        el.textContent=t('pdf.official.check')+' ↗';
+      });
+    }
   });
   SCHOOL_ORDER.forEach(id=>renderSchool(id));
 }

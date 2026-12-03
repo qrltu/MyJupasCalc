@@ -424,6 +424,7 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .pdf-src{display:inline-block;padding:4px 10px;border-radius:7px;text-decoration:none;font-size:11.5px;font-weight:700}
 .pdf-src.src-server{background:var(--brand2);color:#fff}
 .pdf-src.src-github{background:#24292f;color:#fff}
+.pdf-src.src-official{background:transparent;color:var(--brand2);border:1px solid var(--brand2)}
 .pdf-link:hover,.pdf-src:hover{filter:brightness(1.12)}
 
 /* 计算过程表 */
