@@ -40,6 +40,7 @@ const SCHOOLS = {
     "abbr": "HKU",
     "nameZh": "香港大學",
     "nameEn": "The University of Hong Kong",
+    "website": "https://admissions.hku.hk/",
     "scoreNote": "港大加分制：5**=8.5、5*=7、5=5.5、4=4…；依官網計分策略精確計算。",
     "programs": [
       {"code": "6004", "nameEn": "Bachelor of Arts in Architectural Studies", "nameZh": "建築學", "nameZhFull": "建築學文學士", "engine": "hku", "formula": "Best 5 Subjects", "formulaType": "", "mech": "Best5b", "weightExpr": "", "weightText": "", "weightings": {}, "bonus6": false, "uq": 31.0, "median": 29.0, "lq": 27.0, "interview": "需面試", "hasInterview": true, "requirements": "", "intro": "School of Biomedical Engineering 本科課程", "admQuota": 54, "admAdmitted": 29, "admApps": 438, "admTuition": 49500},
@@ -110,6 +111,7 @@ const SCHOOLS = {
     "abbr": "CUHK",
     "nameZh": "香港中文大學",
     "nameEn": "The Chinese University of Hong Kong",
+    "website": "https://admission.cuhk.edu.hk/",
     "scoreNote": "中大依官網計分公式與科目權重精確計算（如英文×1.5、數學×2等）。",
     "programs": [
       {"code": "JS4006", "nameEn": "Anthropology", "nameZh": "人類學", "nameZhFull": "人類學", "engine": "cuhk", "formula": "Best(5)", "formulaType": "", "mech": "", "weightExpr": "", "weightText": "", "weightings": {}, "bonus6": false, "uq": 26, "median": 25, "lq": 24.5, "interview": "無面試", "hasInterview": false, "interviewCol": 3, "requirements": "", "intro": "香港中文大學本科課程，詳情請參閱官方網站。", "admQuota": 18, "admAdmitted": 21, "admApps": 1509, "admTuition": 49500},
@@ -191,6 +193,7 @@ const SCHOOLS = {
     "abbr": "HKUST",
     "nameZh": "香港科技大學",
     "nameEn": "The Hong Kong University of Science and Technology",
+    "website": "https://join.hkust.edu.hk/",
     "scoreNote": "科大依官網入學計分公式與科目權重精確計算。",
     "programs": [
       {"code": "JS5101", "nameEn": "International Research Enrichment", "nameZh": "國際科研", "nameZhFull": "國際科研", "engine": "hkust", "formula": "Eng + Math + Best 2 from Biology/Chemistry/Physics/M1/M2 + Best 1 other", "formulaType": "eng1_math1_sci2_other1", "mech": "", "weightExpr": "", "weightText": "", "weightings": {}, "bonus6": false, "uq": 44.63, "median": 38.44, "lq": 35.25, "interview": "無面試", "hasInterview": false, "requirements": "", "intro": "香港科技大學本科課程，詳情請參閱官方網站。", "admQuota": 20, "admAdmitted": 12, "admApps": 247, "admTuition": 49500},
@@ -233,6 +236,7 @@ const SCHOOLS = {
     "abbr": "PolyU",
     "nameZh": "香港理工大學",
     "nameEn": "The Hong Kong Polytechnic University",
+    "website": "https://www.polyu.edu.hk/study/",
     "scoreNote": "理大依官網 Best 5 計分機制與各科Subject Weighting精確計算。",
     "programs": [
       {"code": "JS3060", "nameEn": "BBA (Hons) Scheme in Accounting and Finance (Accountancy / Accounting and Finance / Digital Finance and Investment)", "nameZh": "會計及金融", "nameZhFull": "會計及金融(榮譽)工商管理學士組合課程 (會計學 / 會計及金融 / 數碼金融及投資學)", "engine": "polyu", "formula": "Any Best 5 Subjects", "formulaType": "", "mech": "", "weightExpr": "", "weightText": "", "weightings": {"BIO": 7, "BAFS": 7, "BAFS_A": 7, "BAFS_B": 7, "CHEM": 7, "CHIST": 7, "CHIN": 7, "CHLIT": 7, "CS_BC": 7, "CS_BP": 7, "CS_PC": 7, "DAT": 5, "ECON": 7, "ENG": 10, "ERS": 5, "GEOG": 7, "HMSC": 5, "HIST": 7, "ICT": 5, "ISCI": 7, "ENLIT": 7, "MATH": 10, "M2": 7, "M1": 7, "MUSIC": 5, "PE": 5, "PHYS": 7, "TL_F": 5, "TL_FOOD": 5, "THS": 5, "VA": 5}, "bonus6": false, "uq": null, "avg": 200.6, "median": 200.0, "lq": 195.5, "interview": "無面試", "hasInterview": false, "requirements": "", "intro": "香港理工大學本科課程，詳情請參閱官方網站。", "admQuota": 168, "admQuotaNote": "Combined intake for programmes JS3003 [around 17], JS3060 [around 69], JS3070 [around 43] and JS3080 [around 39]", "admAdmitted": 56, "admApps": 3335, "admTuition": 49500},
@@ -289,6 +293,7 @@ const SCHOOLS = {
     "abbr": "CityU",
     "nameZh": "香港城市大學",
     "nameEn": "City University of Hong Kong",
+    "website": "https://www.cityu.edu.hk/admo/",
     "scoreNote": "城大依官網 Best 5 計分機制與學科權重計算。",
     "programs": [
       {"code": "JS1000", "nameEn": "BSc Computational Finance and Financial Technology (Streams: Computational Finance / Financial Technology)", "nameZh": "計算金融及金融科技", "nameZhFull": "理學士(計算金融及金融科技) (專修：計算金融 / 金融科技)", "engine": "cityu", "formula": "Best 5 subjects", "formulaType": "best5", "mech": "", "weightExpr": "", "weightText": "", "weightings": {}, "bonus6": false, "uq": null, "median": 28.0, "lq": 26.5, "interview": "無面試", "hasInterview": false, "requirements": "", "intro": "香港城市大學本科課程，詳情請參閱官方網站。", "admQuota": 10, "admAdmitted": 5, "admApps": 1674, "admTuition": 49500},

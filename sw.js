@@ -1,5 +1,5 @@
 /* Service Worker — 离线缓存（v1.5.23：城大计分引擎对齐官方 Score Calculator） */
-const CACHE = 'myjupascalc-v1.5.25-20261203b';
+const CACHE = 'myjupascalc-v1.5.26-20261203c';
 const ASSETS = [
   './', './index.html', './styles.css', './i18n.js', './data.js', './data_i18n.js', './data_programs.js', './cuhk_intro.js', './calendar.js', './hku_engine.js', './cityu_rules.js', './engine.js', './app.js', './manifest.json',
   './icon-64.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png',

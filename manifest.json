@@ -1,7 +1,7 @@
 {
   "name": "MyJupasCalc — 五校 JUPAS 分數計算",
   "short_name": "MyJupasCalc",
-  "version": "1.5.25",
+  "version": "1.5.26",
   "description": "MyJupasCalc — 香港五所大學 JUPAS 分數計算與 2026 收生分位比較。© 2026 RTKG",
   "start_url": "./index.html",
   "display": "standalone",

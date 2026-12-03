@@ -24,6 +24,38 @@ function interviewTagHtml(p){
   if(p.interviewCol===3) return '';
   return `<span class="tag ${p.hasInterview?'interview':'nointerview'}">${p.hasInterview?t('tag.interview'):t('tag.nointerview')}</span>`;
 }
+// 中大计分方法的官方可读说明（替代机读公式 Best(5)）
+function cuhkScoringText(p, lang){
+  const S = lang==='en'
+    ? {best5:'Best 5 subjects', weighted:', with programme-specific subject weighting', plus:' plus best ', subjects:' subjects', med:'Compulsory Chinese, English & Mathematics, best of Biology/Chemistry, plus best 2 subjects', compulsory:' compulsory', bio:' (Biology or Chemistry)'}
+    : lang==='zh-Hans'
+    ? {best5:'按最佳五科成绩计算', weighted:'，指定科目按官网权重加权计算', plus:'，另取最佳', subjects:'科', med:'中、英、数必修，理/化择一，另取最佳两科', compulsory:'必修', bio:'（生物/化学择一）'}
+    : {best5:'按最佳五科成績計算', weighted:'，指定科目按官網權重加權計算', plus:'，另取最佳', subjects:'科', med:'中、英、數必修，理/化擇一，另取最佳兩科', compulsory:'必修', bio:'（生物/化學擇一）'};
+  const f = p.formula||'';
+  const hasWeight = !!(p.weightExpr && p.weightExpr.trim());
+  // 医科类：中英数 + 理化择一 + 最佳两科（等级换算与一般专业不同）
+  if(/^AENGL\+ACHIN\+AMATH\+Best\(1,\[ABIOL,ACHEM\]\)\+Best\(2\)$/.test(f)) return S.med;
+  // 纯 Best(5)
+  if(f==='Best(5)') return S.best5 + (hasWeight?S.weighted:'');
+  // 指定科目 + Best(n)：展开固定科目与最佳 n 科
+  const fixedMap = lang==='en'
+    ? {AENGL:'English',ACHIN:'Chinese',AMATH:'Mathematics'}
+    : lang==='zh-Hans'
+    ? {AENGL:'英文',ACHIN:'中文',AMATH:'数学'}
+    : {AENGL:'英文',ACHIN:'中文',AMATH:'數學'};
+  const fixed=[];
+  let rest=f;
+  for(const key of ['AENGL','ACHIN','AMATH']){
+    if(rest.indexOf(key)===0){ fixed.push(fixedMap[key]); rest=rest.slice(key.length+1); }
+  }
+  const bestM=rest.match(/Best\((\d+)\)/);
+  let out='';
+  if(fixed.length) out = (lang==='en'?fixed.join(', '):fixed.join('、')) + S.compulsory;
+  if(bestM){ out += (lang==='en'?(out?out+',':'')+'best '+bestM[1]+S.subjects:(out?out:'')+S.plus+bestM[1]+S.subjects); }
+  if(/Best\(1,\[ABIOL,ACHEM\]\)/.test(f)) out += S.bio;
+  if(hasWeight) out += S.weighted;
+  return out || S.best5;
+}
 
 /* ---------- 各校 2026 收生分数 PDF（双下载源：服务器 + GitHub 备份） ----------
    GitHub 基址在仓库上线后填入（留 token 后统一配置）；未填时该源按钮自动隐藏。 */
@@ -629,13 +661,20 @@ function scoreBasis(p){
 
 /* ---------- 构建学校面板 ---------- */
 function buildSchoolPanels(){
+  const extIconSmall='<svg class="ico-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
   SCHOOL_ORDER.forEach(id=>{
     const s=SCHOOLS[id];
     const panel=$('#panel-'+id);
     panel.innerHTML=`
       <div class="school-head">
-        <h2>${s.abbr} · ${s.nameZh} <span class="en">${s.nameEn}</span></h2>
-        <div class="school-note">${s.scoreNote}</div>
+        <div class="school-head-main">
+          <h2>${s.abbr} · ${s.nameZh} <span class="en">${s.nameEn}</span></h2>
+          <div class="school-intro">${t('school.intro.'+id)||''}</div>
+        </div>
+        <div class="school-head-meta">
+          ${s.website?`<a class="school-website" href="${s.website}" target="_blank" rel="noopener" title="${t('school.website')}">${extIconSmall}<span>${t('school.website')}</span></a>`:''}
+          <span class="school-count">${s.programs.length} ${t('school.programcount')}</span>
+        </div>
         <div class="score-summary" id="summary-${id}"></div>
       </div>
       ${(SCHOOL_PDFS[id]&&SCHOOL_PDFS[id].length)?`<div class="pdf-zone">
@@ -691,7 +730,17 @@ function buildSchoolPanels(){
   renderSchools();
 }
 
-function renderSchools(){ SCHOOL_ORDER.forEach(id=>renderSchool(id)); }
+function renderSchools(){
+  // 学校头部文案随语言刷新（简介/官网/专业数标签）
+  SCHOOL_ORDER.forEach(id=>{
+    const s=SCHOOLS[id], head=$('#panel-'+id+' .school-head');
+    if(!head) return;
+    const intro=head.querySelector('.school-intro'); if(intro) intro.textContent=t('school.intro.'+id)||'';
+    const web=head.querySelector('.school-website span'); if(web) web.textContent=t('school.website');
+    const cnt=head.querySelector('.school-count'); if(cnt) cnt.textContent=s.programs.length+' '+t('school.programcount');
+  });
+  SCHOOL_ORDER.forEach(id=>renderSchool(id));
+}
 
 function renderSchool(id){
   const s=SCHOOLS[id];
@@ -882,6 +931,7 @@ function openDetail(schoolId,code){
 
   $('#detailBody').innerHTML=`
     <div class="detail-hero">
+      ${officialUrl?`<a class="detail-hero-official" href="${officialUrl}" target="_blank" rel="noopener" title="${t('prog.official')}">${extIcon}<span>${t('prog.official')||'官網'}</span></a>`:''}
       <div class="code">${s.abbr} · ${p.code}</div>
       <h3>${lang==='en'?(p.nameEn||dName||shortZh):(fullZh||dName||shortZh)}</h3>
       <div class="en">${lang==='en'?(shortZh||''):(fullZh&&fullZh!==shortZh?shortZh:(p.nameEn||''))}</div>
@@ -890,11 +940,10 @@ function openDetail(schoolId,code){
     ${my!==null?`<div class="score-box clickable detail-score-jump ${cmp.cls}" id="detailScoreBox" role="button" tabindex="0" title="${t('cal.jumptocalc')||'查看計算過程'}" style="text-align:center;padding:10px;margin-bottom:14px"><div class="val">${t('detail.yourscore')}：${my} <span class="arrow">${cmp.arrow}</span></div><div class="lbl">${cmp.label}（${basis.avg?basis.uq:t('tag.median')} ${basis.avg?basis.uqValue:(p.median??'—')}） · ${t('cal.jumptocalc')||'查看計算過程'} ↓</div></div>`:''}
     ${admissionHtml}
     <div class="detail-section"><h4>${t('detail.intro')}</h4><p>${dIntro||p.intro||'—'}</p></div>
-    <div class="detail-section"><h4>${t('detail.formula')}</h4><p>${p.formula}</p></div>
+    <div class="detail-section"><h4>${t('detail.formula')}</h4><p>${schoolId==='cuhk'?cuhkScoringText(p,lang):p.formula}</p></div>
     <div class="detail-section"><h4>${t('detail.weight')}</h4><div>${weights||`<span class="wtag">${t('detail.noweight')||'無特別權重'}</span>`}</div></div>
     <div class="detail-section"><h4>${t('detail.req')}</h4><p>${p.requirements}</p></div>
     <div class="detail-section ${p.hasInterview?'has-interview':''}"><h4>${t('detail.interview')}</h4><p>${interviewBody}</p></div>
-    ${officialUrl?`<div class="detail-section"><h4>${t('prog.official')||'官網課程頁'}</h4><a class="official-link flat" href="${officialUrl}" target="_blank" rel="noopener">${extIcon}<span>${t('prog.official')||'官網課程頁'}</span></a></div>`:''}
     <div class="detail-section"><h4>${t('detail.source')}</h4><p>${t('detail.source.txt',{s:s.abbr})}</p></div>
 
     <div class="detail-section sub" id="detailCalcSection">

@@ -105,9 +105,15 @@ main{padding:14px;max-width:760px;margin:0 auto}
 
 /* ===== 学校页 ===== */
 .school-head{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
-.school-head h2{font-size:19px}
+.school-head h2{font-size:19px;margin:0}
 .school-head .en{font-size:12px;opacity:.85;font-weight:400}
-.school-note{font-size:12px;opacity:.92;margin-top:8px;line-height:1.5}
+.school-head-main{min-width:0}
+.school-intro{font-size:12px;opacity:.92;margin-top:7px;line-height:1.5}
+.school-head-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.school-website{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid rgba(255,255,255,.55);border-radius:8px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.1)}
+.school-website .ico-ext{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.school-website:hover{background:rgba(255,255,255,.22)}
+.school-count{display:inline-block;background:rgba(255,255,255,.16);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600}
 .score-summary{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:8px;padding:5px 11px;font-size:13px;font-weight:600}
 
 .search-box{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;margin-bottom:12px}
@@ -172,10 +178,13 @@ body.no-scroll{overflow:hidden;touch-action:none}
 
 /* 详情 */
 .detail-sheet{height:90vh;height:90dvh;max-height:90vh;max-height:90dvh}
-.detail-hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:12px;padding:14px;margin-bottom:14px}
+.detail-hero{position:relative;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:12px;padding:14px;margin-bottom:14px}
 .detail-hero .code{font-size:12px;opacity:.85}
-.detail-hero h3{font-size:17px;margin:3px 0}
+.detail-hero h3{font-size:17px;margin:3px 0;padding-right:74px}
 .detail-hero .en{font-size:12px;opacity:.85}
+.detail-hero-official{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid rgba(255,255,255,.6);border-radius:8px;color:#fff;font-size:12px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.12)}
+.detail-hero-official .ico-ext{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.detail-hero-official:hover{background:rgba(255,255,255,.25)}
 .detail-section{margin-bottom:16px}
 /* 详情页面试醒目标签与底纹（仅需要面试时显示） */
 .detail-interview-flag{
