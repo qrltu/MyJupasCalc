@@ -675,7 +675,6 @@ function buildSchoolPanels(){
           ${s.website?`<a class="school-website" href="${s.website}" target="_blank" rel="noopener" title="${t('school.website')}">${extIconSmall}<span>${t('school.website')}</span></a>`:''}
           <span class="school-count">${s.programs.length} ${t('school.programcount')}</span>
         </div>
-        <div class="score-summary" id="summary-${id}"></div>
       </div>
       ${(SCHOOL_PDFS[id]&&SCHOOL_PDFS[id].length)?`<div class="pdf-zone">
         <span class="pdf-zone-label">${t('pdf.label')||'2026 收生分數 PDF（官網，供下載核對）'}</span>
@@ -815,9 +814,6 @@ function renderSchool(id){
       </div>`;
   }).join('') || `<p class="hint">${t('school.nohits')}</p>`;
 
-  // 摘要：已输入科数
-  const n=collectSubjects().length;
-  $('#summary-'+id).textContent = n? t('school.summary.input',{n:n,m:s.programs.length}) : t('school.summary.none',{m:s.programs.length});
 }
 
 /* ---------- 专业详情 + 计算过程（合并弹窗） ---------- */
