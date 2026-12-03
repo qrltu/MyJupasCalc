@@ -18,6 +18,12 @@ function profText(prog, field){
   if(field==='intro') return prog.intro||'';
   return '';
 }
+// 面试标签：中大 PDF 三列中第3列（interviewCol===3，无面试）在列表页不显示标记；其余照常显示
+function interviewTagHtml(p){
+  if(!p) return '';
+  if(p.interviewCol===3) return '';
+  return `<span class="tag ${p.hasInterview?'interview':'nointerview'}">${p.hasInterview?t('tag.interview'):t('tag.nointerview')}</span>`;
+}
 
 /* ---------- 各校 2026 收生分数 PDF（双下载源：服务器 + GitHub 备份） ----------
    GitHub 基址在仓库上线后填入（留 token 后统一配置）；未填时该源按钮自动隐藏。 */
@@ -749,7 +755,7 @@ function renderSchool(id){
           </div>
           <div class="meta-row">
             <span class="tag">${t('tag.score')}：${p.formula}</span>
-            <span class="tag ${p.hasInterview?'interview':'nointerview'}">${p.hasInterview?t('tag.interview'):t('tag.nointerview')}</span>
+            ${interviewTagHtml(p)}
           </div>
         </div>
         <div class="prog-actions">
@@ -868,6 +874,12 @@ function openDetail(schoolId,code){
   else if(pdDetail && pdDetail.url) officialUrl=pdDetail.url;
   const extIcon='<svg class="ico-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
 
+  // 面试栏目正文：中大按 PDF 三列——第1列写具体安排(官网原文)、第2列需面试、第3列无面试；其余专业沿用 p.interview
+  let interviewBody=p.interview||'—';
+  if(p.interviewCol===1){ interviewBody=p.interview; }
+  else if(p.interviewCol===2){ interviewBody=t('tag.interview'); }
+  else if(p.interviewCol===3){ interviewBody=t('tag.nointerview'); }
+
   $('#detailBody').innerHTML=`
     <div class="detail-hero">
       <div class="code">${s.abbr} · ${p.code}</div>
@@ -881,7 +893,7 @@ function openDetail(schoolId,code){
     <div class="detail-section"><h4>${t('detail.formula')}</h4><p>${p.formula}</p></div>
     <div class="detail-section"><h4>${t('detail.weight')}</h4><div>${weights||`<span class="wtag">${t('detail.noweight')||'無特別權重'}</span>`}</div></div>
     <div class="detail-section"><h4>${t('detail.req')}</h4><p>${p.requirements}</p></div>
-    <div class="detail-section ${p.hasInterview?'has-interview':''}"><h4>${t('detail.interview')}</h4><p>${p.interview}</p></div>
+    <div class="detail-section ${p.hasInterview?'has-interview':''}"><h4>${t('detail.interview')}</h4><p>${interviewBody}</p></div>
     ${officialUrl?`<div class="detail-section"><h4>${t('prog.official')||'官網課程頁'}</h4><a class="official-link flat" href="${officialUrl}" target="_blank" rel="noopener">${extIcon}<span>${t('prog.official')||'官網課程頁'}</span></a></div>`:''}
     <div class="detail-section"><h4>${t('detail.source')}</h4><p>${t('detail.source.txt',{s:s.abbr})}</p></div>
 
@@ -1074,7 +1086,7 @@ function renderChoices(){
     }
     const medVal=p?(p.median??'—'):'—';
     const medianLine=`<span class="median-line" title="${t('tag.medfull')||'Median'}">${t('tag.median')||'Median'}：${medVal}</span>`;
-    const interviewTag=p?`<span class="tag ${p.hasInterview?'interview':'nointerview'}">${p.hasInterview?t('tag.interview'):t('tag.nointerview')}</span>`:'';
+    const interviewTag=interviewTagHtml(p);
     return `<div class="choice-card band-${band} c-row" data-school="${c.school}" data-code="${c.code}" data-idx="${i}" title="${t('detail.title')||'專業詳情'}">
       <div class="choice-pri">${i+1}</div>
       <div class="prog-top">
