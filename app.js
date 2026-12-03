@@ -939,12 +939,10 @@ function openDetail(schoolId,code){
     </div>
     ${my!==null?`<div class="score-box clickable detail-score-jump ${cmp.cls}" id="detailScoreBox" role="button" tabindex="0" title="${t('cal.jumptocalc')||'查看計算過程'}" style="text-align:center;padding:10px;margin-bottom:14px"><div class="val">${t('detail.yourscore')}：${my} <span class="arrow">${cmp.arrow}</span></div><div class="lbl">${cmp.label}（${basis.avg?basis.uq:t('tag.median')} ${basis.avg?basis.uqValue:(p.median??'—')}） · ${t('cal.jumptocalc')||'查看計算過程'} ↓</div></div>`:''}
     ${admissionHtml}
+    <div class="detail-section ${p.hasInterview?'has-interview':''}"><h4>${t('detail.interview')}</h4><p>${interviewBody}</p></div>
     <div class="detail-section"><h4>${t('detail.intro')}</h4><p>${dIntro||p.intro||'—'}</p></div>
-    <div class="detail-section"><h4>${t('detail.formula')}</h4><p>${schoolId==='cuhk'?cuhkScoringText(p,lang):p.formula}</p></div>
     <div class="detail-section"><h4>${t('detail.weight')}</h4><div>${weights||`<span class="wtag">${t('detail.noweight')||'無特別權重'}</span>`}</div></div>
     <div class="detail-section"><h4>${t('detail.req')}</h4><p>${p.requirements}</p></div>
-    <div class="detail-section ${p.hasInterview?'has-interview':''}"><h4>${t('detail.interview')}</h4><p>${interviewBody}</p></div>
-    <div class="detail-section"><h4>${t('detail.source')}</h4><p>${t('detail.source.txt',{s:s.abbr})}</p></div>
 
     <div class="detail-section sub" id="detailCalcSection">
       <h4>${t('detail.calc')||'計算過程'}</h4>
@@ -956,6 +954,7 @@ function openDetail(schoolId,code){
       </div>
       ${calcHtml}
     </div>
+    <div class="detail-section"><h4>${t('detail.source')}</h4><p>${t('detail.source.txt',{s:s.abbr})}</p></div>
   `;
   openOverlay('detailOverlay');
   // 点击「我的分数」→ 平滑滚动到下方计算过程（含夜间/深色模式）
