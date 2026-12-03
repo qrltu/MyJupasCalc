@@ -728,7 +728,6 @@ function renderSchool(id){
     const lang=(typeof I18N!=='undefined')?I18N.getLang():'zh-Hant';
     const primary=lang==='en'?dispName:(dispName||p.nameZh||p.nameEn);
     const secondary=lang==='en'?(p.nameZh||''):(dispName&&dispName!==p.nameZh?dispName:(p.nameEn||''));
-    const pd=(typeof PROGRAM_DETAIL!=='undefined')?PROGRAM_DETAIL.get(pcode):null;
     return `
       <div class="prog-card ${ign?'ignored':''}" data-code="${p.code}">
         <div class="prog-top">
@@ -751,7 +750,6 @@ function renderSchool(id){
           <div class="meta-row">
             <span class="tag">${t('tag.score')}：${p.formula}</span>
             <span class="tag ${p.hasInterview?'interview':'nointerview'}">${p.hasInterview?t('tag.interview'):t('tag.nointerview')}</span>
-            ${pd&&pd.url?`<a class="prog-link" href="${pd.url}" target="_blank" rel="noopener" title="${t('prog.official')||'官網課程頁'}">🔗 ${t('prog.official')||'官網'}</a>`:''}
           </div>
         </div>
         <div class="prog-actions">
@@ -779,9 +777,12 @@ function openDetail(schoolId,code){
   const dName=profText(p,'name');
   const pcode=normCode(p.code);
   const pdDetail=(typeof PROGRAM_DETAIL!=='undefined')?PROGRAM_DETAIL.get(pcode):null;
-  // 英文简介优先官网原文；繁/简沿用三语字典
+  // 简介：中大专业优先显示官网三语原文（按当前语言），其余沿用三语字典/官网英文
+  let cuhkLangMap={en:'en','zh-Hant':'tc','zh-Hans':'sc'};
+  let cuhkRec=(schoolId==='cuhk' && typeof CUHK_INTRO!=='undefined')?CUHK_INTRO.get(pcode,cuhkLangMap[lang]||'en'):null;
   let dIntro=profText(p,'intro');
-  if(lang==='en' && pdDetail && pdDetail.introEn) dIntro=pdDetail.introEn;
+  if(cuhkRec && cuhkRec.i){ dIntro=cuhkRec.i.replace(/\n/g,'<br>'); }
+  else if(lang==='en' && pdDetail && pdDetail.introEn) dIntro=pdDetail.introEn;
   $('#detailTitle').textContent=`${pcode} ${t('detail.title')}`;
   // 权重展示：优先官网原文（中大 weightText），其次结构化权重
   let weights='';
@@ -861,6 +862,12 @@ function openDetail(schoolId,code){
     </div>`;
   }
 
+  // 官网入口：中大按当前语言跳对应语版；扁平化 SVG 外链图标 + 文字
+  let officialUrl=null;
+  if(schoolId==='cuhk' && cuhkRec && cuhkRec.u) officialUrl=cuhkRec.u;
+  else if(pdDetail && pdDetail.url) officialUrl=pdDetail.url;
+  const extIcon='<svg class="ico-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
+
   $('#detailBody').innerHTML=`
     <div class="detail-hero">
       <div class="code">${s.abbr} · ${p.code}</div>
@@ -875,7 +882,7 @@ function openDetail(schoolId,code){
     <div class="detail-section"><h4>${t('detail.weight')}</h4><div>${weights||`<span class="wtag">${t('detail.noweight')||'無特別權重'}</span>`}</div></div>
     <div class="detail-section"><h4>${t('detail.req')}</h4><p>${p.requirements}</p></div>
     <div class="detail-section ${p.hasInterview?'has-interview':''}"><h4>${t('detail.interview')}</h4><p>${p.interview}</p></div>
-    ${pdDetail&&pdDetail.url?`<div class="detail-section"><h4>${t('prog.official')||'官網課程頁'}</h4><p><a class="official-link" href="${pdDetail.url}" target="_blank" rel="noopener">🔗 ${pdDetail.url}</a></p></div>`:''}
+    ${officialUrl?`<div class="detail-section"><h4>${t('prog.official')||'官網課程頁'}</h4><a class="official-link flat" href="${officialUrl}" target="_blank" rel="noopener">${extIcon}<span>${t('prog.official')||'官網課程頁'}</span></a></div>`:''}
     <div class="detail-section"><h4>${t('detail.source')}</h4><p>${t('detail.source.txt',{s:s.abbr})}</p></div>
 
     <div class="detail-section sub" id="detailCalcSection">
