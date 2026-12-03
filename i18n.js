@@ -6,10 +6,11 @@
   'use strict';
   var LANG_KEY='jupas_lang';
   var THEME_KEY='jupas_theme';
+  var APP_VERSION='1.5.27';  // 唯一版本号来源：页脚/副标题/导出 JSON 均引用此值
 
   var DICT={
     'zh-Hant':{
-      'app.title':'MyJupasCalc','app.subtitle':'五校 2026 收生分位比較',
+      'app.title':'MyJupasCalc','app.subtitle':'五校 2026 收生分位比較 · v{v}',
       'tab.me':'成績','tab.choices':'志願',
       'tab.favorites':'收藏','tab.calendar':'日历','tab.calendar':'日曆',
       'fav.title':'我的收藏','fav.hint':'按課程編號排序。加入志願的專業會自動收藏；點選可查看詳情或直接加入志願。','fav.empty':'尚無收藏。到各校頁簽點擊 ☆ 收藏專業。',
@@ -74,10 +75,10 @@
       'btn.reset':'恢復預設','btn.saveSettings':'儲存設定',
       'set.refresh':'刷新應用程式 / Refresh','set.refresh.hint':'清除離線快取以更新至最新版本，或恢復初始設定（清除成績、志願、收藏與配色）。','set.refresh.btn':'⟳ 刷新 / 更新應用','set.refresh.desc':'選擇要執行的動作，完成後應用程式會自動重新載入。','set.refresh.cache':'更新至最新版本','set.refresh.cache.hint':'清除離線快取並重新註冊，加載最新程式碼。','set.refresh.reset':'恢復初始設定','set.refresh.reset.hint':'清除成績、志願、收藏、忽略與配色，回到預設配置。此動作無法復原。','set.refresh.cancel':'取消','set.refresh.go':'開始刷新','set.refresh.doing':'正在刷新…','set.refresh.none':'請至少選擇一項動作。','set.refresh.done':'完成，正在重新載入…',
       'added.title':'已加入志願','notadded.title':'加入志願',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.23'
+      'footer':'© 2026 RTKG · MyJupasCalc v{v}'
     },
     'en':{
-      'app.title':'MyJupasCalc','app.subtitle':'5 Universities 2026 Admission Percentiles',
+      'app.title':'MyJupasCalc','app.subtitle':'5 Universities 2026 Admission Percentiles · v{v}',
       'tab.me':'Grades','tab.choices':'Jupas',
       'tab.favorites':'Starred','tab.calendar':'Calendar',
       'fav.title':'My Favourites','fav.hint':'Sorted by programme code. Programmes added to choices are favourited automatically.','fav.empty':'No favourites yet. Tap ☆ on any programme to add.',
@@ -142,10 +143,10 @@
       'btn.reset':'Reset','btn.saveSettings':'Save Settings',
       'set.refresh':'Refresh App','set.refresh.hint':'Clear offline cache to update to the latest version, or restore initial settings (clears grades, choices, favourites and colours).','set.refresh.btn':'⟳ Refresh / Update App','set.refresh.desc':'Choose the actions to run. The app will reload automatically when done.','set.refresh.cache':'Update to latest version','set.refresh.cache.hint':'Clear offline cache and re-register to load the latest code.','set.refresh.reset':'Restore initial settings','set.refresh.reset.hint':'Clear grades, choices, favourites, ignored items and colours, back to defaults. This cannot be undone.','set.refresh.cancel':'Cancel','set.refresh.go':'Start refresh','set.refresh.doing':'Refreshing…','set.refresh.none':'Please select at least one action.','set.refresh.done':'Done, reloading…',
       'added.title':'Added to choices','notadded.title':'Add to choices',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.23'
+      'footer':'© 2026 RTKG · MyJupasCalc v{v}'
     },
     'zh-Hans':{
-      'app.title':'MyJupasCalc','app.subtitle':'五校 2026 收生分位比较',
+      'app.title':'MyJupasCalc','app.subtitle':'五校 2026 收生分位比较 · v{v}',
       'tab.me':'成绩','tab.choices':'志愿',
       'tab.favorites':'收藏',
       'fav.title':'我的收藏','fav.hint':'按课程编号排序。加入志愿的会自动收藏；点击可查看详情或直接加入志愿。','fav.empty':'暂无收藏。到各校页签点击 ☆ 收藏专业。',
@@ -210,7 +211,7 @@
       'btn.reset':'恢复预设','btn.saveSettings':'保存设置',
       'set.refresh':'刷新应用 / Refresh','set.refresh.hint':'清除离线缓存以更新到最新版本，或恢复初始设置（清除成绩、志愿、收藏与配色）。','set.refresh.btn':'⟳ 刷新 / 更新应用','set.refresh.desc':'选择要执行的操作，完成后应用会自动重新载入。','set.refresh.cache':'更新到最新版本','set.refresh.cache.hint':'清除离线缓存并重新注册，加载最新代码。','set.refresh.reset':'恢复初始设置','set.refresh.reset.hint':'清除成绩、志愿、收藏、忽略与配色，回到默认配置。此操作无法撤销。','set.refresh.cancel':'取消','set.refresh.go':'开始刷新','set.refresh.doing':'正在刷新…','set.refresh.none':'请至少选择一项操作。','set.refresh.done':'完成，正在重新载入…',
       'added.title':'已加入志愿','notadded.title':'加入志愿',
-      'footer':'© 2026 RTKG · MyJupasCalc v1.5.23'
+      'footer':'© 2026 RTKG · MyJupasCalc v{v}'
     }
   };
 
@@ -239,6 +240,7 @@
 
   function t(key,params){
     var s=(DICT[lang]&&DICT[lang][key])||(DICT['zh-Hant'][key])||key;
+    s=s.split('{v}').join(APP_VERSION);
     if(params) Object.keys(params).forEach(function(k){ s=s.split('{'+k+'}').join(params[k]); });
     return s;
   }
@@ -268,7 +270,7 @@
   }
   function setTheme(p){ if(['auto','light','dark'].indexOf(p)>=0){ try{localStorage.setItem(THEME_KEY,p);}catch(e){} applyTheme(); } }
 
-  window.I18N={t:t,getLang:getLang,setLang:setLang,applyI18n:applyI18n,subjectName:subjectName,
+  window.I18N={APP_VERSION:APP_VERSION,t:t,getLang:getLang,setLang:setLang,applyI18n:applyI18n,subjectName:subjectName,
     getThemePref:getThemePref,applyTheme:applyTheme,setTheme:setTheme,
     LANGS:[{k:'zh-Hant',label:'繁體中文'},{k:'en',label:'English'},{k:'zh-Hans',label:'简体中文'}],
     THEMES:[{k:'auto',label:'set.theme.auto'},{k:'light',label:'set.theme.light'},{k:'dark',label:'set.theme.dark'}]};

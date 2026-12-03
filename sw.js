@@ -1,4 +1,4 @@
-/* Service Worker — 离线缓存（v1.5.23：城大计分引擎对齐官方 Score Calculator） */
+/* Service Worker — 离线缓存（v1.5.27：详情页栏目调整） */
 const CACHE = 'myjupascalc-v1.5.27-20261203d';
 const ASSETS = [
   './', './index.html', './styles.css', './i18n.js', './data.js', './data_i18n.js', './data_programs.js', './cuhk_intro.js', './calendar.js', './hku_engine.js', './cityu_rules.js', './engine.js', './app.js', './manifest.json',
