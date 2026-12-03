@@ -8,9 +8,9 @@
 
 输入 HKDSE 成绩，即时按各校官网规则逐专业计算加权分，并与收生分位直观对比。
 
-[![Version](https://img.shields.io/badge/version-v1.5.4-7c3aed?style=flat-square)](https://github.com/qrltu/MyJupasCalc/releases)
+[![Version](https://img.shields.io/badge/version-v1.5.35-7c3aed?style=flat-square)](https://github.com/qrltu/MyJupasCalc/releases)
 [![PWA](https://img.shields.io/badge/PWA-ready-0ea5e9?style=flat-square)](https://qrltu.github.io/MyJupasCalc/)
-[![Programs](https://img.shields.io/badge/276-programs-16a34a?style=flat-square)](https://qrltu.github.io/MyJupasCalc/)
+[![Programs](https://img.shields.io/badge/262-programs-16a34a?style=flat-square)](https://qrltu.github.io/MyJupasCalc/)
 [![Languages](https://img.shields.io/badge/3-languages-f59e0b?style=flat-square)](https://qrltu.github.io/MyJupasCalc/)
 [![License](https://img.shields.io/badge/license-MIT-6b7280?style=flat-square)](./LICENSE)
 
