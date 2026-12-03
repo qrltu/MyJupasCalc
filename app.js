@@ -18,11 +18,17 @@ function profText(prog, field){
   if(field==='intro') return prog.intro||'';
   return '';
 }
-// 面试标签：中大 PDF 三列中第3列（interviewCol===3，无面试）在列表页不显示标记；其余照常显示
+// 面试标签：四种——放榜前 / 放榜后 / 放榜前 和 放榜后 / 无面试（依 INTERVIEW_TIMING）
 function interviewTagHtml(p){
   if(!p) return '';
-  if(p.interviewCol===3) return '';
-  return `<span class="tag ${p.hasInterview?'interview':'nointerview'}">${p.hasInterview?t('tag.interview'):t('tag.nointerview')}</span>`;
+  const rec=(typeof INTERVIEW_TIMING!=='undefined')?INTERVIEW_TIMING[p.code]:null;
+  // 官网列明「必须面试」的专业：列表页叠加红色标记，与仅择优面试的专业区分（时序标签照常保留）
+  const compulsoryTag=(rec&&rec.compulsory)?`<span class="tag iv-compulsory-mini">${t('iv.compulsory')}</span>`:'';
+  if(rec&&rec.tentative) return compulsoryTag;
+  const key=rec?rec.t:(p.hasInterview?'before':'none');
+  const map={before:['iv-before','iv.before'],after:['iv-after','iv.after'],both:['iv-both','iv.both'],none:['iv-none','iv.none']};
+  const v=map[key]||map.none;
+  return compulsoryTag+`<span class="tag ${v[0]}">${t(v[1])}</span>`;
 }
 // 中大计分方法的官方可读说明（替代机读公式 Best(5)）
 function cuhkScoringText(p, lang){
@@ -179,11 +185,12 @@ let state = {
 // 默认预设志愿（兜底）
 const DEFAULT_CHOICES = () => PRESET_CHOICES.map(c => ({...c}));
 
-// 首次使用默认配置（来自 2026-12-01 备份）：成绩 / 志愿 / 收藏 / 忽略 / 配色
+// 首次使用默认配置（来自 2026-12-03 备份 MyJupasCalc-backup-20261203.json）：成绩 / 志愿 / 收藏 / 忽略 / 排序 / 配色
 // 仅在 localStorage 完全为空时载入；已有数据一律保留用户自己的选择。
+// 注意：只套用备份的 state 数据，语言偏好仍由 i18n.js 的首次默认（英文）决定。
 const DEFAULT_STATE = () => ({
   mode: 'grade',
-  grades: { chi:'3', eng:'5', math:'5', csd:'attained' },
+  grades: { chi:'3', eng:'5', math:'5*', csd:'attained' },
   scores: {},
   electives: [
     { subject:'化學 Chemistry', grade:'4' },
@@ -203,28 +210,29 @@ const DEFAULT_STATE = () => ({
     { school:'CUHK',   code:'JS4470', name:'Materials Science and Engineering', funding:'UGC-funded' },
     { school:'HKUST',  code:'JS5102', name:'Science (Group A)', funding:'UGC-funded' },
     { school:'PolyU',  code:'JS3310', name:'BSc (Hons) Scheme in Hotel and Tourism Management (Hotel Management / Smart Tourism and Hospitality / Event and Experience Management)', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3739', name:'BEng (Hons) in Civil Engineering', funding:'UGC-funded' },
+    { school:'CUHK',   code:'JS4601', name:'Science', funding:'UGC-funded' },
     { school:'HKU',    code:'JS6717', name:'Bachelor of Social Sciences', funding:'UGC-funded' },
     { school:'CUHK',   code:'JS4801', name:'Social Science', funding:'UGC-funded' },
     { school:'CUHK',   code:'JS4848', name:'Government and Public Administration', funding:'UGC-funded' },
     { school:'PolyU',  code:'JS3741', name:'BEng (Hons) Scheme in Mechanical Engineering (Intelligent Robotics Engineering / Mechanical Engineering)', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3211', name:'BEng (Hons) in Building Sciences and Engineering', funding:'UGC-funded' },
+    { school:'PolyU',  code:'JS3004', name:'Bachelor’s Degree Scheme in Construction and Environment', funding:'UGC-funded' },
     { school:'PolyU',  code:'JS3791', name:'BSc (Hons) in Building Engineering and Management', funding:'UGC-funded' },
     { school:'CityUHK',code:'JS1210', name:'BEng Materials Science and Engineering (Features: HKIE Accredited / Industrial and Research Internships / Overseas Double-degrees / Knowledge Transfer / World-leading Research)', funding:'UGC-funded' }
   ],
-  favorites: ['JS6200','JS4446','JS4434','JS3180','JS3140','JS3739','JS4408','JS3150','JS3170','JS4462','JS4470','JS5102','JS4801','JS4848','JS3310','JS6717','JS3741','JS3211','JS3791','JS1210','JS3005','JS5711','JS5181','JS4458'],
-  ignored: ['JS6107','JS6406','JS6224','JS6884','JSN/A','JS6896','JS6808','JS6860','JS6781','JS6846'],
+  favorites: ['JS6200','JS4446','JS4434','JS3180','JS3140','JS3739','JS4408','JS3150','JS3170','JS4462','JS4470','JS5102','JS4801','JS4848','JS3310','JS6717','JS3741','JS3211','JS3791','JS1210','JS3005','JS5711','JS5181','JS4458','JS4601','JS3004','JS3000'],
+  ignored: ['JS6107','JS6406','JS6224','JS6884','JSN/A','JS6896','JS6808','JS6860','JS6781','JS6846','JS4109','JS4238','JS4252','JS4254','JS4276','JS4111'],
   ignoredEvents: ['hkdse-2027-withdraw','6b01c00f647e8','6b01c00f64a02'],
+  schoolSort: { hkust:'score', hku:'default', cuhk:'default', polyu:'code' },
   settings: {
     upBg:'#ff8c82', upFg:'#831100',
     downBg:'#b1dd8b', downFg:'#4e7a27',
     equalBg:'#e0e0e0', equalFg:'#1a0a52',
     showArrows:true,
-    bandA:'#f4cccc', bandAFg:'#780000',
-    bandB:'#f9d78a', bandBFg:'#7f5300',
-    bandC:'#fff2a8', bandCFg:'#7a6600',
-    bandD:'#b8e0c2', bandDFg:'#0b5b2e',
-    bandE:'#a9d5d8', bandEFg:'#0a4a52'
+    bandA:'#ffe7e3', bandAFg:'#780000',
+    bandB:'#f9e8c1', bandBFg:'#7f5300',
+    bandC:'#fff2d0', bandCFg:'#7a6600',
+    bandD:'#d8eedb', bandDFg:'#0b5b2e',
+    bandE:'#c5ede9', bandEFg:'#0a4a52'
   }
 });
 
@@ -942,14 +950,28 @@ function openDetail(schoolId,code){
   // 官网入口：中大按当前语言跳对应语版；扁平化 SVG 外链图标 + 文字
   let officialUrl=null;
   if(schoolId==='cuhk' && cuhkRec && cuhkRec.u) officialUrl=cuhkRec.u;
-  else if(pdDetail && pdDetail.url) officialUrl=pdDetail.url;
+  else if(pdDetail && pdDetail.url) officialUrl=(lang==='zh-Hant'&&pdDetail.urlZh)?pdDetail.urlZh:(lang==='zh-Hans'&&pdDetail.urlSc)?pdDetail.urlSc:pdDetail.url;
   const extIcon='<svg class="ico-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
 
-  // 面试栏目正文：中大按 PDF 三列——第1列写具体安排(官网原文)、第2列需面试、第3列无面试；其余专业沿用 p.interview
+  // 面试栏目正文：合并成一行，按放榜前/放榜后标注（依 INTERVIEW_TIMING）
+  const ivRec=(typeof INTERVIEW_TIMING!=='undefined')?INTERVIEW_TIMING[p.code]:null;
   let interviewBody=p.interview||'—';
-  if(p.interviewCol===1){ interviewBody=p.interview; }
-  else if(p.interviewCol===2){ interviewBody=t('tag.interview'); }
-  else if(p.interviewCol===3){ interviewBody=t('tag.nointerview'); }
+  if(ivRec){
+    if(ivRec.tentative) interviewBody=t('iv.tentative');
+    else if(ivRec.t==='none') interviewBody=t('iv.none');
+    else if(ivRec.t==='both') interviewBody=`${t('iv.before')}：${ivRec.b||'—'}；${t('iv.after')}：${ivRec.a||t('iv.a.after')}`;
+    else if(ivRec.t==='after') interviewBody=`${t('iv.after')}：${ivRec.a||p.interview||'—'}`;
+    else interviewBody=`${t('iv.before')}：${ivRec.b||p.interview||'—'}`;
+  }
+  // 官网列明「必须面试」的专业：在面试栏冠以醒目标注（科大 10 个专业，依官网 compulsory 清单）
+  const ivCompulsory=!!(ivRec&&ivRec.compulsory);
+  if(ivCompulsory && ivRec.t!=='none'){
+    interviewBody=`<span class="iv-compulsory-tag">${t('iv.compulsory')}</span> ${interviewBody}`;
+  }
+  // 面试日期含 2026（科大官网表格年份未更新）：保留但置灰，附加已过期提示。
+  // 中大日期无年份（Mid June 等）不触发；HKU/PolyU/CityU 为 2027 或无年份亦不触发。
+  const ivExpired=/\b2026\b/.test(interviewBody);
+  if(ivExpired) interviewBody+=`<span class="iv-expired-note">${t('iv.expired')}</span>`;
 
   $('#detailBody').innerHTML=`
     <div class="detail-hero">
@@ -957,11 +979,11 @@ function openDetail(schoolId,code){
       <div class="code">${s.abbr} · ${p.code}</div>
       <h3>${lang==='en'?(p.nameEn||dName||shortZh):(fullZh||dName||shortZh)}</h3>
       <div class="en">${lang==='en'?(shortZh||''):(fullZh&&fullZh!==shortZh?shortZh:(p.nameEn||''))}</div>
-      ${p.hasInterview?`<div class="detail-interview-flag" title="${t('detail.interview')}">● ${t('tag.interview')}</div>`:''}
+      ${p.hasInterview?`<div class="detail-interview-flag" title="${t('detail.interview')}">● ${t(({before:'iv.before',after:'iv.after',both:'iv.both',none:'iv.none'})[(typeof INTERVIEW_TIMING!=='undefined'&&INTERVIEW_TIMING[p.code])?INTERVIEW_TIMING[p.code].t:'before'])}</div>`:''}
     </div>
     ${my!==null?`<div class="score-box clickable detail-score-jump ${cmp.cls}" id="detailScoreBox" role="button" tabindex="0" title="${t('cal.jumptocalc')||'查看計算過程'}" style="text-align:center;padding:10px;margin-bottom:14px"><div class="val">${t('detail.yourscore')}：${my} <span class="arrow">${cmp.arrow}</span></div><div class="lbl">${cmp.label}（${basis.avg?basis.uq:t('tag.median')} ${basis.avg?basis.uqValue:(p.median??'—')}） · ${t('cal.jumptocalc')||'查看計算過程'} ↓</div></div>`:''}
     ${admissionHtml}
-    <div class="detail-section ${p.hasInterview?'has-interview':''}"><h4>${t('detail.interview')}</h4><p>${interviewBody}</p></div>
+    <div class="detail-section ${p.hasInterview?'has-interview':''} ${ivExpired?'iv-expired':''}"><h4>${t('detail.interview')}</h4><p>${interviewBody}</p></div>
     <div class="detail-section"><h4>${t('detail.intro')}</h4><p>${dIntro||p.intro||'—'}</p></div>
     <div class="detail-section"><h4>${t('detail.weight')}</h4><div>${weights||`<span class="wtag">${t('detail.noweight')||'無特別權重'}</span>`}</div></div>
     <div class="detail-section"><h4>${t('detail.req')}</h4><p>${p.requirements}</p></div>

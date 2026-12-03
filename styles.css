@@ -146,6 +146,11 @@ main{padding:14px;max-width:760px;margin:0 auto}
 .tag{font-size:11px;background:var(--bg);color:var(--muted);border-radius:6px;padding:3px 8px}
 .tag.interview{background:#fff3e0;color:#e65100}
 .tag.nointerview{background:#e8f5e9;color:#2e7d32}
+/* 面试时序四标签：放榜前(蓝)/放榜后(紫)/放榜前和放榜后(橙)/无面试(绿) */
+.tag.iv-before{background:#e3f2fd;color:#1565c0}
+.tag.iv-after{background:#f3e5f5;color:#6a1b9a}
+.tag.iv-both{background:#fff3e0;color:#e65100}
+.tag.iv-none{background:#e8f5e9;color:#2e7d32}
 .arrow{font-weight:800;margin-left:3px}
 .legend{font-size:11.5px;color:var(--muted);text-align:center;margin:4px 0 12px}
 
@@ -197,6 +202,22 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .detail-section.has-interview p{
   background:repeating-linear-gradient(45deg,#fff6ea,#fff6ea 7px,#ffefd6 7px,#ffefd6 14px);
   border-left:3px solid #ef8a3c;border-radius:6px;padding:8px 11px;
+}
+/* 面试日期为官网 2026 旧数据：保留但置灰，仅作参考 */
+.detail-section.iv-expired p{
+  color:#9a9a9a;
+  background:repeating-linear-gradient(45deg,#f6f6f6,#f6f6f6 7px,#efefef 7px,#efefef 14px);
+  border-left-color:#bdbdbd;
+}
+.iv-expired-note{display:block;margin-top:6px;font-size:11.5px;line-height:1.5;color:#a0a0a0;font-style:italic}
+/* 官网列明「必须面试」的醒目标注 */
+.iv-compulsory-tag{display:inline-block;margin-right:6px;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.3px;color:#fff;background:#c0392b;vertical-align:1px}
+.tag.iv-compulsory-mini{background:#c0392b;color:#fff}
+:root[data-theme="dark"] .iv-compulsory-tag{background:#e0523f;color:#1a0a0a}
+:root[data-theme="dark"] .tag.iv-compulsory-mini{background:#e0523f;color:#1a0a0a}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme]) .iv-compulsory-tag{background:#e0523f;color:#1a0a0a}
+  html:not([data-theme]) .tag.iv-compulsory-mini{background:#e0523f;color:#1a0a0a}
 }
 .detail-section h4{font-size:13px;color:var(--accent);margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .detail-section p,.detail-section li{font-size:13.5px;color:var(--ink);margin:4px 0}
@@ -260,8 +281,15 @@ body.no-scroll{overflow:hidden;touch-action:none}
 }
 .choice-card .meta-row{justify-content:flex-start}
 .choice-card .meta-row .tag{background:rgba(255,255,255,.42);color:inherit;border:1px solid rgba(255,255,255,.35)}
-.choice-card .meta-row .tag.interview{background:#fff3e0;color:#e65100;border-color:rgba(230,81,0,.3)}
-.choice-card .meta-row .tag.nointerview{background:#e8f5e9;color:#2e7d32;border-color:rgba(46,125,50,.3)}
+.choice-card .meta-row .tag.interview,.choice-card .meta-row .tag.iv-both{background:#fff3e0;color:#e65100;border-color:rgba(230,81,0,.3)}
+.choice-card .meta-row .tag.nointerview,.choice-card .meta-row .tag.iv-none{background:#e8f5e9;color:#2e7d32;border-color:rgba(46,125,50,.3)}
+.choice-card .meta-row .tag.iv-before{background:#e3f2fd;color:#1565c0;border-color:rgba(21,101,192,.3)}
+.choice-card .meta-row .tag.iv-after{background:#f3e5f5;color:#6a1b9a;border-color:rgba(106,27,154,.3)}
+.choice-card .meta-row .tag.iv-compulsory-mini{background:#c0392b;color:#fff;border-color:rgba(192,57,43,.5)}
+:root[data-theme="dark"] .choice-card .meta-row .tag.iv-compulsory-mini{background:#e0523f;color:#1a0a0a}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme]) .choice-card .meta-row .tag.iv-compulsory-mini{background:#e0523f;color:#1a0a0a}
+}
 .choice-card .op-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px;position:relative;z-index:2}
 .choice-card .op-sorts{display:flex;gap:8px}
 .choice-card .op-actions button{
@@ -359,8 +387,10 @@ body.no-scroll{overflow:hidden;touch-action:none}
   }
 }
 /* 深色下若干硬编码色适配 */
-:root[data-theme="dark"] .tag.interview{background:#4a3210;color:#ffcc80}
-:root[data-theme="dark"] .tag.nointerview{background:#16361f;color:#a5d6a7}
+:root[data-theme="dark"] .tag.interview,:root[data-theme="dark"] .tag.iv-both{background:#4a3210;color:#ffcc80}
+:root[data-theme="dark"] .tag.nointerview,:root[data-theme="dark"] .tag.iv-none{background:#16361f;color:#a5d6a7}
+:root[data-theme="dark"] .tag.iv-before{background:#12304a;color:#90caf9}
+:root[data-theme="dark"] .tag.iv-after{background:#3a1f45;color:#ce93d8}
 :root[data-theme="dark"] .wtag{background:#12342f;color:#5eead4}
 :root[data-theme="dark"] .choices-table th{background:#273244;color:#cbd5e1;border-bottom-color:#475569}
 :root[data-theme="dark"] .choices-table td{border-bottom-color:#334155}
@@ -371,9 +401,13 @@ body.no-scroll{overflow:hidden;touch-action:none}
 :root[data-theme="dark"] .score-box.score-none{background:#2b3646;color:#93a4b8}
 :root[data-theme="dark"] .detail-interview-flag{color:#ffcc80;background:repeating-linear-gradient(45deg,#3a2a12,#3a2a12 6px,#4a3418 6px,#4a3418 12px);border-color:rgba(255,204,128,.45)}
 :root[data-theme="dark"] .detail-section.has-interview p{background:repeating-linear-gradient(45deg,#2b2114,#2b2114 7px,#332817 7px,#332817 14px);border-left-color:#c07a35}
+:root[data-theme="dark"] .detail-section.iv-expired p{color:#8b949e;background:repeating-linear(45deg,#262b31,#262b31 7px,#2c333a 7px,#2c333a 14px);border-left-color:#5a636d}
+:root[data-theme="dark"] .iv-expired-note{color:#7d8791}
 @media(prefers-color-scheme:dark){
-  html:not([data-theme]) .tag.interview{background:#4a3210;color:#ffcc80}
-  html:not([data-theme]) .tag.nointerview{background:#16361f;color:#a5d6a7}
+  html:not([data-theme]) .tag.interview,html:not([data-theme]) .tag.iv-both{background:#4a3210;color:#ffcc80}
+  html:not([data-theme]) .tag.nointerview,html:not([data-theme]) .tag.iv-none{background:#16361f;color:#a5d6a7}
+  html:not([data-theme]) .tag.iv-before{background:#12304a;color:#90caf9}
+  html:not([data-theme]) .tag.iv-after{background:#3a1f45;color:#ce93d8}
   html:not([data-theme]) .wtag{background:#12342f;color:#5eead4}
   html:not([data-theme]) .choices-table th{background:#273244;color:#cbd5e1;border-bottom-color:#475569}
   html:not([data-theme]) .choices-table td{border-bottom-color:#334155}
@@ -382,6 +416,8 @@ body.no-scroll{overflow:hidden;touch-action:none}
   html:not([data-theme]) .close-btn{background:#2b3646;color:#e6edf3}
   html:not([data-theme]) .detail-interview-flag{color:#ffcc80;background:repeating-linear-gradient(45deg,#3a2a12,#3a2a12 6px,#4a3418 6px,#4a3418 12px);border-color:rgba(255,204,128,.45)}
   html:not([data-theme]) .detail-section.has-interview p{background:repeating-linear-gradient(45deg,#2b2114,#2b2114 7px,#332817 7px,#332817 14px);border-left-color:#c07a35}
+  html:not([data-theme]) .detail-section.iv-expired p{color:#8b949e;background:repeating-linear-gradient(45deg,#262b31,#262b31 7px,#2c333a 7px,#2c333a 14px);border-left-color:#5a636d}
+  html:not([data-theme]) .iv-expired-note{color:#7d8791}
 }
 
 /* ===== 收藏 / 忽略 / 计算过程 / PDF（v1.4） ===== */

@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1a3a5c">
+  <script>
+    /* 首屏前同步应用主题，避免深色系统下刷新闪一下深色背景。
+       与 i18n.js 的 applyTheme() 保持一致：auto 时移除属性交给系统，其余显式设置。 */
+    (function(){
+      var root=document.documentElement, p='light';
+      try{ p=localStorage.getItem('jupas_theme')||'light'; }catch(e){}
+      var dark=(p==='dark')||(p==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if(p==='auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',p);
+      var meta=document.querySelector('meta[name="theme-color"]');
+      if(meta) meta.setAttribute('content',dark?'#0d2438':'#1a3a5c');
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MyJupasCalc">
@@ -23,7 +35,7 @@
       <img class="logo" src="icon-64.png" alt="MyJupasCalc logo">
       <div>
         <h1>MyJupasCalc</h1>
-        <p data-i18n="app.subtitle">五校 2026 收生分位比較 · v1.5.30</p>
+        <p data-i18n="app.subtitle">五校 2026 收生分位比較 · v1.5.35</p>
       </div>
     </div>
     <button id="settingsBtn" class="icon-btn" aria-label="設定" title="設定">⚙</button>
@@ -205,8 +217,8 @@
         <div class="setting-group">
           <h3 data-i18n="set.theme">外觀 / Appearance</h3>
           <div class="seg-control" id="themeControl">
-            <button type="button" data-theme="auto" class="seg active" data-i18n="set.theme.auto">跟隨系統</button>
-            <button type="button" data-theme="light" class="seg" data-i18n="set.theme.light">淺色</button>
+            <button type="button" data-theme="auto" class="seg" data-i18n="set.theme.auto">跟隨系統</button>
+            <button type="button" data-theme="light" class="seg active" data-i18n="set.theme.light">淺色</button>
             <button type="button" data-theme="dark" class="seg" data-i18n="set.theme.dark">深色</button>
           </div>
         </div>
@@ -307,6 +319,7 @@
   <script src="data.js"></script>
   <script src="data_i18n.js"></script>
   <script src="data_programs.js"></script>
+  <script src="interview_timing.js"></script>
   <script src="cuhk_intro.js"></script>
   <script src="calendar.js"></script>
   <script src="hku_engine.js"></script>
@@ -347,7 +360,7 @@
   </script>
 
   <footer class="app-footer">
-    <span data-i18n="footer">© 2026 RTKG · MyJupasCalc v1.5.30</span>
+    <span data-i18n="footer">© 2026 RTKG · MyJupasCalc v1.5.35</span>
   </footer>
 </body>
 </html>

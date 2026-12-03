@@ -6,7 +6,7 @@
   'use strict';
   var LANG_KEY='jupas_lang';
   var THEME_KEY='jupas_theme';
-  var APP_VERSION='1.5.30';  // 唯一版本号来源：页脚/副标题/导出 JSON 均引用此值
+  var APP_VERSION='1.5.35';  // 唯一版本号来源：页脚/副标题/导出 JSON 均引用此值
 
   var DICT={
     'zh-Hant':{
@@ -63,6 +63,7 @@
       'school.intro.hku':'香港大學創立於1911年，為香港歷史最悠久的研究型大學。','school.intro.cuhk':'香港中文大學創立於1963年，為雙語教學的綜合研究型大學。','school.intro.hkust':'香港科技大學創立於1991年，以科技、工程及商管教育見長。','school.intro.polyu':'香港理工大學創立於1937年，專注應用科技與專業教育。','school.intro.cityu':'香港城市大學創立於1994年，注重創新及跨學科教育。',
       'school.sort.label':'排序','school.sort.default':'默認排序','school.sort.code':'按專業序號','school.sort.score':'按成績（與中位數差值）',
       'tag.interview':'需面試','tag.nointerview':'無面試','tag.score':'計分',
+      'iv.compulsory':'必須面試','iv.before':'放榜前','iv.after':'放榜後','iv.both':'放榜前 和 放榜後','iv.none':'無面試','iv.a.after':'放榜後亦有面試','iv.tentative':'面試日期待官網公布','iv.expired':'（此日期為官網 2026 年度安排，已過期，僅供參考；2027 年度面試日期請以官網最新公布為準）',
       'tag.uq':'前四分位','tag.avg':'平均分','tag.median':'中位數','tag.lq':'後四分位',
       'tag.uqfull':'前四分位 (Upper Quartile)','tag.avgfull':'平均分 (Average)','tag.medfull':'中位數 (Median)','tag.lqfull':'後四分位 (Lower Quartile)',
       'set.title':'設定','set.compare':'分數比較底色','set.compare.hint':'自訂你的分數與中位數比較時的底色與文字色。',
@@ -132,6 +133,7 @@
       'school.intro.hku':'Founded in 1911, The University of Hong Kong is the oldest research university in Hong Kong.','school.intro.cuhk':'Founded in 1963, CUHK is a comprehensive research university with a bilingual tradition.','school.intro.hkust':'Founded in 1991, HKUST specialises in science, engineering and business education.','school.intro.polyu':'Founded in 1937, PolyU focuses on applied science and professional education.','school.intro.cityu':'Founded in 1994, CityU emphasises innovation and interdisciplinary education.',
       'school.sort.label':'Sort','school.sort.default':'Default','school.sort.code':'By programme code','school.sort.score':'By score (vs median diff)',
       'tag.interview':'Interview','tag.nointerview':'No interview','tag.score':'Scoring',
+      'iv.compulsory':'Interview compulsory','iv.before':'Before release','iv.after':'After release','iv.both':'Before & After release','iv.none':'No interview','iv.a.after':'Also after release','iv.tentative':'Interview date to be announced','iv.expired':'(This date is the official 2026 arrangement, now expired and for reference only; please check the official site for the latest 2027 interview dates)',
       'tag.uq':'UQ','tag.avg':'Avg','tag.median':'Median','tag.lq':'LQ',
       'tag.uqfull':'Upper Quartile','tag.avgfull':'Average','tag.medfull':'Median','tag.lqfull':'Lower Quartile',
       'set.title':'Settings','set.compare':'Comparison Colours','set.compare.hint':'Customise background and text colours for score comparison.',
@@ -201,6 +203,7 @@
       'school.intro.hku':'香港大学创立于1911年，是香港历史最悠久的研究型大学。','school.intro.cuhk':'香港中文大学创立于1963年，是双语教学的综合研究型大学。','school.intro.hkust':'香港科技大学创立于1991年，以科技、工程及商管教育见长。','school.intro.polyu':'香港理工大学创立于1937年，专注应用科技与专业教育。','school.intro.cityu':'香港城市大学创立于1994年，注重创新及跨学科教育。',
       'school.sort.label':'排序','school.sort.default':'默认排序','school.sort.code':'按专业序号','school.sort.score':'按成绩（与中位数差值）',
       'tag.interview':'需面试','tag.nointerview':'无面试','tag.score':'计分',
+      'iv.compulsory':'必须面试','iv.before':'放榜前','iv.after':'放榜后','iv.both':'放榜前 和 放榜后','iv.none':'无面试','iv.a.after':'放榜后亦有面试','iv.tentative':'面试日期待官网公布','iv.expired':'（此日期为官网 2026 年度安排，已过期，仅供参考；2027 年度面试日期请以官网最新公布为准）',
       'tag.uq':'前四分位','tag.avg':'平均分','tag.median':'中位数','tag.lq':'后四分位',
       'tag.uqfull':'前四分位 (Upper Quartile)','tag.avgfull':'平均分 (Average)','tag.medfull':'中位数 (Median)','tag.lqfull':'后四分位 (Lower Quartile)',
       'set.title':'设置','set.compare':'分数比较底色','set.compare.hint':'自定义你的分数与中位数比较时的底色与文字色。',
@@ -270,6 +273,10 @@
     var root=document.documentElement;
     if(pref==='auto') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme',pref);
+    // 与 index.html 首屏脚本一致：动态更新浏览器顶栏色
+    var dark=(pref==='dark')||(pref==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content',dark?'#0d2438':'#1a3a5c');
   }
   function setTheme(p){ if(['auto','light','dark'].indexOf(p)>=0){ try{localStorage.setItem(THEME_KEY,p);}catch(e){} applyTheme(); } }
 
