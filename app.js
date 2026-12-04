@@ -95,6 +95,45 @@ function pdfSources(file){
   return out;
 }
 
+/* PDF 按需下载：点开服务器 PDF 时才下载并写入缓存，同时在按钮上显示下载进度；
+ * 已缓存过的直接打开。下载失败则回退到浏览器默认打开。 */
+document.addEventListener('click', async e=>{
+  const a=e.target && e.target.closest ? e.target.closest('a.pdf-src.src-server') : null;
+  if(!a || !a.href) return;
+  e.preventDefault();
+  const url=a.href, orig=a.innerHTML;
+  const openFallback=()=>{ a.innerHTML=orig; a.classList.remove('downloading'); window.open(url,'_blank','noopener'); };
+  try{
+    if(typeof caches!=='undefined'){
+      const hit=await caches.match(url);
+      if(hit){ window.open(url,'_blank','noopener'); return; }
+    }
+    a.classList.add('downloading');
+    const res=await fetch(url);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const total=Number(res.headers.get('Content-Length'))||0;
+    let blob;
+    if(res.body && res.body.getReader){
+      const reader=res.body.getReader(); const chunks=[]; let loaded=0;
+      for(;;){ const r=await reader.read(); if(r.done) break; chunks.push(r.value); loaded+=r.value.length;
+        if(total) a.textContent=(t('pdf.downloading')||'下載中 {p}%').replace('{p}',String(Math.round(loaded/total*100))); }
+      blob=new Blob(chunks,{type:res.headers.get('Content-Type')||'application/pdf'});
+    }else{
+      blob=await res.blob();
+    }
+    if(typeof caches!=='undefined'){
+      const keys=await caches.keys();
+      const name=keys.find(k=>k.indexOf('myjupascalc-')===0);
+      if(name){
+        const cache=await caches.open(name);
+        await cache.put(url, new Response(blob,{headers:{'Content-Type':blob.type||'application/pdf','Content-Length':String(blob.size)}}));
+      }
+    }
+    a.innerHTML=orig; a.classList.remove('downloading');
+    window.open(URL.createObjectURL(blob),'_blank','noopener');
+  }catch(err){ openFallback(); }
+});
+
 /* ---------- 收藏 / 忽略 辅助（代码统一带 JS 前缀） ---------- */
 function normCode(c){ return 'JS'+String(c||'').replace(/^JS/,'').toUpperCase(); }
 // 通过学校 abbr / id / 别名找到学校 id + 专业对象（供志愿/收藏页跳详情用）
@@ -160,10 +199,8 @@ function favPrograms(){
 }
 
 let state = {
-  mode: 'grade',           // grade | score
   grades: {},              // 核心科 key -> 等级/达标
-  scores: {},              // 核心科 key -> 数字分数
-  electives: [],           // [{subject, grade, score}]
+  electives: [],           // [{subject, grade}]
   choices: [],             // 志愿列表 [{school,code,name,funding}]
   favorites: [],           // 收藏的专业代码（标准化 JS 前缀）
   ignored: [],             // 忽略的专业代码（标准化 JS 前缀）
@@ -182,47 +219,17 @@ let state = {
   },
 };
 
-// 默认预设志愿（兜底）
-const DEFAULT_CHOICES = () => PRESET_CHOICES.map(c => ({...c}));
-
-// 首次使用默认配置（来自 2026-12-03 备份 MyJupasCalc-backup-20261203.json）：成绩 / 志愿 / 收藏 / 忽略 / 排序 / 配色
+// 首次使用默认配置：空白（成绩 / 志愿 / 收藏 / 忽略均为空；仅保留界面配色默认值）
 // 仅在 localStorage 完全为空时载入；已有数据一律保留用户自己的选择。
-// 注意：只套用备份的 state 数据，语言偏好仍由 i18n.js 的首次默认（英文）决定。
+// 注意：语言偏好仍由 i18n.js 的首次默认（英文）决定。
 const DEFAULT_STATE = () => ({
-  mode: 'grade',
-  grades: { chi:'3', eng:'5', math:'5*', csd:'attained' },
-  scores: {},
-  electives: [
-    { subject:'化學 Chemistry', grade:'4' },
-    { subject:'物理 Physics', grade:'4' },
-    { subject:'數學延伸部分 M1', grade:'5' }
-  ],
-  choices: [
-    { school:'CUHK',   code:'JS4446', name:'Information Engineering', funding:'UGC-funded' },
-    { school:'CUHK',   code:'JS4434', name:'Electronic Engineering', funding:'UGC-funded' },
-    { school:'HKUST',  code:'JS5181', name:'Science (Group A) with Extended Major in Artificial Intelligence', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3180', name:'BEng (Hons) Scheme in Information and Artificial Intelligence Engineering (Internet-of-Things / Artificial Intelligence / Information Security)', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3140', name:'BEng (Hons) Scheme in Aeronautical Engineering (Aeronautical Engineering / Air Transport Engineering)', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3005', name:'Engineering - Bachelor’s Degree Scheme', funding:'UGC-funded' },
-    { school:'CUHK',   code:'JS4408', name:'Mechanical and Automation Engineering', funding:'UGC-funded' },
-    { school:'CUHK',   code:'JS4458', name:'Systems Engineering and Engineering Management', funding:'UGC-funded' },
-    { school:'CUHK',   code:'JS4462', name:'Energy and Environmental Engineering', funding:'UGC-funded' },
-    { school:'CUHK',   code:'JS4470', name:'Materials Science and Engineering', funding:'UGC-funded' },
-    { school:'HKUST',  code:'JS5102', name:'Science (Group A)', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3310', name:'BSc (Hons) Scheme in Hotel and Tourism Management (Hotel Management / Smart Tourism and Hospitality / Event and Experience Management)', funding:'UGC-funded' },
-    { school:'CUHK',   code:'JS4601', name:'Science', funding:'UGC-funded' },
-    { school:'HKU',    code:'JS6717', name:'Bachelor of Social Sciences', funding:'UGC-funded' },
-    { school:'CUHK',   code:'JS4801', name:'Social Science', funding:'UGC-funded' },
-    { school:'CUHK',   code:'JS4848', name:'Government and Public Administration', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3741', name:'BEng (Hons) Scheme in Mechanical Engineering (Intelligent Robotics Engineering / Mechanical Engineering)', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3004', name:'Bachelor’s Degree Scheme in Construction and Environment', funding:'UGC-funded' },
-    { school:'PolyU',  code:'JS3791', name:'BSc (Hons) in Building Engineering and Management', funding:'UGC-funded' },
-    { school:'CityUHK',code:'JS1210', name:'BEng Materials Science and Engineering (Features: HKIE Accredited / Industrial and Research Internships / Overseas Double-degrees / Knowledge Transfer / World-leading Research)', funding:'UGC-funded' }
-  ],
-  favorites: ['JS6200','JS4446','JS4434','JS3180','JS3140','JS3739','JS4408','JS3150','JS3170','JS4462','JS4470','JS5102','JS4801','JS4848','JS3310','JS6717','JS3741','JS3211','JS3791','JS1210','JS3005','JS5711','JS5181','JS4458','JS4601','JS3004','JS3000'],
-  ignored: ['JS6107','JS6406','JS6224','JS6884','JSN/A','JS6896','JS6808','JS6860','JS6781','JS6846','JS4109','JS4238','JS4252','JS4254','JS4276','JS4111'],
-  ignoredEvents: ['hkdse-2027-withdraw','6b01c00f647e8','6b01c00f64a02'],
-  schoolSort: { hkust:'score', hku:'default', cuhk:'default', polyu:'code' },
+  grades: {},
+  electives: [],
+  choices: [],
+  favorites: [],
+  ignored: [],
+  ignoredEvents: [],
+  schoolSort: {},
   settings: {
     upBg:'#ff8c82', upFg:'#831100',
     downBg:'#b1dd8b', downFg:'#4e7a27',
@@ -322,8 +329,16 @@ function bindCoreInputs(){
   });
   $$('#electiveSubjects .subject-row').forEach((row,i)=>{
     row.querySelector('.course-select').addEventListener('change',e=>{
+      const val=e.target.value;
+      const prev=(state.electives[i]||{}).subject||'';
+      const others=state.electives.filter((_,j)=>j!==i).map(x=>x&&x.subject).filter(Boolean);
+      const isM12=v=>v==='數學延伸部分 M1'||v==='數學延伸部分 M2';
+      let blocked=null;
+      if(val && others.includes(val)) blocked='elective.dup';
+      else if(val && isM12(val) && others.some(isM12)) blocked='elective.m1m2';
+      if(blocked){ e.target.value=prev; const st=$('#saveStatus'); if(st){ st.textContent=t(blocked)||blocked; setTimeout(()=>{ st.textContent=''; },3000); } return; }
       state.electives[i] = state.electives[i]||{};
-      state.electives[i].subject=e.target.value; saveState(); renderScoreViews();
+      state.electives[i].subject=val; saveState(); renderScoreViews();
     });
     row.querySelector('.grade-select').addEventListener('change',e=>{
       state.electives[i] = state.electives[i]||{};
@@ -335,7 +350,7 @@ function bindCoreInputs(){
 /* ---------- 清除 / 储存 ---------- */
 function bindActions(){
   $('#clearBtn').addEventListener('click',()=>{
-    state.grades={}; state.scores={}; state.electives=[];
+    state.grades={}; state.electives=[];
     localStorage.removeItem('jupas_state');
     syncInputsFromState(); renderScoreViews();
     $('#saveStatus').textContent=t('cleared'); setTimeout(()=>$('#saveStatus').textContent='',2000);
@@ -481,23 +496,20 @@ function loadState(){
   try{
     const raw=localStorage.getItem('jupas_state');
     if(raw){ const s=JSON.parse(raw); Object.assign(state,s); state.settings={...state.settings,...(s.settings||{})}; }
-    // 首次使用：载入内置的 2026-12-01 备份作为默认配置（成绩/志愿/收藏/忽略/配色）
+    // 首次使用：载入空白默认配置
     else { const d=DEFAULT_STATE(); Object.assign(state,d); state.settings={...state.settings,...(d.settings||{})}; saveState(); }
-    // 保险：若志愿为空（旧状态残留），自动载入 20 个预设
-    if(!Array.isArray(state.choices) || state.choices.length===0){ state.choices=DEFAULT_CHOICES(); saveState(); }
-    // 收藏 / 忽略兼容：旧状态缺字段时补齐；预设志愿自动收藏
+    // 收藏 / 忽略兼容：旧状态缺字段时补齐
     if(!Array.isArray(state.favorites)) state.favorites=[];
     if(!Array.isArray(state.ignored)) state.ignored=[];
     if(!Array.isArray(state.ignoredEvents)) state.ignoredEvents=[];
     if(!state.schoolSort||typeof state.schoolSort!=='object') state.schoolSort={};
-    state.choices.forEach(c=>{ const k=normCode(c.code); if(!state.favorites.includes(k)) state.favorites.push(k); });
-  }catch(e){ state.choices=DEFAULT_CHOICES(); state.favorites=state.choices.map(c=>normCode(c.code)); state.ignored=[]; saveState(); }
+  }catch(e){ state.choices=[]; state.favorites=[]; state.ignored=[]; saveState(); }
   syncInputsFromState();
 }
 /* ---------- 资料导出 / 导入（JSON 备份转移） ---------- */
 function exportData(){
   const payload={
-    app:'MyJupasCalc', version:(window.I18N&&I18N.APP_VERSION)||'1.5.27', exportedAt:new Date().toISOString(),
+    app:'MyJupasCalc', version:(window.I18N&&I18N.APP_VERSION)||'1.6.1', exportedAt:new Date().toISOString(),
     state:JSON.parse(JSON.stringify(state)),
     prefs:{
       lang:(typeof I18N!=='undefined')?I18N.getLang():null,
@@ -526,7 +538,6 @@ function importData(file){
       if(!s||typeof s!=='object') throw new Error('bad');
       // 白名单合并，避免异常字段破坏状态
       if(s.grades&&typeof s.grades==='object') state.grades=s.grades;
-      if(s.scores&&typeof s.scores==='object') state.scores=s.scores;
       if(Array.isArray(s.electives)) state.electives=s.electives;
       if(Array.isArray(s.choices)) state.choices=s.choices;
       if(Array.isArray(s.favorites)) state.favorites=s.favorites;
@@ -561,7 +572,7 @@ function performRefresh(doCache, doReset){
   const say=k=>{ if(status) status.textContent=t(k)||k; };
   if(!doCache && !doReset){ say('set.refresh.none'); return; }
   say('set.refresh.doing');
-  // 恢复初始：清掉三个持久化 key，重载后 loadState / I18N 会走首次默认（备份配置 + en/light）
+  // 恢复初始：清掉三个持久化 key，重载后 loadState / I18N 会走首次默认（空白 + en/light）
   if(doReset){
     try{
       localStorage.removeItem('jupas_state');
@@ -603,15 +614,25 @@ function gradeToPoint(g){ return GRADE_POINTS[g] ?? null; }
 // 收集所有有效分数条目 [{name, point, subject}]
 function collectSubjects(){
   const items=[];
+  const seen=new Set();
+  const isM12=s=>s==='數學延伸部分 M1'||s==='數學延伸部分 M2';
+  // 收集一条分数：同一科目不重复计；M1/M2 只计其一（取较高分者）
+  const push=(name,subject,grade)=>{
+    const pt=gradeToPoint(grade);
+    if(pt===null || pt===undefined || isNaN(pt)) return;
+    if(isM12(subject)){
+      const prev=items.find(x=>isM12(x.subject));
+      if(prev){ if(pt>prev.point){ const ix=items.indexOf(prev); items[ix]={name:name,subject:subject,point:pt,grade:(grade||'')}; } return; }
+    }
+    if(seen.has(subject)) return;
+    seen.add(subject);
+    items.push({name:name,subject:subject,point:pt,grade:(grade||'')});
+  };
   const coreMap={chi:'中國語文',eng:'英國語文',math:'數學'};
-  Object.keys(coreMap).forEach(key=>{
-    let pt=gradeToPoint(state.grades[key]);
-    if(pt!==null && pt!==undefined && !isNaN(pt)) items.push({name:coreMap[key],subject:coreMap[key],point:pt,grade:(state.grades[key]||'')});
-  });
+  Object.keys(coreMap).forEach(key=>{ push(coreMap[key],coreMap[key],state.grades[key]); });
   state.electives.forEach(e=>{
     if(!e || !e.subject) return;
-    let pt=gradeToPoint(e.grade);
-    if(pt!==null && pt!==undefined && !isNaN(pt)) items.push({name:e.subject,subject:e.subject,point:pt,grade:(e.grade||'')});
+    push(e.subject,e.subject,e.grade);
   });
   return items;
 }
@@ -976,12 +997,12 @@ function openDetail(schoolId,code){
   $('#detailBody').innerHTML=`
     <div class="detail-hero">
       ${officialUrl?`<a class="detail-hero-official" href="${officialUrl}" target="_blank" rel="noopener" title="${t('prog.official')}">${extIcon}<span>${t('prog.official')||'官網'}</span></a>`:''}
-      <div class="code">${s.abbr} · ${p.code}</div>
+      <div class="code">${s.abbr} · ${pcode}</div>
       <h3>${lang==='en'?(p.nameEn||dName||shortZh):(fullZh||dName||shortZh)}</h3>
       <div class="en">${lang==='en'?(shortZh||''):(fullZh&&fullZh!==shortZh?shortZh:(p.nameEn||''))}</div>
       ${p.hasInterview?`<div class="detail-interview-flag" title="${t('detail.interview')}">● ${t(({before:'iv.before',after:'iv.after',both:'iv.both',none:'iv.none'})[(typeof INTERVIEW_TIMING!=='undefined'&&INTERVIEW_TIMING[p.code])?INTERVIEW_TIMING[p.code].t:'before'])}</div>`:''}
     </div>
-    ${my!==null?`<div class="score-box clickable detail-score-jump ${cmp.cls}" id="detailScoreBox" role="button" tabindex="0" title="${t('cal.jumptocalc')||'查看計算過程'}" style="text-align:center;padding:10px;margin-bottom:14px"><div class="val">${t('detail.yourscore')}：${my} <span class="arrow">${cmp.arrow}</span></div><div class="lbl">${cmp.label}（${basis.avg?basis.uq:t('tag.median')} ${basis.avg?basis.uqValue:(p.median??'—')}） · ${t('cal.jumptocalc')||'查看計算過程'} ↓</div></div>`:''}
+    ${my!==null?`<div class="score-box clickable detail-score-jump ${cmp.cls}" id="detailScoreBox" role="button" tabindex="0" title="${t('cal.jumptocalc')||'查看計算過程'}" style="text-align:center;padding:10px;margin-bottom:14px"><div class="val">${t('detail.yourscore')}：${my} <span class="arrow">${cmp.arrow}</span></div><div class="lbl">${cmp.label}（${basis.avgMode?basis.uq:t('tag.median')} ${basis.avgMode?basis.uqValue:(p.median??'—')}） · ${t('cal.jumptocalc')||'查看計算過程'} ↓</div></div>`:''}
     ${admissionHtml}
     <div class="detail-section ${p.hasInterview?'has-interview':''} ${ivExpired?'iv-expired':''}"><h4>${t('detail.interview')}</h4><p>${interviewBody}</p></div>
     <div class="detail-section"><h4>${t('detail.intro')}</h4><p>${dIntro||p.intro||'—'}</p></div>
@@ -1251,8 +1272,6 @@ function openAddChoice(){
       all.push({school:SCHOOLS[id].abbr,code:p.code.startsWith('JS')?p.code:('JS'+p.code),name:p.nameEn,funding:'UGC-funded'});
     });
   });
-  // 加上预设中尚未包含的志愿
-  PRESET_CHOICES.forEach(c=>{ if(!all.find(x=>x.code===c.code)) all.push({...c}); });
   const overlay=$('#addOverlay');
   const list=$('#addList');
   const render=(q='')=>{

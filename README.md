@@ -8,9 +8,9 @@
 
 输入 HKDSE 成绩，即时按各校官网规则逐专业计算加权分，并与收生分位直观对比。
 
-[![Version](https://img.shields.io/badge/version-v1.5.35-7c3aed?style=flat-square)](https://github.com/qrltu/MyJupasCalc/releases)
+[![Version](https://img.shields.io/badge/version-v1.6.1-7c3aed?style=flat-square)](https://github.com/qrltu/MyJupasCalc/releases)
 [![PWA](https://img.shields.io/badge/PWA-ready-0ea5e9?style=flat-square)](https://qrltu.github.io/MyJupasCalc/)
-[![Programs](https://img.shields.io/badge/262-programs-16a34a?style=flat-square)](https://qrltu.github.io/MyJupasCalc/)
+[![Programs](https://img.shields.io/badge/276-programs-16a34a?style=flat-square)](https://qrltu.github.io/MyJupasCalc/)
 [![Languages](https://img.shields.io/badge/3-languages-f59e0b?style=flat-square)](https://qrltu.github.io/MyJupasCalc/)
 [![License](https://img.shields.io/badge/license-MIT-6b7280?style=flat-square)](./LICENSE)
 
@@ -44,7 +44,7 @@
 - **五校精确计分** — HKU / CUHK / HKUST / PolyU / CityU，按各校官网计算器逐专业加权；计算过程可查（科目、点数、权重、加权分、是否计入）。
 - **收生分位对比** — 2026 UQ / 中位数 / LQ，以官网及官方 PDF 为准，与你的分数即时对比。
 - **276 个专业** — 五校全部 JUPAS 专业内置，离线可用。
-- **双模式输入** — 等级制（5\*\* / 5\* / 5 / 4 …）与分数制（5\*\*=8.5、5\*=7、5=5.5）自由切换；核心四科 + 最多三科选修。
+- **等级制输入** — 直接选择 5\*\* / 5\* / 5 / 4 等，系统按各校换算表计分；核心四科 + 最多三科选修。
 - **志愿管理** — Band A–E 排序、增删与防误触确认；整行点击直达专业详情。
 - **收藏 / 忽略** — 收藏专业靠前、忽略专业置底，均可撤回。
 - **日程日历** — 内置 JUPAS 官方日程与 2027 DSE 重要日期；临近事件高亮剩余天数，可忽略、可订阅。
@@ -110,6 +110,17 @@ python3 -m http.server 3000
 - 各校官方 JUPAS 收生分数 PDF（见 `pdf/`）。
 - [JUPAS 官方重要日程](https://www.jupas.edu.hk/tc/calendar/common/subscribe-JUPAS-Calendar.ics)。
 - [香港考试及评核局 — 2027 HKDSE 重要日期](https://hkeaa.edu.hk/tc/hkdse/event_timetable/)（考试日期均为暂定，以考评局公布为准）。
+
+## 更新记录
+
+### v1.6.1（2026-12-04）
+- 城大补录 12 个专业（JS1040–JS1044、JS1063、JS1120、JS1200、JS1202、JS1207、JS1805、JS1807），总数 262 → 276。
+- 港大 JS6200 更正为「計算與數據科學（港滬科技菁英）」（Delta+，前 2.5 年港大、后 1.5 年上海张江基地）。
+
+### v1.6.0（2026-12-04）
+- 入学要求补齐：全部专业按各校官方资料填入最低科目等级与指定选修（含备注），仅港大 JS6743 与自费课程 JSN/A 因官方无资料留空。
+- 补录中大 JS4472 机器人学、理大 JS3011 生物科技及化學科技；修正理大 JS3923 / JS3997 分位（平均分 226.9、中位数 224.5、下四分位 218.5）。
+- 专业简介换成官方文案（249 条）；首次启动改为空白；分数制残留清理；M1/M2 与重复选修按官方规则限制；PDF 改为点开时再缓存并显示下载进度；修正理大详情页平均分显示与 JSN/A 详情页编号。
 
 ## 授权
 

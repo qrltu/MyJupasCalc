@@ -9,10 +9,10 @@
   // [繁中名称, 英文名称, 简体名称, 繁中简介, 英文简介, 简体简介]
   var P={
     'JS6200':[
-      '計算與數據科學','Computing and Data Science (Delta+)','计算与数据科学',
-      '香港大學計算及數據科學學士（Delta+）課程，結合電腦科學、數據科學與人工智能，培訓學生掌握大數據分析、機器學習及軟件開發的核心能力。',
-      'The BSc(Eng) in Computing and Data Science (Delta+) at HKU integrates computer science, data science and artificial intelligence, equipping students with core skills in big data analytics, machine learning and software development.',
-      '香港大学计算及数据科学学士（Delta+）课程，结合计算机科学、数据科学与人工智能，培养学生掌握大数据分析、机器学习及软件开发的核心能力。'
+      '計算與數據科學（港滬科技菁英）','Computing and Data Science (Delta+)','计算与数据科学（港沪科技精英）',
+      '計算機科學及人工智能與數據科學兩個工學士課程共用同一聯招編號（港滬科技菁英Delta+），學生前兩年半在港大校園學習，最後一年半在港大位於上海張江的教學科研基地學習，包括六個月合作實習，親身體驗上海的人工智能生態圈；獲Delta+獎學金資助最高達35萬港元，裝備學生在計算、人工智能及數據科學等快速發展的領域中脫穎而出。',
+      'The BEng in Computing and Data Science (Delta+) at HKU is the One School, Two Cities programme: students spend the first 2.5 years on the HKU campus and the final 1.5 years at HKU\'s teaching and research site in Zhangjiang Science City, Shanghai, including a six-month co-operative placement in Shanghai\'s AI ecosystem; Delta+ scholarships of up to HK$350,000 are available.',
+      '香港大学计算与数据科学学士（Delta+，港沪科技精英）课程，学生前两年半在港大校园学习，最后一年半在港大位于上海张江的教学科研基地学习，包括六个月合作实习，亲身体验上海的人工智能生态圈；获Delta+奖学金资助最高达35万港元。'
     ],
     'JS6004':[
       '建築學','Bachelor of Arts in Architectural Studies','建筑学',

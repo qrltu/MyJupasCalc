@@ -51,7 +51,7 @@
 5. **推送**
    ```bash
    git add .
-   git commit -m "Release MyJupasCalc v1.5.35"
+   git commit -m "Release MyJupasCalc v1.6.1"
    git branch -M main
    git push -u origin main
    ```
